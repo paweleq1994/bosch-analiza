@@ -6,7 +6,7 @@ Podobieństwo nazwiska lub miniatury nie potwierdza tożsamości.
 Kod HTTP 0 oznacza problem połączenia, a nie dowód nieistnienia strony.
 
 - Sitemapy sprawdzone: **26**
-- Publiczne adresy z sitemap: **4562**
+- Publiczne adresy z sitemap: **4566**
 - Dopasowania potwierdzone numerem postu: **0**
 - Profile nadal bez publicznego źródła: **11**
 - Przegląd ograniczony limitem: **NIE**
@@ -19,7 +19,7 @@ Kod HTTP 0 oznacza problem połączenia, a nie dowód nieistnienia strony.
 | [https://podlaskaliga.pl/sitemap_index.xml](https://podlaskaliga.pl/sitemap_index.xml) | 404 | 0 |
 | [https://podlaskaliga.pl/sitemap.xml](https://podlaskaliga.pl/sitemap.xml) | 200 | 0 |
 | [https://podlaskaliga.pl/player-sitemap.xml](https://podlaskaliga.pl/player-sitemap.xml) | 404 | 0 |
-| [https://podlaskaliga.pl/wp-sitemap-posts-sp_player-1.xml](https://podlaskaliga.pl/wp-sitemap-posts-sp_player-1.xml) | 200 | 1187 |
+| [https://podlaskaliga.pl/wp-sitemap-posts-sp_player-1.xml](https://podlaskaliga.pl/wp-sitemap-posts-sp_player-1.xml) | 200 | 1191 |
 | [https://podlaskaliga.pl/wp-sitemap-posts-post-1.xml](https://podlaskaliga.pl/wp-sitemap-posts-post-1.xml) | 200 | 500 |
 | [https://podlaskaliga.pl/wp-sitemap-posts-page-1.xml](https://podlaskaliga.pl/wp-sitemap-posts-page-1.xml) | 200 | 42 |
 | [https://podlaskaliga.pl/wp-sitemap-posts-sp_event-1.xml](https://podlaskaliga.pl/wp-sitemap-posts-sp_event-1.xml) | 200 | 2000 |
