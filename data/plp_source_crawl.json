@@ -23,13 +23,13 @@
     {
       "url": "https://podlaskaliga.pl/wp-sitemap-posts-sp_player-1.xml",
       "http_status": 200,
-      "listed": 1191,
+      "listed": 1240,
       "children": 0
     },
     {
       "url": "https://podlaskaliga.pl/wp-sitemap-posts-post-1.xml",
       "http_status": 200,
-      "listed": 500,
+      "listed": 501,
       "children": 0
     },
     {
@@ -47,7 +47,7 @@
     {
       "url": "https://podlaskaliga.pl/wp-sitemap-posts-sp_event-2.xml",
       "http_status": 200,
-      "listed": 415,
+      "listed": 446,
       "children": 0
     },
     {
@@ -153,7 +153,7 @@
       "children": 0
     }
   ],
-  "listed_url_count": 4566,
+  "listed_url_count": 4647,
   "truncated": false,
   "verified": {},
   "missing": {
