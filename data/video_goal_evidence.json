@@ -631,6 +631,19 @@
       "verified_at": "2026-12-03",
       "review_notes": "Kamera Marty pokazuje długie zagranie na prawą stronę, wyjście bramkarza i wykończenie Dudki około 12:30. Chwilę później Bosch wraca na środek. Ta sama akcja w oficjalnej transmisji poprzedza zmianę wyniku na 1:0.",
       "review_frame": "reports/evidence/hala-2026-13969-marta-13.jpg"
+    },
+    {
+      "match_id": "10990",
+      "side": "bosch",
+      "player_id": "7276",
+      "minute": "27",
+      "video_id": "RkV8q7Vfy4g",
+      "timestamp_seconds": 595,
+      "verification_source": "observed_video_frame",
+      "verified_by": "Codex — porównanie nagrania Marty i transmisji PLP",
+      "verified_at": "2026-12-03",
+      "review_notes": "Po podaniu w stronę prawej bramki Bosch wykańcza akcję z bliska około 10:02 nagrania Marty. Po niej zawodnicy w bieli wracają na środek. Ta sama akcja jest widoczna przy 30:26 transmisji PLP, po czym grafika pokazuje 2:1 dla OSMAR.",
+      "review_frame": "reports/evidence/hala-2024-10990-marta-27.jpg"
     }
   ]
 }
