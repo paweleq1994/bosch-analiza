@@ -50,8 +50,12 @@ def validate(database: dict, source: dict) -> list[dict]:
         if not protocol.get("verified"):
             raise ValueError("Cannot timestamp an unverified goal protocol")
 
+        side = row.get("side", "bosch")
+        if side not in {"bosch", "opponent"}:
+            raise ValueError("Invalid scoring side")
+        scorer_key = "opponent_scorers" if side == "opponent" else "scorers"
         scorer = next((
-            entry for entry in protocol.get("scorers") or []
+            entry for entry in protocol.get(scorer_key) or []
             if str(entry["player_id"]) == player_id
             and minute in [str(value) for value in entry.get("minutes") or []]
         ), None)
@@ -67,12 +71,13 @@ def validate(database: dict, source: dict) -> list[dict]:
         if duration is not None and timestamp >= duration:
             raise ValueError("Playback timestamp exceeds video duration")
 
-        key = (match_id, player_id, minute, video_id)
+        key = (match_id, side, player_id, minute, video_id)
         if key in keys:
             raise ValueError("Duplicate goal timestamp")
         keys.add(key)
         verified.append({
             "match_id": match_id, "player_id": player_id,
+            "side": side, "scorer_name": scorer["name"],
             "minute": minute, "video_id": video_id,
             "timestamp_seconds": timestamp,
             "verification_source": review_method,
@@ -89,7 +94,7 @@ def validate(database: dict, source: dict) -> list[dict]:
 
 
 def report(database: dict, verified: list[dict]) -> str:
-    proven = {(r["match_id"], r["player_id"], r["minute"]) for r in verified}
+    proven = {(r["match_id"], r["side"], r["player_id"], r["minute"]) for r in verified}
     pending = []
     for match in database["matches"]:
         if not (match.get("goal_protocol") or {}).get("verified") or not match.get("videos"):
@@ -98,9 +103,12 @@ def report(database: dict, verified: list[dict]) -> str:
             video for video in match["videos"]
             if VID.fullmatch(str(video.get("video_id") or ""))
         ]
-        for scorer in match["goal_protocol"].get("scorers") or []:
+        protocol = match["goal_protocol"]
+        players = [("bosch", s) for s in protocol.get("scorers") or []]
+        players.extend(("opponent", s) for s in protocol.get("opponent_scorers") or [])
+        for side, scorer in players:
             for minute in scorer.get("minutes") or []:
-                if (str(match["id"]), str(scorer["player_id"]), str(minute)) in proven:
+                if (str(match["id"]), side, str(scorer["player_id"]), str(minute)) in proven:
                     continue
                 links = " · ".join(
                     f"[{v.get('segment') or 'Nagranie'}](https://www.youtube.com/watch?v={v['video_id']})"
@@ -126,7 +134,8 @@ def report(database: dict, verified: list[dict]) -> str:
         "| Mecz / zawodnik / minuta PLP | Sekunda filmu | Dowód przeglądu |",
         "|---|---:|---|",
         *[
-            f"| [PLP {r['match_id']}]({r['source_url']}) / ID {r['player_id']} / {r['minute']}′ | "
+            f"| [PLP {r['match_id']}]({r['source_url']}) / {r['scorer_name']} "
+            f"({'rywal' if r['side'] == 'opponent' else 'Bosch'}) / {r['minute']}′ | "
             f"[YouTube {r['timestamp_seconds']} s]({r['url']}) | "
             f"{r.get('review_notes', '').replace('|', '¦')} |"
             for r in verified

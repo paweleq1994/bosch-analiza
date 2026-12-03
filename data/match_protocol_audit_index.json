@@ -4475,7 +4475,33 @@
         }
       ],
       "administrative_goals": 0,
-      "audit_origin": "plp_event_api_verified"
+      "audit_origin": "plp_event_api_verified",
+      "opponent_scorers": [
+        {
+          "player_id": "10947",
+          "name": "Dawid Kierski",
+          "minutes": [
+            "14"
+          ],
+          "profile_url": "https://podlaskaliga.pl/zawodnik/kierski-dawid/"
+        },
+        {
+          "player_id": "10416",
+          "name": "Aliaksandr Hardzeichyk",
+          "minutes": [
+            "18"
+          ],
+          "profile_url": "https://podlaskaliga.pl/zawodnik/hardzeichyk-aliaksandr/"
+        },
+        {
+          "player_id": "12418",
+          "name": "Maciej Kuczyński",
+          "minutes": [
+            "21"
+          ],
+          "profile_url": "https://podlaskaliga.pl/zawodnik/kuczynski-maciej/"
+        }
+      ]
     },
     {
       "id": "13935",
@@ -4559,7 +4585,18 @@
       "unreadable_goal_marker_players": [],
       "scorers": [],
       "administrative_goals": 0,
-      "audit_origin": "plp_event_api_verified"
+      "audit_origin": "plp_event_api_verified",
+      "opponent_scorers": [
+        {
+          "player_id": "10860",
+          "name": "Jakub Dudko",
+          "minutes": [
+            "13",
+            "21"
+          ],
+          "profile_url": "https://podlaskaliga.pl/zawodnik/dudko-jakub/"
+        }
+      ]
     }
   ]
 }
