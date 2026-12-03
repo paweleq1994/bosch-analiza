@@ -18,15 +18,19 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "scouting_player_updates.json"
 TABLES = ROOT / "data" / "scouting_updates.json"
 BASE = "https://podlaskaliga.pl/wp-json/sportspress/v2"
-SEASONS = {"148": "Orlik 2026", "146": "Hala 2025/26", "144": "Orlik 2025", "141": "Hala 2024/2025"}
+SEASONS = {"150": "Hala 2026/27", "148": "Orlik 2026", "146": "Hala 2025/26", "144": "Orlik 2025", "141": "Hala 2024/2025"}
 USER_AGENT = "BoschScout/1.0"
 PUBLIC_LISTS = [
+    ("Hala 2026/27", "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"),
+    ("Hala 2026/27", "https://podlaskaliga.pl/lista/hala26-27-indywidualne-2-liga/"),
     ("Orlik 2026", "https://podlaskaliga.pl/lista/orlik26-indywidualne-i-liga/"),
     ("Orlik 2026", "https://podlaskaliga.pl/lista/orlik26-indywidualne-ii-liga/"),
     ("Hala 2025/26", "https://podlaskaliga.pl/lista/hala25-26-indywidualne-i-liga/"),
     ("Hala 2025/26", "https://podlaskaliga.pl/lista/hala25-26-indywidualne-ii-liga/"),
 ]
 GOALKEEPER_LISTS = [
+    ("Hala 2026/27", "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/"),
+    ("Hala 2026/27", "https://podlaskaliga.pl/lista/hala26-27-gk-2-liga/"),
     # The official Orlik'26 navigation uses this older slug for I liga.
     ("Orlik 2026", "https://podlaskaliga.pl/lista/orlik25-gk-i-liga-2/"),
     ("Orlik 2026", "https://podlaskaliga.pl/lista/orlik26-gk-ii-liga/"),
@@ -191,7 +195,7 @@ def read_public_lists(teams: dict, fetch=request, fetch_html=request_html):
 def read_team_players(team: dict, fetch=request) -> list[dict]:
     team_id = str(team["team_id"])
     team_name = str(team["name"])
-    season_priorities = {"148": 4, "146": 3, "144": 2, "141": 1}
+    season_priorities = {"150": 5, "148": 4, "146": 3, "144": 2, "141": 1}
     records = {}
 
     url = BASE + "/players?" + urlencode({"teams": team_id, "per_page": 25, "page": 1})
@@ -272,7 +276,7 @@ def refresh(table_data: dict, previous: dict, fetch=request, today: str | None =
     old_date = str(previous.get("_checked_on") or "")
     signature = sha256(json.dumps(table_data.get("tables") or {}, sort_keys=True).encode()).hexdigest()
 
-    if old_date and previous.get("_schema") == 3 and previous.get("_standings_signature") == signature:
+    if old_date and previous.get("_schema") == 4 and previous.get("_standings_signature") == signature:
         days_passed = (date.fromisoformat(today) - date.fromisoformat(old_date)).days
         if 0 <= days_passed < 7:
             return previous, []
@@ -287,7 +291,7 @@ def refresh(table_data: dict, previous: dict, fetch=request, today: str | None =
     updated = {key: value for key, value in previous.items() if key not in ("_checked_on", "_schema")}
     updated.update(public)
     updated["_sources"] = sources
-    updated["_schema"] = 3
+    updated["_schema"] = 4
     updated["_standings_signature"] = signature
 
     with ThreadPoolExecutor(max_workers=8) as executor:

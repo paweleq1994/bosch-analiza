@@ -21,12 +21,14 @@ class FullPLPMatchProtocolTests(unittest.TestCase):
         cls.seasons = {str(row["sid"]): row for row in cls.database["analysis"]["player_goal_coverage"]}
 
     def test_all_113_matches_reconcile_goals(self):
-        self.assertEqual(len(self.matches), 113)
-        self.assertEqual(sum(row["team_goals"] for row in self.seasons.values()), 293)
-        self.assertEqual(sum(row["attributed_goals"] for row in self.seasons.values()), 289)
-        self.assertEqual(sum(row["opponent_own_goals"] for row in self.seasons.values()), 3)
-        self.assertEqual(sum(row["administrative_goals"] for row in self.seasons.values()), 1)
-        self.assertEqual(sum(row["unattributed_goals"] for row in self.seasons.values()), 0)
+        self.assertEqual(sum(m["date"] <= "2026-10-17" for m in self.matches.values()), 113)
+        historic_ids = {m["sid"] for m in self.matches.values() if m["date"] <= "2026-10-17"}
+        historical = [self.seasons[sid] for sid in historic_ids]
+        self.assertEqual(sum(row["team_goals"] for row in historical), 293)
+        self.assertEqual(sum(row["attributed_goals"] for row in historical), 289)
+        self.assertEqual(sum(row["opponent_own_goals"] for row in historical), 3)
+        self.assertEqual(sum(row["administrative_goals"] for row in historical), 1)
+        self.assertEqual(sum(row["unattributed_goals"] for row in historical), 0)
         self.assertEqual(self.database["analysis"]["match_protocol_audit"]["total_own_goals_conceded"], 6)
 
         for match in self.matches.values():
@@ -79,8 +81,10 @@ class FullPLPMatchProtocolTests(unittest.TestCase):
         self.assertNotIn("13060", self.players)
         rutkowski = self.players["7284"]
         self.assertIn("13060", rutkowski["aliases"])
-        self.assertEqual((rutkowski["apps"], rutkowski["goals"], rutkowski["assists"]), (94, 2, 7))
-        self.assertEqual((rutkowski["career_totals"]["apps"], rutkowski["career_totals"]["goals"]), (94, 2))
+        later_apps = sum(row["apps"] for row in rutkowski["season_history"]
+                         if str(row["sid"]).isdigit() and int(row["sid"]) > 148)
+        self.assertEqual((rutkowski["apps"], rutkowski["goals"], rutkowski["assists"]), (94 + later_apps, 2, 7))
+        self.assertEqual((rutkowski["career_totals"]["apps"], rutkowski["career_totals"]["goals"]), (94 + later_apps, 2))
         self.assertEqual(
             (rutkowski["season_stats"]["146"]["apps"], rutkowski["season_stats"]["146"]["goals"]),
             (8, 1),

@@ -480,6 +480,114 @@
       "match_id": "orlik26-15",
       "status": "matched_auto",
       "date_source": "youtube_upload_date"
+    },
+    {
+      "id": "3N0u9sVpYf4",
+      "title": "Superpuchar PLP Bosch Service Tech-Car 0:0 Intaf (Karne 7:8)",
+      "url": "https://www.youtube.com/watch?v=3N0u9sVpYf4",
+      "date": "2026-11-07",
+      "channel": "Marta Wnuszynska",
+      "segment": "",
+      "match_id": null,
+      "status": "needs_review",
+      "date_source": "youtube_upload_date",
+      "length_seconds": 433
+    },
+    {
+      "id": "FM8bDVE15dQ",
+      "title": "PLP Super Cup Bosch Service Tech-Car 0:0 Intaf | FIRST HALF",
+      "url": "https://www.youtube.com/watch?v=FM8bDVE15dQ",
+      "date": "2026-11-08",
+      "channel": "Marta Wnuszynska",
+      "segment": "",
+      "match_id": null,
+      "status": "needs_review",
+      "date_source": "youtube_upload_date",
+      "length_seconds": 725
+    },
+    {
+      "id": "kxxDpxzan8Q",
+      "title": "Superpuchar PLP Bosch Service Tech-Car 0:0 Intaf | II POŁOWA ",
+      "url": "https://www.youtube.com/watch?v=kxxDpxzan8Q",
+      "date": "2026-11-08",
+      "channel": "Marta Wnuszynska",
+      "segment": "II połowa",
+      "match_id": null,
+      "status": "needs_review",
+      "date_source": "youtube_upload_date",
+      "length_seconds": 759
+    },
+    {
+      "id": "ZrWybIWMses",
+      "title": "Bosch Service Tech-Car 1:3 Hanbud | 1ST HALF",
+      "url": "https://www.youtube.com/watch?v=ZrWybIWMses",
+      "date": "2026-11-17",
+      "channel": "Marta Wnuszynska",
+      "segment": "I połowa",
+      "match_id": "13920",
+      "status": "matched_auto",
+      "date_source": "youtube_upload_date",
+      "length_seconds": 963
+    },
+    {
+      "id": "jONJ9FPnC7Q",
+      "title": "Bosch Service Tech-Car 1:3 Hanbud | SECOND HALF",
+      "url": "https://www.youtube.com/watch?v=jONJ9FPnC7Q",
+      "date": "2026-11-17",
+      "channel": "Marta Wnuszynska",
+      "segment": "II połowa",
+      "match_id": "13920",
+      "status": "matched_auto",
+      "date_source": "youtube_upload_date",
+      "length_seconds": 977
+    },
+    {
+      "id": "F5lYgE686kc",
+      "title": "TOP AUTO 0:7 BOSCH SERVICE TECH-CAR | 1ST HALF",
+      "url": "https://www.youtube.com/watch?v=F5lYgE686kc",
+      "date": "2026-11-21",
+      "channel": "Marta Wnuszynska",
+      "segment": "I połowa",
+      "match_id": "13935",
+      "status": "matched_auto",
+      "date_source": "youtube_upload_date",
+      "length_seconds": 964
+    },
+    {
+      "id": "Qi-X7QMLT9U",
+      "title": "TOP AUTO 0:7 BOSCH SERVICE TECH-CAR | 2ND HALF",
+      "url": "https://www.youtube.com/watch?v=Qi-X7QMLT9U",
+      "date": "2026-11-21",
+      "channel": "Marta Wnuszynska",
+      "segment": "II połowa",
+      "match_id": "13935",
+      "status": "matched_auto",
+      "date_source": "youtube_upload_date",
+      "length_seconds": 1049
+    },
+    {
+      "id": "kVvQ0W43l9s",
+      "title": "4Technology vs. Bosch Service Tech-Car",
+      "url": "https://www.youtube.com/watch?v=kVvQ0W43l9s",
+      "date": "2026-11-30",
+      "channel": "Podlaska Liga Piłkarska",
+      "segment": "",
+      "match_id": null,
+      "status": "needs_review",
+      "date_source": "youtube_upload_date",
+      "length_seconds": 2386
+    },
+    {
+      "id": "lW2UREEXQW0",
+      "title": "4TECHNOLOGY 2:0 BOSCH SERVICE TECH-CAR | I POŁOWA ",
+      "url": "https://www.youtube.com/watch?v=lW2UREEXQW0",
+      "date": "2026-12-03",
+      "channel": "Marta Wnuszynska",
+      "segment": "I połowa",
+      "match_id": "13969",
+      "status": "matched_auto",
+      "date_source": "youtube_upload_date",
+      "length_seconds": 962
     }
   ],
   "manual_bindings": {
@@ -734,6 +842,40 @@
         "data/source-evidence/user-video-classification-20261019.json",
         "https://www.youtube.com/watch?v=o4tWJ0ngczs"
       ]
+    },
+    "kVvQ0W43l9s": {
+      "match_id": "13969",
+      "segment": "Transmisja PLP",
+      "verification_source": "https://podlaskaliga.pl/wydarzenie/4technology-vs-bosch-service-tech-car-2/",
+      "review_reason": "Transmisja na kanale PLP. Obie drużyny i czas rozpoczęcia transmisji odpowiadają meczowi z 29 listopada 2026.",
+      "reviewed_at": "2026-12-03"
+    },
+    "3N0u9sVpYf4": {
+      "match_id": null,
+      "status": "verified_cup",
+      "segment": "Rzuty karne",
+      "review_category": "verified_cup",
+      "verification_source": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-intaf-2/",
+      "review_reason": "Superpuchar PLP 2026 · Bosch – INTaF, 7 listopada.",
+      "reviewed_at": "2026-12-03"
+    },
+    "FM8bDVE15dQ": {
+      "match_id": null,
+      "status": "verified_cup",
+      "segment": "I połowa",
+      "review_category": "verified_cup",
+      "verification_source": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-intaf-2/",
+      "review_reason": "Superpuchar PLP 2026 · Bosch – INTaF, 7 listopada.",
+      "reviewed_at": "2026-12-03"
+    },
+    "kxxDpxzan8Q": {
+      "match_id": null,
+      "status": "verified_cup",
+      "segment": "II połowa",
+      "review_category": "verified_cup",
+      "verification_source": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-intaf-2/",
+      "review_reason": "Superpuchar PLP 2026 · Bosch – INTaF, 7 listopada.",
+      "reviewed_at": "2026-12-03"
     }
   }
 }

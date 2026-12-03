@@ -4,13 +4,13 @@ Raport generowany z aktualnego JSON portalu. Brak oznacza brak potwierdzonych da
 
 ## Podsumowanie
 
-- Zawodnicy: **46**
-- Sezony: **8**
-- Mecze: **113**
-- Oficjalne protokoły bramkowe: **113**
-- Bramki drużyny: **293**, nierozliczone: **0**
+- Zawodnicy: **47**
+- Sezony: **9**
+- Mecze: **116**
+- Oficjalne protokoły bramkowe: **116**
+- Bramki drużyny: **301**, nierozliczone: **0**
 - Samobóje Boscha: **6**
-- Zawodnicy ze zdjęciem: **18**, bez zdjęcia: **28**
+- Zawodnicy ze zdjęciem: **18**, bez zdjęcia: **29**
 - Zawodnicy bez pełnego archiwum kariery PLP: **0**
 - Kariery zrekonstruowane z protokołów i potwierdzenia zakresu klubowego: **11**
 - Zawodnicy bez linku do publicznego profilu PLP: **11**
@@ -31,6 +31,7 @@ Raport generowany z aktualnego JSON portalu. Brak oznacza brak potwierdzonych da
 - Adam Malesiński (PLP ID 6764)
 - Bazyluk Jakub (PLP ID 7266)
 - Bączek Szymon (PLP ID 8654)
+- Chmielewski Patryk (PLP ID 2128)
 - Ciborowski Julian (PLP ID 10321)
 - Czudzinowicz Jakub (GK) (PLP ID 11895)
 - Damian Rogon (PLP ID 13196)

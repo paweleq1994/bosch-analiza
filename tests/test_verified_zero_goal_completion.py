@@ -39,7 +39,8 @@ class ZeroGoalsSourceCompletionTests(unittest.TestCase):
                 self.assertTrue(stats["goals_verified_by_protocol"])
 
     def test_filling_zeros_cannot_change_team_total_or_goal_scorers(self):
-        goals = self.db["analysis"]["player_goal_coverage"]
+        historic_ids = {m["sid"] for m in self.db["matches"] if m["date"] <= "2026-10-17"}
+        goals = [s for s in self.db["analysis"]["player_goal_coverage"] if s["sid"] in historic_ids]
         self.assertEqual(sum(item["team_goals"] for item in goals), 293)
         self.assertEqual(sum(item["unattributed_goals"] for item in goals), 0)
         self.assertEqual(sum(item["attributed_goals"] for item in goals), 289)

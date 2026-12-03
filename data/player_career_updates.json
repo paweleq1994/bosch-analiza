@@ -1,15 +1,37 @@
 {
   "1960": {
-    "apps": 132,
+    "apps": 135,
     "goals": 29,
     "assists": 39,
     "motm": 6,
     "yellow": 22,
     "red": 1,
     "source": "PLP SportsPress",
-    "seasons": 17,
+    "seasons": 19,
     "teams": 3,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 3,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -352,9 +374,31 @@
     "yellow": 3,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 10,
+    "seasons": 12,
     "teams": 4,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -536,16 +580,38 @@
     ]
   },
   "7272": {
-    "apps": 101,
-    "goals": 16,
-    "assists": 16,
+    "apps": 104,
+    "goals": 18,
+    "assists": 17,
     "motm": 2,
     "yellow": 11,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 12,
+    "seasons": 14,
     "teams": 1,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 3,
+        "goals": 2,
+        "assists": 1,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -688,12 +754,23 @@
     "yellow": 0,
     "red": 1,
     "source": "PLP SportsPress",
-    "seasons": 10,
+    "seasons": 11,
     "teams": 1,
     "season_rows": [
       {
-        "sid": "148",
-        "name": "Orlik 2026",
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
         "team": "Bosch Service Tech-Car",
         "apps": 0,
         "goals": 0,
@@ -811,9 +888,31 @@
     "yellow": 9,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 8,
+    "seasons": 10,
     "teams": 1,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -905,16 +1004,38 @@
     ]
   },
   "7277": {
-    "apps": 86,
+    "apps": 89,
     "goals": 24,
-    "assists": 25,
+    "assists": 27,
     "motm": 1,
-    "yellow": 8,
+    "yellow": 9,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 10,
+    "seasons": 12,
     "teams": 1,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 3,
+        "goals": 0,
+        "assists": 2,
+        "motm": 0,
+        "yellow": 1,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -1035,9 +1156,31 @@
     "yellow": 4,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 9,
+    "seasons": 11,
     "teams": 1,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -1147,9 +1290,31 @@
     "yellow": 4,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 10,
+    "seasons": 12,
     "teams": 1,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -1263,16 +1428,38 @@
     ]
   },
   "7284": {
-    "apps": 89,
+    "apps": 90,
     "goals": 1,
     "assists": 7,
     "motm": 10,
     "yellow": 5,
     "red": 2,
     "source": "PLP SportsPress",
-    "seasons": 12,
+    "seasons": 14,
     "teams": 1,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 1,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -1415,9 +1602,31 @@
     "yellow": 2,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 5,
+    "seasons": 7,
     "teams": 1,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -1476,16 +1685,38 @@
     ]
   },
   "8656": {
-    "apps": 33,
-    "goals": 7,
+    "apps": 35,
+    "goals": 9,
     "assists": 3,
     "motm": 1,
     "yellow": 1,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 7,
+    "seasons": 9,
     "teams": 1,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 2,
+        "goals": 2,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -1573,12 +1804,23 @@
     "yellow": 1,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 8,
+    "seasons": 9,
     "teams": 1,
     "season_rows": [
       {
-        "sid": "148",
-        "name": "Orlik 2026",
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
         "team": "Bosch Service Tech-Car",
         "apps": 0,
         "goals": 0,
@@ -1674,9 +1916,31 @@
     "yellow": 10,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 5,
+    "seasons": 7,
     "teams": 1,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -1735,16 +1999,38 @@
     ]
   },
   "9400": {
-    "apps": 25,
+    "apps": 27,
     "goals": 3,
     "assists": 6,
     "motm": 1,
     "yellow": 1,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 5,
+    "seasons": 7,
     "teams": 2,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 2,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -1952,16 +2238,38 @@
     ]
   },
   "12425": {
-    "apps": 9,
+    "apps": 10,
     "goals": 0,
     "assists": 0,
     "motm": 0,
     "yellow": 0,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 2,
+    "seasons": 4,
     "teams": 1,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 1,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -1987,19 +2295,30 @@
     ]
   },
   "13010": {
-    "apps": 5,
+    "apps": 7,
     "goals": 0,
     "assists": 0,
     "motm": 1,
     "yellow": 1,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 2,
+    "seasons": 3,
     "teams": 1,
     "season_rows": [
       {
-        "sid": "148",
-        "name": "Orlik 2026",
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 2,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
         "team": "Bosch Service Tech-Car",
         "apps": 0,
         "goals": 0,
@@ -2057,16 +2376,38 @@
     ]
   },
   "2204": {
-    "apps": 66,
+    "apps": 69,
     "goals": 44,
     "assists": 18,
     "motm": 8,
     "yellow": 6,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 14,
+    "seasons": 16,
     "teams": 4,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 3,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -2231,9 +2572,31 @@
     "yellow": 1,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 8,
+    "seasons": 9,
     "teams": 2,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -2241,17 +2604,6 @@
         "apps": 5,
         "goals": 5,
         "assists": 1,
-        "motm": 0,
-        "yellow": 0,
-        "red": 0
-      },
-      {
-        "sid": "144",
-        "name": "Orlik 2025",
-        "team": "Adampol Glovis",
-        "apps": 0,
-        "goals": 0,
-        "assists": 0,
         "motm": 0,
         "yellow": 0,
         "red": 0
@@ -2325,16 +2677,38 @@
     ]
   },
   "13196": {
-    "apps": 6,
-    "goals": 3,
-    "assists": 2,
+    "apps": 9,
+    "goals": 5,
+    "assists": 4,
     "motm": 0,
-    "yellow": 1,
+    "yellow": 2,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 1,
+    "seasons": 3,
     "teams": 1,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 3,
+        "goals": 2,
+        "assists": 2,
+        "motm": 0,
+        "yellow": 1,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -2356,9 +2730,31 @@
     "yellow": 0,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 1,
+    "seasons": 3,
     "teams": 1,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -2380,9 +2776,31 @@
     "yellow": 0,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 1,
+    "seasons": 3,
     "teams": 1,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -2562,9 +2980,31 @@
     "yellow": 1,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 8,
+    "seasons": 10,
     "teams": 3,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -2656,16 +3096,38 @@
     ]
   },
   "7223": {
-    "apps": 17,
+    "apps": 18,
     "goals": 0,
     "assists": 0,
     "motm": 0,
     "yellow": 1,
     "red": 1,
     "source": "PLP SportsPress",
-    "seasons": 8,
+    "seasons": 10,
     "teams": 5,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "CEDC Polmos Białystok",
+        "apps": 1,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "CEDC Polmos Białystok",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -2764,9 +3226,31 @@
     "yellow": 4,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 4,
+    "seasons": 6,
     "teams": 2,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Top Auto",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Top Auto",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -2928,16 +3412,38 @@
     ]
   },
   "13194": {
-    "apps": 3,
-    "goals": 0,
-    "assists": 1,
-    "motm": 0,
+    "apps": 6,
+    "goals": 2,
+    "assists": 3,
+    "motm": 1,
     "yellow": 0,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 1,
+    "seasons": 3,
     "teams": 1,
     "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 3,
+        "goals": 2,
+        "assists": 2,
+        "motm": 1,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
       {
         "sid": "148",
         "name": "Orlik 2026",
@@ -2969,6 +3475,118 @@
         "apps": 0,
         "goals": 0,
         "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      }
+    ]
+  },
+  "2128": {
+    "apps": 14,
+    "goals": 5,
+    "assists": 1,
+    "motm": 0,
+    "yellow": 0,
+    "red": 0,
+    "source": "PLP SportsPress",
+    "seasons": 9,
+    "teams": 2,
+    "season_rows": [
+      {
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "126",
+        "name": "Hala 2023/2024",
+        "team": "IST Trade",
+        "apps": 1,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "125",
+        "name": "Orlik 2023",
+        "team": "IST Trade",
+        "apps": 3,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "120",
+        "name": "Hala2022",
+        "team": "IST Trade",
+        "apps": 2,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "119",
+        "name": "Superpuchar 2022",
+        "team": "IST Trade",
+        "apps": 1,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "108",
+        "name": "2021-Hala",
+        "team": "IST Trade",
+        "apps": 2,
+        "goals": 1,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "104",
+        "name": "2021 - Lato",
+        "team": "IST Trade",
+        "apps": 3,
+        "goals": 1,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "7",
+        "name": "2021 - Wiosna",
+        "team": "IST Trade",
+        "apps": 2,
+        "goals": 3,
+        "assists": 1,
         "motm": 0,
         "yellow": 0,
         "red": 0

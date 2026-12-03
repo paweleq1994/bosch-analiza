@@ -9,6 +9,21 @@ spec=importlib.util.spec_from_file_location("vid",Path(__file__).resolve().paren
 mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
 
 class Videos(unittest.TestCase):
+    def test_exact_upload_date_replaces_stale_auto_link_without_changing_reviewed_links(self):
+        matches = [
+            {"id": "old", "date": "2024-01-21", "opponent": "4Technology", "gf": 0, "ga": 2},
+            {"id": "new", "date": "2026-11-29", "opponent": "4Technology", "gf": 0, "ga": 2},
+        ]
+        video = {"id": "example", "title": "4Technology 2:0 Bosch | 2nd half", "date": "2026-12-03",
+                 "match_id": "old", "status": "matched_auto"}
+        snapshot = {"videos": [video, {**video, "id": "reviewed"}], "manual_bindings": {"reviewed": {"match_id": "old"}}}
+        mod.reconcile_recordings(snapshot, matches)
+        self.assertEqual((video["match_id"], video["segment"]), ("new", "II połowa"))
+        self.assertEqual(snapshot["videos"][1]["match_id"], "old")
+        mod.reconcile_recordings(snapshot, matches[:1])
+        self.assertEqual((video["match_id"], video["status"]), (None, "needs_review"))
+        self.assertIsNone(mod.match_video({**video, "title": "Superpuchar Bosch 0:2 4Technology"}, matches))
+
     def test_public_archive_dates_are_normalized_and_newer_2026_films_are_present(self):
         site=json.loads((Path(__file__).resolve().parents[1]/"docs/assets/data.json").read_text("utf-8"))
         for video in site["videos"]:

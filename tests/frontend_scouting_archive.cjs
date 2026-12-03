@@ -18,7 +18,9 @@ for (const team of db.teams) {
     const card = evaluate("teamCard(selectedTeam)");
     assert.ok(!card.includes("Utrzymanie (prognoza)"));
     assert.ok(!card.includes("Dane:"));
-    assert.ok(card.includes(team.hall && team.orlik ? "Wyniki z 2 sezonów" : "Wyniki z 1 sezonu"));
+    const count = [team.hall, team.orlik, team.current_hall].filter(Boolean).length;
+    assert.ok(card.includes(count === 1 ? "Wyniki z 1 sezonu" : `Wyniki z ${count} sezonów`));
+    assert.ok(card.includes("Hala 2026/27"));
     const players = evaluate("keyPlayers(selectedTeam,3)");
     for (const player of team.players.slice(0,3)) assert.ok(players.includes(player.name));
     assert.ok(players.includes("liderzy goli i asyst"));
@@ -26,14 +28,14 @@ for (const team of db.teams) {
     assert.equal(players.split(`href="${source}"`).length-1,1);
     const career = evaluate("allTimeThreats(selectedTeam)");
     assert.ok(career.includes("Dorobek z całej kariery w PLP, także z innych klubów"));
-    assert.ok(career.includes("Bramkarze z klasyfikacji all time"));
+    assert.equal(career.includes("Bramkarze z klasyfikacji all time"), team.all_time_players.goalkeepers.length > 0);
     for (const player of [...team.all_time_players.scorers,...team.all_time_players.goalkeepers]) {
         assert.ok(career.includes(player.name));
         assert.equal(career.split(`href="${player.profile_url}"`).length-1,1);
         assert.ok(career.includes(player.club_season));
     }
     assert.equal(career.split('href="https://podlaskaliga.pl/lista/alltime-strzelec/"').length-1,1);
-    assert.equal(career.split('href="https://podlaskaliga.pl/lista/bramkarze-alltime/"').length-1,1);
+    assert.equal(career.split('href="https://podlaskaliga.pl/lista/bramkarze-alltime/"').length-1,Number(team.all_time_players.goalkeepers.length > 0));
 }
 nodes["bosch-data"]={};
 evaluate("bosch()");

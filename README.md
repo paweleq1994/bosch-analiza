@@ -4,6 +4,12 @@ Statyczne archiwum drużyny: oficjalne protokoły PLP, historia zawodników, ana
 
 **[Portal](https://paweleq1994.github.io/bosch-analiza/)** · **[Excel](https://paweleq1994.github.io/bosch-analiza/downloads/bosch-kompendium.xlsx)** · **[Stan wszystkich 20 punktów](reports/implementation-status.md)**
 
+## Hala 2026/27
+
+Wyniki, składy i nagrania z aktualnej I ligi są w [karcie sezonu](https://paweleq1994.github.io/bosch-analiza/#/season/150). Terminarz obejmuje ogłoszone spotkania. Punkty i występy pochodzą z rozegranych meczów. [Tabela PLP](https://podlaskaliga.pl/tabela/1-liga-hala26-27/).
+
+Po trzech kolejkach, 3 grudnia 2026 r., archiwum obejmuje 116 meczów ligowych i 47 zawodników. Wszystkie trzy spotkania hali mają protokół i nagrania. Trzy filmy z Superpucharu przeciwko INTaF prowadzą do osobnego protokołu pucharowego.
+
 ## Zweryfikowany snapshot — 19.10.2026
 
 | Zakres | Stan |

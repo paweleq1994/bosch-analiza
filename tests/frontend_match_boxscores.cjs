@@ -15,9 +15,10 @@ vm.runInContext("DB = database", context);
 
 const show = expression => vm.runInContext(expression, context);
 
-assert.equal(database.matches.length, 113);
-assert.equal(database.matches.filter(match => match.player_performance_source).length, 113);
-assert.equal(database.matches.reduce((sum, match) => sum + match.player_performance.length, 0), 988);
+const historical = database.matches.filter(match => match.date <= "2026-10-17");
+assert.equal(historical.length, 113);
+assert.equal(database.matches.filter(match => match.player_performance_source).length, database.matches.length);
+assert.equal(historical.reduce((sum, match) => sum + match.player_performance.length, 0), 988);
 
 const fixture = database.matches.find(match => match.id === "7416");
 assert.ok(fixture.player_performance.some(player => player.player_id === "1960"));

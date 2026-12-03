@@ -14,10 +14,12 @@ assert all(team["scouting_status"]=="statistical_only" for team in teams)
 assert all(not team["observations"] for team in teams)
 assert all(video.get("url","").startswith("https://www.youtube.com/watch?v=") for team in teams for video in team["videos"])
 assert all(team["plan_a"] and team["plan_b"] for team in teams)
-assert all(player.get("source_url","").startswith("https://podlaskaliga.pl/") and player.get("source_season")
-           and player.get("name") and not player["name"].startswith("Zawodnik #")
-           for team in teams for player in team["players"])
 for team in teams:
+    for player in team["players"]:
+        assert (player.get("source_url","").startswith("https://podlaskaliga.pl/") and player.get("source_season")
+                and player.get("name") and not player["name"].startswith("Zawodnik #")), (
+                    f"Missing player identity or source: {team['name']} — {player.get('name')}"
+                )
     career=team["all_time_players"]
     assert len(career["scorers"])<=3 and len(career["goalkeepers"])<=2
     players=career["scorers"]+career["goalkeepers"]
@@ -32,4 +34,4 @@ for team in teams:
                and 0<=player["rating"]<=5 for player in career["goalkeepers"])
 assert data["meta"]["forecast_not_confirmed"] or all(team["status"]=="confirmed_from_table" for team in teams)
 assert (p/"docs/scouting.html").exists()
-print("Scouting validation OK:",len(teams),"provisional opponents")
+print("Scouting validation OK:",len(teams),"opponents")

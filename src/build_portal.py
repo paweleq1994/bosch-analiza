@@ -344,8 +344,10 @@ def main() -> None:
             video_by_id[video_id]["match_id"] = str(binding.get("match_id") or "") or None
             video_by_id[video_id]["segment"] = binding.get("segment", video_by_id[video_id].get("segment") or "")
             status = "matched_manual" if video_by_id[video_id]["match_id"] else binding.get("status", "rejected")
-            if status not in {"matched_manual", "rejected", "ignored", "needs_review"}:
+            if status not in {"matched_manual", "rejected", "ignored", "needs_review", "verified_cup"}:
                 raise ValueError("Invalid manually reviewed video status")
+            if status == "verified_cup" and not binding.get("verification_source", "").startswith("https://podlaskaliga.pl/wydarzenie/"):
+                raise ValueError("A cup recording requires an official fixture link")
             video_by_id[video_id]["status"] = status
             for key in ("review_reason", "reviewed_at", "review_category", "verification_source"):
                 if key in binding:
@@ -675,7 +677,7 @@ def main() -> None:
             stats = player.setdefault("season_stats", {})
             # Historical list team fields can refer to the current club.
             # A past season requires independent player-season evidence.
-            if sid not in stats and sid != seasons[-1]["id"]:
+            if sid not in stats and sid != seasons[-1]["id"] and not roster.get("captured_current"):
                 continue
             player.setdefault("roster_seasons", {})[sid] = member
             if sid not in stats:
@@ -709,7 +711,8 @@ def main() -> None:
             season_stats[SEASON_2026] = player["orlik2026"]
         history = []
         for sid, stat in details.items():
-            if (str(sid) in ("119","127","140","145") or stat.get("origin") == "plp_untagged_protocol") and (stat.get("apps") or 0)>0:
+            if (str(sid) in ("119","127","140","145") or "superpuchar" in str(stat.get("name") or "").lower()
+                    or stat.get("origin") in {"plp_public_supercup", "plp_cup_protocols", "plp_untagged_protocol"}) and (stat.get("apps") or 0)>0:
                 history.append({"sid":str(sid),"name":stat.get("name") or ("Superpuchar "+str(sid)),
                     "apps":stat.get("apps"),"goals":stat.get("goals"),
                     "assists":stat.get("assists"),"motm":stat.get("motm"),
@@ -810,7 +813,9 @@ def main() -> None:
     output = {
         "meta": {
             "title": "Bosch Service Tech-Car",
-            "source_updated": recap.get("generated_at") or report.get("generated_at", ""),
+            "source_updated": max([recap.get("generated_at", "")[:10]]
+                                  + [m["date"] for m in matches]
+                                  + [v.get("date") or "" for v in video_by_id.values()]),
             "seasons_count": len(seasons),
             "archive_generated": report.get("generated_at", ""),
             "video_archive_generated": archive.get("generated_at", ""),

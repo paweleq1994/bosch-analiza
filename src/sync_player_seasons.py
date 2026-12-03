@@ -31,7 +31,8 @@ def parse_player(data):
             if stats["apps"] is None:continue
             if sid in output:
                 # Do not silently double-count two entries in different leagues.
-                if output[sid] != stats: raise ValueError(f"Conflicting season entry {sid}")
+                if any(output[sid][key] != value for key, value in stats.items()):
+                    raise ValueError(f"Conflicting season entry {sid}")
                 continue
             output[str(sid)]={**stats,"name":str(stat.get("name") or ""),"origin":"PLP SportsPress"}
     return output
@@ -115,6 +116,9 @@ def main():
         if (match:=match_public_profile(str(row.get("name") or ""),profiles)) is not None
     }
     roster_ids={pid for pid, profile in profiles.items() if profile.get("source")=="verified_official_roster"}
+    rosters = json.loads((ROOT / "data/player_rosters.json").read_text(encoding="utf-8"))
+    roster_ids.update(pid for season in rosters.values() if season.get("captured_current")
+                      for pid in season["members"])
     ids=sorted({str(p["id"]) for p in portal.get("players",[]) if str(p["id"]).isdigit()}|current_ids|verified_goal_ids|roster_ids,key=int)
     careers_file=ROOT/"data"/"player_career_updates.json"
     previous_careers=json.loads(careers_file.read_text(encoding="utf-8")) if careers_file.exists() else {}

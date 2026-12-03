@@ -4445,6 +4445,121 @@
         }
       ],
       "administrative_goals": 0
+    },
+    {
+      "id": "13920",
+      "sid": "150",
+      "date": "2026-11-15",
+      "opponent": "Hanbud",
+      "event_url": "https://podlaskaliga.pl/wydarzenie/hanbud-vs-bosch-service-tech-car-3/",
+      "score": "1:3",
+      "official_team_goals": 1,
+      "page_status": "ok",
+      "protocol_player_goals": 1,
+      "protocol_on_field_goals": 1,
+      "opponent_own_goals": 0,
+      "bosch_own_goals": 0,
+      "bosch_own_goal_scorers": [],
+      "unreadable_goal_markers": 0,
+      "unreadable_goal_marker_players": [],
+      "scorers": [
+        {
+          "name": "Rogon Damian",
+          "player_id": "13196",
+          "goals": 1,
+          "own_goals": 0,
+          "goal_minutes": [
+            "13"
+          ],
+          "profile_url": "https://podlaskaliga.pl/zawodnik/rogon-damian/"
+        }
+      ],
+      "administrative_goals": 0,
+      "audit_origin": "plp_event_api_verified"
+    },
+    {
+      "id": "13935",
+      "sid": "150",
+      "date": "2026-11-21",
+      "opponent": "Top Auto",
+      "event_url": "https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car-2/",
+      "score": "7:0",
+      "official_team_goals": 7,
+      "page_status": "ok",
+      "protocol_player_goals": 7,
+      "protocol_on_field_goals": 7,
+      "opponent_own_goals": 0,
+      "bosch_own_goals": 0,
+      "bosch_own_goal_scorers": [],
+      "unreadable_goal_markers": 0,
+      "unreadable_goal_marker_players": [],
+      "scorers": [
+        {
+          "name": "Jurkowicz Rafał",
+          "player_id": "7272",
+          "goals": 2,
+          "own_goals": 0,
+          "goal_minutes": [
+            "19",
+            "30"
+          ],
+          "profile_url": "https://podlaskaliga.pl/zawodnik/jurkowicz-rafal/"
+        },
+        {
+          "name": "Karpowicz Kamil",
+          "player_id": "13194",
+          "goals": 2,
+          "own_goals": 0,
+          "goal_minutes": [
+            "27",
+            "32"
+          ],
+          "profile_url": "https://podlaskaliga.pl/zawodnik/karpowicz-kamil/"
+        },
+        {
+          "name": "Muczyński Karol",
+          "player_id": "8656",
+          "goals": 2,
+          "own_goals": 0,
+          "goal_minutes": [
+            "26",
+            "28"
+          ],
+          "profile_url": "https://podlaskaliga.pl/zawodnik/muczynski-karol/"
+        },
+        {
+          "name": "Rogon Damian",
+          "player_id": "13196",
+          "goals": 1,
+          "own_goals": 0,
+          "goal_minutes": [
+            "13"
+          ],
+          "profile_url": "https://podlaskaliga.pl/zawodnik/rogon-damian/"
+        }
+      ],
+      "administrative_goals": 0,
+      "audit_origin": "plp_event_api_verified"
+    },
+    {
+      "id": "13969",
+      "sid": "150",
+      "date": "2026-11-29",
+      "opponent": "4Technology",
+      "event_url": "https://podlaskaliga.pl/wydarzenie/4technology-vs-bosch-service-tech-car-2/",
+      "score": "0:2",
+      "official_team_goals": 0,
+      "page_status": "ok",
+      "protocol_player_goals": 0,
+      "protocol_on_field_goals": 0,
+      "opponent_own_goals": 0,
+      "bosch_own_goals": 0,
+      "bosch_own_goal_scorers": [],
+      "unreadable_goal_markers": 0,
+      "unreadable_goal_marker_players": [],
+      "scorers": [],
+      "administrative_goals": 0,
+      "audit_origin": "plp_event_api_verified"
     }
   ]
 }

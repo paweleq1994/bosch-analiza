@@ -28,10 +28,12 @@ class DuplicateGoalkeeperTests(unittest.TestCase):
 
     def test_career_totals_and_hala_2025_26(self):
         player = next(p for p in self.database["players"] if p["id"] == "7284")
-        self.assertEqual((player["apps"], player["goals"], player["assists"]), (94, 2, 7))
+        later_apps = sum(row["apps"] for row in player["season_history"]
+                         if str(row["sid"]).isdigit() and int(row["sid"]) > 148)
+        self.assertEqual((player["apps"], player["goals"], player["assists"]), (94 + later_apps, 2, 7))
         self.assertEqual((player["motm"], player["yellow"], player["red"]), (10, 5, 2))
-        self.assertEqual((player["bosch_totals"]["apps"], player["bosch_totals"]["goals"]), (94, 2))
-        self.assertEqual((player["career_totals"]["apps"], player["career_totals"]["goals"]), (94, 2))
+        self.assertEqual((player["bosch_totals"]["apps"], player["bosch_totals"]["goals"]), (94 + later_apps, 2))
+        self.assertEqual((player["career_totals"]["apps"], player["career_totals"]["goals"]), (94 + later_apps, 2))
 
         season = player["season_stats"]["146"]
         self.assertEqual((season["apps"], season["goals"], season["assists"]), (8, 1, 0))

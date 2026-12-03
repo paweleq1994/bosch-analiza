@@ -97,7 +97,8 @@ def match_video(video,matches):
     if video.get("status") in {"ignored", "rejected"} or video.get("review_category") in {"outside_plp", "possible_plp_tournament"}:
         return None
     title = video["title"]
-    if "bosch" not in norm(title):
+    normalized_title = norm(title)
+    if "bosch" not in normalized_title or re.search(r"\b(superpuchar|super cup)\b", normalized_title):
         return None
 
     aliases = {}
@@ -136,6 +137,15 @@ def match_video(video,matches):
 
     return None
 
+def video_segment(title):
+    title = norm(title)
+    if re.search(r"\b(?:(?:ii|2) po|(?:2nd|second) half\b)", title):
+        return "II połowa"
+    if re.search(r"\b(?:(?:i|1) po|(?:1st|first) half\b)", title):
+        return "I połowa"
+    return ""
+
+
 def list_channel(source):
     channel_id=source.get("channel_id")
     tab=source.get("tab", "videos")
@@ -154,7 +164,7 @@ def list_channel(source):
     entries=json.loads(run.stdout).get("entries") or []
     return [{"id":str(v.get("id") or ""),"title":v.get("title") or "",
              "url":"https://www.youtube.com/watch?v="+str(v.get("id") or ""),
-             "date":iso_date(v.get("upload_date")),"channel":source["name"],"segment":("II połowa" if re.search(r"\b(ii|2)\s+po",norm(v.get("title"))) else "I połowa" if re.search(r"\b(i|1)\s+po",norm(v.get("title"))) else ""),
+             "date":iso_date(v.get("upload_date")),"channel":source["name"],"segment":video_segment(v.get("title")),
              "match_id":None,"status":"needs_review"} for v in entries
             if VIDEO_ID.fullmatch(str(v.get("id") or ""))
             and (not source.get("title_contains") or norm(source["title_contains"]) in norm(v.get("title")))]
@@ -193,17 +203,31 @@ def sync(sources,previous,site,archives):
     return {"videos":sorted(existing.values(),key=lambda v:(v.get("date") or "",v["id"])),
             "manual_bindings":previous.get("manual_bindings",{})},total_new,warnings
 
+def reconcile_recordings(updated, fixtures):
+    for video in updated["videos"]:
+        if video["id"] in updated["manual_bindings"] or video.get("status") not in {"needs_review", "matched_auto"}:
+            continue
+        # A flat playlist often omits the date. Decide only after the metadata
+        # lookup, with fixtures discovered in this very same synchronization.
+        video["segment"] = video.get("segment") or video_segment(video["title"])
+        target = match_video(video, fixtures) if iso_date(video.get("date")) else None
+        video.update(match_id=target, status="matched_auto" if target else "needs_review")
+
+
 def main():
     sources=json.loads(SOURCES.read_text(encoding="utf-8")).get("channels",[])
     previous=json.loads(OVERRIDES.read_text(encoding="utf-8")) if OVERRIDES.exists() else {"videos":[]}
     site=json.loads(SITE.read_text(encoding="utf-8"))
+    league = json.loads((ROOT / "data/league_updates.json").read_text(encoding="utf-8"))
+    fixtures = {str(m["id"]): m for m in [*site["matches"], *league["matches"]]}
+    site["matches"] = list(fixtures.values())
     updated,count,warnings=sync(sources,previous,site,list_channel)
     updated,metadata_warnings=refresh_metadata(updated,site)
+    reconcile_recordings(updated, site["matches"])
     warnings.extend(metadata_warnings)
     for warning in warnings:print("Video source warning:",warning,file=sys.stderr)
     out=json.dumps(updated,ensure_ascii=False,indent=2)+"\n"
     if not OVERRIDES.exists() or out!=OVERRIDES.read_text(encoding="utf-8"):OVERRIDES.write_text(out,encoding="utf-8")
-    matches={v["match_id"] for v in updated["videos"] if v.get("status")=="matched_auto" and v.get("match_id","").startswith("orlik26-")}
-    print(f"Video scan: {count} discovered, {len(matches)}/15 Orlik 2026 games matched, {len(warnings)} warnings")
+    print(f"Video scan: {count} discovered, {len(warnings)} warnings")
 
 if __name__=="__main__":main()

@@ -24,7 +24,8 @@ def build_report(database: dict) -> str:
     unmatched = [video for video in videos if not video.get("match_id")]
     rejected = [video for video in unmatched if video.get("status") == "rejected"]
     ignored = [video for video in unmatched if video.get("status") == "ignored"]
-    pending = [video for video in unmatched if video.get("status") not in {"rejected", "ignored"}]
+    cups = [video for video in unmatched if video.get("status") == "verified_cup"]
+    pending = [video for video in unmatched if video.get("status") not in {"rejected", "ignored", "verified_cup"}]
 
     report = [
         "# Bosch — źródłowy audyt nagrań YouTube",
@@ -80,6 +81,10 @@ def build_report(database: dict) -> str:
             f"| [{title}]({video['url']}) | {channel} | {candidate_label} | {review} |"
         )
 
+    if cups:
+        report += ["", "## Potwierdzone nagrania pucharowe", ""]
+        for video in cups:
+            report.append(f"- [{video['title']}]({video['url']}) · [Protokół PLP]({video['verification_source']})")
     report += ["", "## Filmy poza PLP — pomijane w archiwum i dopasowywaniu", "",
                "| Film | Źródło klasyfikacji | Data przeglądu |", "|---|---|---|"]
     for video in ignored:

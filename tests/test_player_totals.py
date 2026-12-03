@@ -13,7 +13,8 @@ class PlayerTotalsTests(unittest.TestCase):
         careers=json.loads((root/"data/player_career_updates.json").read_text(encoding="utf-8"))
         snapshots=json.loads((root/"data/player_html_career_snapshot.json").read_text(encoding="utf-8"))["players"]
         reconcile_public_supercups(data,careers,snapshots)
-        result=bosch_totals(data["1960"])
+        historical = {sid: row for sid, row in data["1960"].items() if int(sid) <= 148}
+        result=bosch_totals(historical)
         self.assertEqual((result["apps"],result["goals"],result["assists"],result["motm"]),(109,24,33,4))
 
     def test_supercup_reconciliation_is_idempotent_and_does_not_import_other_clubs(self):

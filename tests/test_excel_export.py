@@ -38,9 +38,10 @@ class ExcelExportTests(unittest.TestCase):
             row for row in list(players.iter_rows(min_row=2))
             if row[0].value == "1960"
         )
-        self.assertEqual(moskal[9].value, 139)
-        self.assertEqual(moskal[10].value, 31)
-        self.assertEqual(moskal[11].value, 41)
+        source = next(p["career_totals"] for p in self.db["players"] if p["id"] == "1960")
+        self.assertEqual(moskal[9].value, source["apps"])
+        self.assertEqual(moskal[10].value, source["goals"])
+        self.assertEqual(moskal[11].value, source["assists"])
         self.assertEqual(
             moskal[13].hyperlink.target,
             "https://podlaskaliga.pl/zawodnik/moskal-pawel/",

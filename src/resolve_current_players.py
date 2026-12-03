@@ -197,10 +197,13 @@ def clean_roster_name(value):
     return unescape(re.sub(r"<[^>]*>", " ", str(value))).strip()
 
 
-def refresh_rosters(seasons, previous, fetch=fetch_json):
+def refresh_rosters(seasons, previous, fetch=fetch_json, latest_sid=None):
     result = dict(previous)
     warnings = []
     for season in seasons:
+        sid = str(season["id"])
+        if sid != latest_sid and previous.get(sid, {}).get("captured_current"):
+            continue
         try:
             rows, page = [], 1
             while True:
@@ -212,7 +215,9 @@ def refresh_rosters(seasons, previous, fetch=fetch_json):
                 if len(batch) < 100:
                     break
                 page += 1
-            result[str(season["id"])] = roster_season(season, rows)
+            result[sid] = roster_season(season, rows)
+            if sid == latest_sid:
+                result[sid]["captured_current"] = True
         except Exception as error:
             warnings.append(f"roster {season['id']}: {type(error).__name__}: {error}")
     return result, warnings
@@ -228,9 +233,11 @@ def main() -> None:
         if not entry.get("player_id")
     ]
     profiles, warnings = resolve(existing, recap.get("player_leaders", []) + extra_scorers)
-    seasons = json.loads((ROOT / "data/league_updates.json").read_text(encoding="utf-8"))["season_rows"]
+    league = json.loads((ROOT / "data/league_updates.json").read_text(encoding="utf-8"))
+    seasons = league["season_rows"]
+    latest = max(league["matches"], key=lambda match: match["date"], default={})
     old_rosters = json.loads(ROSTERS.read_text(encoding="utf-8")) if ROSTERS.exists() else {}
-    rosters, roster_warnings = refresh_rosters(seasons, old_rosters)
+    rosters, roster_warnings = refresh_rosters(seasons, old_rosters, latest_sid=latest.get("sid"))
     warnings.extend(roster_warnings)
     ROSTERS.write_text(json.dumps(rosters, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for record in rosters.values():

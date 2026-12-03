@@ -19,8 +19,8 @@ class PlayerCoverageAuditTests(unittest.TestCase):
     def test_all_historical_players_covered_by_audit(self):
         report = audit_player_coverage.build_report(self.database)
         self.assertIn(f"Zawodnicy: **{len(self.database['players'])}**", report)
-        self.assertIn("Oficjalne protokoły bramkowe: **113**", report)
-        self.assertIn("Bramki drużyny: **293**, nierozliczone: **0**", report)
+        self.assertIn(f"Oficjalne protokoły bramkowe: **{sum(bool(m.get('goal_protocol', {}).get('verified')) for m in self.database['matches'])}**", report)
+        self.assertIn(f"Bramki drużyny: **{sum(m['gf'] for m in self.database['matches'])}**, nierozliczone: **0**", report)
         self.assertIn("Samobóje Boscha: **6**", report)
         self.assertIn("Występy", report)
         self.assertIn("Asysty", report)

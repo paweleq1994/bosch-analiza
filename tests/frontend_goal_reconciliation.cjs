@@ -23,7 +23,8 @@ assert.ok(recordsPage.includes("Administracyjne"));
 assert.ok(recordsPage.includes("Do wyjaśnienia"));
 assert.ok(recordsPage.includes("https://podlaskaliga.pl/wydarzenie/ost-sport-vs-bosch-service-tech-car-2/"));
 assert.ok(recordsPage.includes("Pozostała różnica: <strong>0</strong>"));
-assert.ok(recordsPage.includes("293 = 289 goli zawodników + 3 samobóje rywali + 1 administracyjny"));
+const goals = field => database.analysis.player_goal_coverage.reduce((total, season) => total + season[field], 0);
+assert.ok(recordsPage.includes(`${goals("team_goals")} = ${goals("attributed_goals")} goli zawodników + ${goals("opponent_own_goals")} samobóje rywali + ${goals("administrative_goals")} administracyjny`));
 
 const pietruczuk = database.players.find(player => player.name.toLowerCase().includes("pietruczuk"));
 assert.ok(pietruczuk, "Pietruczuk must be visible as a Bosch scorer");

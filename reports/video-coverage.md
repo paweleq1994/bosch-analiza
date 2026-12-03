@@ -6,12 +6,12 @@ gdy wiele meczów pasuje, materiał pozostaje nieprzypisany.
 
 ## Podsumowanie
 
-- Mecze z materiałem wideo: **54 / 113**
+- Mecze z materiałem wideo: **57 / 116**
 - Mecze bez materiału wideo: **59**
-- Znane filmy: **122**
-- Filmy bez powiązanego meczu: **11**
+- Znane filmy: **131**
+- Filmy bez powiązanego meczu: **14**
 - Materiały oczekujące na identyfikację: **3**; odrzucone powiązania / materiały spoza meczów: **3**
-- Filmy pomijane poza PLP: **5**; widoczne w archiwum: **117**
+- Filmy pomijane poza PLP: **5**; widoczne w archiwum: **126**
 
 ## Pokrycie według sezonów
 
@@ -25,6 +25,7 @@ gdy wiele meczów pasuje, materiał pozostaje nieprzypisany.
 | Orlik 2025 | 14 | 7 | 7 |
 | Hala 2025/2026 | 15 | 0 | 15 |
 | Orlik 2026 | 15 | 15 | 0 |
+| Hala 2026/2027 | 3 | 3 | 0 |
 
 ## Nieprzypisane materiały
 
@@ -33,6 +34,12 @@ gdy wiele meczów pasuje, materiał pozostaje nieprzypisany.
 | [Bosch Tech Car Service - Rambo](https://www.youtube.com/watch?v=ip4f5qE7-Cs) | Piotr Gołabeski | Brak jednoznacznego dopasowania | Użytkownik wskazał 19.10.2026 prawdopodobny Superpuchar lub inny turniej PLP. Rozpoznanie nie jest pewne; brak potwierdzonej nazwy rozgrywek, daty meczu i protokołu. Materiał zachowany do identyfikacji poza meczami ligowymi. |
 | [Bosch Tech Car Service - Krokus](https://www.youtube.com/watch?v=2TgTJHeWd4o) | Piotr Gołabeski | Brak jednoznacznego dopasowania | Użytkownik wskazał 19.10.2026 prawdopodobny Superpuchar lub inny turniej PLP. Rozpoznanie nie jest pewne; brak potwierdzonej nazwy rozgrywek, daty meczu i protokołu. Materiał zachowany do identyfikacji poza meczami ligowymi. |
 | [Bosch Tech Car Service - Prestige](https://www.youtube.com/watch?v=o4tWJ0ngczs) | Piotr Gołabeski | Brak jednoznacznego dopasowania | Użytkownik wskazał 19.10.2026 prawdopodobny Superpuchar lub inny turniej PLP. Rozpoznanie nie jest pewne; brak potwierdzonej nazwy rozgrywek, daty meczu i protokołu. Materiał zachowany do identyfikacji poza meczami ligowymi. |
+
+## Potwierdzone nagrania pucharowe
+
+- [PLP Super Cup Bosch Service Tech-Car 0:0 Intaf | FIRST HALF](https://www.youtube.com/watch?v=FM8bDVE15dQ) · [Protokół PLP](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-intaf-2/)
+- [Superpuchar PLP Bosch Service Tech-Car 0:0 Intaf | II POŁOWA ](https://www.youtube.com/watch?v=kxxDpxzan8Q) · [Protokół PLP](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-intaf-2/)
+- [Superpuchar PLP Bosch Service Tech-Car 0:0 Intaf (Karne 7:8)](https://www.youtube.com/watch?v=3N0u9sVpYf4) · [Protokół PLP](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-intaf-2/)
 
 ## Filmy poza PLP — pomijane w archiwum i dopasowywaniu
 
