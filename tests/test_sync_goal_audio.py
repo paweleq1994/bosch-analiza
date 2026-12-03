@@ -16,6 +16,9 @@ from video_goal_evidence import aligned_goal_time, chapter_time, preferred_goal_
 class GoalAudioTests(unittest.TestCase):
     def setUp(self):
         self.db = json.loads((ROOT / "docs/assets/data.json").read_text(encoding="utf-8"))
+        # Fix the test fixture at the first upload even after the second half goes live.
+        self.db["videos"] = [v for v in self.db["videos"] if v.get("match_id") != "13969"
+                             or v["id"] in {"kVvQ0W43l9s", "lW2UREEXQW0"}]
         rows = json.loads((ROOT / "data/video_goal_evidence.json").read_text(encoding="utf-8"))["entries"]
         self.ref = dict(next(r for r in rows if r["video_id"] == "kVvQ0W43l9s" and r["minute"] == "13"),
                         preferred_segment="I połowa")

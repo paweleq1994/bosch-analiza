@@ -127,7 +127,10 @@ def validate(database: dict, source: dict) -> list[dict]:
 
         if review_method == "official_youtube_chapter" and "author_timecode" in row:
             proof = row["author_timecode"]
-            if (video_source_priority(video.get("channel")) != 0
+            requested = any(r.get("preferred_segment") == video.get("segment") and r["match_id"] == match_id
+                            and r["player_id"] == player_id and r["minute"] == minute
+                            and r.get("side", "bosch") == side for r in anchors.values())
+            if (not requested or video_source_priority(video.get("channel")) != 0
                     or proof.get("video_id") != video_id
                     or chapter_time(proof.get("line", ""), scorer["name"], minute) != timestamp):
                 raise ValueError("Invalid uploader goal timecode")

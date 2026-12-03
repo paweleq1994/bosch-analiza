@@ -187,8 +187,9 @@ def list_channel(source):
     if channel_id and video_source_priority(source["name"]) == 0:
         try:
             recent = channel_feed(channel_id)
-        except (OSError, ET.ParseError):
-            pass  # The complete channel archive remains available independently.
+            print(f"Public YouTube feed: {len(recent)} recent Marta uploads with publication metadata.")
+        except (OSError, ET.ParseError) as error:
+            print(f"Marta feed unavailable ({type(error).__name__}). Checking the complete channel archive.")
     try:
         run=subprocess.run(command,capture_output=True,text=True,timeout=120)
         if run.returncode:raise RuntimeError(run.stderr.strip()[-500:] or "yt-dlp unavailable")

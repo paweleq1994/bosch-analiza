@@ -133,7 +133,7 @@ def sync(database: dict, source: dict, channel_ids: dict, features, feed=None) -
                             if (stamp := chapter_time(line, scorer, ref["minute"])) is not None]
                 if len(chapters) == 1:
                     timestamp, line = chapters[0]
-                    if not candidate.get("length_seconds") or timestamp < candidate["length_seconds"]:
+                    if timestamp < (candidate.get("length_seconds") or 7200):
                         added.append({
                             **identity, "video_id": candidate["id"], "timestamp_seconds": timestamp,
                             "verification_source": "official_youtube_chapter",
