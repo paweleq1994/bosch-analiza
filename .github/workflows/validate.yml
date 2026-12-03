@@ -114,8 +114,9 @@ jobs:
           sys.path.insert(0, "src")
           from sync_goal_audio import download_features, match_windows, aligned_goal_time
           with tempfile.TemporaryDirectory() as folder:
-              plp = download_features(Path(folder), "kVvQ0W43l9s", "UCd0p73Dp5Eya7c4tQ8EoLZA")
               marta = download_features(Path(folder), "lW2UREEXQW0", "UC8oNVqlQRsmNBPHYFgJaQsw")
+              print("Public Marta track decoded", flush=True)
+              plp = download_features(Path(folder), "kVvQ0W43l9s", "UCd0p73Dp5Eya7c4tQ8EoLZA")
               result = aligned_goal_time(match_windows(plp, marta, 1022))
               print("First goal mapped to Marta's video, seconds:", result)
               assert result is not None and abs(result - 745) <= 3
