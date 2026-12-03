@@ -38,6 +38,17 @@
       }
     },
     {
+      "player_id": "2128",
+      "evidence": "wordpress_parent",
+      "photo": {
+        "id": "3481",
+        "url": "https://podlaskaliga.pl/wp-content/uploads/1995/01/Patryk-Chmielewski.jpg",
+        "alt": "",
+        "published": "2021-07-09T11:13:38",
+        "featured": false
+      }
+    },
+    {
       "player_id": "4577",
       "evidence": "wordpress_parent",
       "photo": {
@@ -173,6 +184,20 @@
       "team": "OST Sport"
     },
     {
+      "player_id": "2128",
+      "media_id": "12706",
+      "url": "https://podlaskaliga.pl/wp-content/uploads/2021/05/Ist-trade.png",
+      "evidence": "historical_team_archive",
+      "team": "IST Trade"
+    },
+    {
+      "player_id": "2128",
+      "media_id": "12842",
+      "url": "https://podlaskaliga.pl/wp-content/uploads/2021/05/Ist-Trade.jpg",
+      "evidence": "historical_team_archive",
+      "team": "IST Trade"
+    },
+    {
       "player_id": "2204",
       "media_id": "2259",
       "url": "https://podlaskaliga.pl/wp-content/uploads/2021/05/Znienacka.jpg",
@@ -264,8 +289,8 @@
       "team": "Eskular"
     }
   ],
-  "searches": 193,
-  "last_scan_date": "2026-10-24",
+  "searches": 222,
+  "last_scan_date": "2026-12-03",
   "club_scan_version": 2,
-  "historical_clubs_scanned": 64
+  "historical_clubs_scanned": 76
 }

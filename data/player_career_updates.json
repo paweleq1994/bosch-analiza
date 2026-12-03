@@ -2348,12 +2348,23 @@
     "yellow": 0,
     "red": 0,
     "source": "PLP SportsPress",
-    "seasons": 2,
+    "seasons": 3,
     "teams": 1,
     "season_rows": [
       {
-        "sid": "148",
-        "name": "Orlik 2026",
+        "sid": "150",
+        "name": "Hala 2026/2027",
+        "team": "Bosch Service Tech-Car",
+        "apps": 0,
+        "goals": 0,
+        "assists": 0,
+        "motm": 0,
+        "yellow": 0,
+        "red": 0
+      },
+      {
+        "sid": "149",
+        "name": "Superpuchar 2026",
         "team": "Bosch Service Tech-Car",
         "apps": 0,
         "goals": 0,

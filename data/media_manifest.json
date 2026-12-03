@@ -586,6 +586,20 @@
       "kind": "players",
       "id": "12288",
       "photos": []
+    },
+    {
+      "kind": "players",
+      "id": "2128",
+      "photos": [
+        {
+          "id": "3481",
+          "url": "https://podlaskaliga.pl/wp-content/uploads/1995/01/Patryk-Chmielewski.jpg",
+          "alt": "",
+          "published": "2021-07-09T11:13:38",
+          "featured": true,
+          "local": "media/2d45c50c6eede99d7b3366a5.jpg"
+        }
+      ]
     }
   ],
   "notes": "Public PLP media attached to team/player profiles and uniquely matched detached WordPress media. Caption-only mentions are not treated as confirmed portraits."

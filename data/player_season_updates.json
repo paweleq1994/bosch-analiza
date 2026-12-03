@@ -1762,6 +1762,26 @@
     }
   },
   "13060": {
+    "149": {
+      "apps": 0,
+      "goals": 0,
+      "assists": 0,
+      "motm": 0,
+      "yellow": 0,
+      "red": 0,
+      "name": "Superpuchar 2026",
+      "origin": "PLP SportsPress"
+    },
+    "150": {
+      "apps": 0,
+      "goals": 0,
+      "assists": 0,
+      "motm": 0,
+      "yellow": 0,
+      "red": 0,
+      "name": "Hala 2026/2027",
+      "origin": "PLP SportsPress"
+    },
     "146": {
       "apps": 1,
       "goals": 1,
@@ -1770,16 +1790,6 @@
       "yellow": 0,
       "red": 0,
       "name": "Hala 2025/2026",
-      "origin": "PLP SportsPress"
-    },
-    "148": {
-      "apps": 0,
-      "goals": 0,
-      "assists": 0,
-      "motm": 0,
-      "yellow": 0,
-      "red": 0,
-      "name": "Orlik 2026",
       "origin": "PLP SportsPress"
     }
   },
