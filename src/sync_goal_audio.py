@@ -81,7 +81,17 @@ def download_features(folder: Path, video_id: str, channel_id: str) -> np.ndarra
         "-o", str(folder / (video_id + ".%(ext)s")), "--print", "after_move:filepath",
         f"https://www.youtube.com/watch?v={video_id}",
     ]
-    result = subprocess.run(command, capture_output=True, text=True, timeout=150, check=True)
+    result = subprocess.run(command, capture_output=True, text=True, timeout=150)
+    if result.returncode:
+        # Keep signed URLs and other transient request details out of the public job log.
+        message = result.stderr.lower()
+        reason = next((label for fragment, label in (
+            ("not a bot", "YouTube requires sign-in"), ("sign in", "YouTube requires sign-in"),
+            ("http error 403", "YouTube returned HTTP 403"), ("http error 429", "YouTube returned HTTP 429"),
+            ("requested format", "No compatible public audio format"), ("timed out", "Download timed out"),
+            ("video unavailable", "Video unavailable"),
+        ) if fragment in message), "Public audio download failed")
+        raise ValueError(reason)
     for path in folder.glob(video_id + ".*"):
         if str(path) == result.stdout.strip():
             return audio_features(path)
@@ -114,7 +124,7 @@ def sync(database: dict, source: dict, channel_ids: dict, features) -> list[dict
                 target = features(candidate["id"], channel_ids[candidate["channel"]])
                 windows = match_windows(original, target, ref["timestamp_seconds"])
             except (OSError, ValueError, subprocess.SubprocessError) as error:
-                print(f"::warning::Audio unavailable for {candidate['id']} ({type(error).__name__}). Will retry.")
+                print(f"::warning::Audio unavailable for {candidate['id']} ({error if isinstance(error, ValueError) else type(error).__name__}). Will retry.")
                 continue
             timestamp = aligned_goal_time(windows)
             if timestamp is None:
