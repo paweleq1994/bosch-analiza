@@ -221,7 +221,7 @@ function matchDetail(id){
         section("Bramki, strzelcy i minuty",goalMatchTable(match))+
         section("Dane meczu",'<div class="card"><p>'+e(match.match||"Bosch Service Tech-Car — "+match.opponent)+'</p><p>Źródło: <a href="'+e(match.event_link)+'" target="_blank" rel="noopener noreferrer">Oficjalny protokół PLP ↗</a></p></div>')+
         matchBoxScore(match)+
-        section("Nagrania",media.length?cards(media.map(video=>videoThumbnail(video)+'<h3>'+e(video.segment||video.title||"Nagranie")+'</h3><a href="'+e(video.url||"https://www.youtube.com/watch?v="+video.video_id)+'" target="_blank" rel="noopener noreferrer">Oglądaj na YouTube ↗</a>')):empty("Brak przypisanego nagrania."));
+        section("Nagrania",media.length?cards(media.map(video=>videoThumbnail(video)+'<h3>'+e(video.segment||video.title||"Nagranie")+'</h3><p class="small">'+e(video.channel_name)+'</p><a href="'+e(video.url||"https://www.youtube.com/watch?v="+video.video_id)+'" target="_blank" rel="noopener noreferrer">Oglądaj na YouTube ↗</a>')):empty("Brak przypisanego nagrania."));
 }
 function verifiedPlayerName(entry){
     const known=DB.players.find(player=>same(player.id,entry.player_id));
@@ -455,7 +455,9 @@ function verifiedVideoMinuteLink(playerId,matchId,minute,side="bosch"){
 }
 function videoCueLink(cue){
     const commentary=cue.verification_source==="broadcast_commentary_captions";
-    return '<a target="_blank" rel="noopener noreferrer" href="'+e(cue.url)+'" title="'+(commentary?"Komentarz gola w oficjalnej transmisji — napisy automatyczne":"Potwierdzony moment akcji bramkowej")+'">'+e(cue.minute)+"′ ▶ YouTube"+(commentary?" — komentarz":"")+"</a>";
+    const primary='<a target="_blank" rel="noopener noreferrer" href="'+e(cue.url)+'" title="'+(commentary?"Komentarz gola w oficjalnej transmisji — napisy automatyczne":"Potwierdzony moment akcji bramkowej")+(cue.channel?" · "+e(cue.channel):"")+'">'+e(cue.minute)+"′ ▶ YouTube"+(commentary?" — komentarz":"")+"</a>";
+    const backups=(cue.fallbacks||[]).map(clip=>'<small> (<a target="_blank" rel="noopener noreferrer" href="'+e(clip.url)+'">Zapasowe nagranie · '+e(clip.channel||"YouTube")+'</a>)</small>');
+    return primary+backups.join("");
 }
 function playerDetail(id){
     const player=DB.players.find(candidate=>same(candidate.id,id)||(candidate.aliases||[]).some(alias=>same(alias,id)));

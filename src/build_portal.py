@@ -19,7 +19,8 @@ from integrate_verified_match_players import attach_verified_identities, minimum
 from media_identity import canonicalize_player_media
 from goal_reconciliation import add_verified_players, administrative_goals_by_season, validate_goal_evidence
 from reconcile_player_history import apply_archived_seasons, archived_bosch_seasons, breakdown_coverage
-from sync_videos import iso_date, validate_fixture_dates
+from sync_videos import iso_date, validate_fixture_dates, video_source_priority
+from video_goal_evidence import preferred_goal_recordings, validate as validate_goal_recordings
 from public_protocol_careers import review_public_protocols, reconstruct_confirmed_bosch_career
 from player_totals import confirm_bosch_totals, reconcile_public_supercups
 
@@ -370,6 +371,12 @@ def main() -> None:
                 "channel_name": video.get("channel", ""), "publish_date": video.get("date", ""),
                 **({"length_seconds": video["length_seconds"]} if type(video.get("length_seconds")) is int else {}),
             })
+
+    for match in matches:
+        match["videos"].sort(key=lambda v: (
+            video_source_priority(v.get("channel_name")),
+            {"I połowa": 0, "II połowa": 1}.get(v.get("segment"), 2),
+        ))
 
     validate_goal_evidence(goal_evidence, seasons, matches)
     add_verified_players(historic_players, profiles, goal_evidence, player_seasons_extra)
@@ -869,11 +876,8 @@ def main() -> None:
         if item.get("evidence") == "historical_team_archive"
         and str(item.get("url") or "").startswith("https://podlaskaliga.pl/wp-content/uploads/")
     ]
-    from video_goal_evidence import validate as verified_goal_video_cues
-    output["analysis"]["verified_goal_video_cues"] = verified_goal_video_cues(
-        output,
-        load("video_goal_evidence.json", {"entries": []}),
-    )
+    goal_recordings = validate_goal_recordings(output, load("video_goal_evidence.json", {"entries": []}))
+    output["analysis"]["verified_goal_video_cues"] = preferred_goal_recordings(goal_recordings)
     output["media"] = canonicalize_player_media(
         load("media_manifest.json", {"subjects": []}),
         goalkeeper_aliases,

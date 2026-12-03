@@ -618,6 +618,19 @@
       "verified_at": "2026-12-03",
       "review_notes": "4Technology rozgrywa piłkę po lewej i podaje ją przed pole karne. Po strzale grafika transmisji zmienia się z 1:0 na 2:0.",
       "review_frame": "reports/evidence/hala-2026-13969-bramki.jpg"
+    },
+    {
+      "match_id": "13969",
+      "side": "opponent",
+      "player_id": "10860",
+      "minute": "13",
+      "video_id": "lW2UREEXQW0",
+      "timestamp_seconds": 745,
+      "verification_source": "observed_video_frame",
+      "verified_by": "Codex — przegląd nagrania meczu",
+      "verified_at": "2026-12-03",
+      "review_notes": "Kamera Marty pokazuje długie zagranie na prawą stronę, wyjście bramkarza i wykończenie Dudki około 12:30. Chwilę później Bosch wraca na środek. Ta sama akcja w oficjalnej transmisji poprzedza zmianę wyniku na 1:0.",
+      "review_frame": "reports/evidence/hala-2026-13969-marta-13.jpg"
     }
   ]
 }
