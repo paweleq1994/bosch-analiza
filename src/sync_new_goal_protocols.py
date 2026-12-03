@@ -7,7 +7,11 @@ pending with explicit reasons rather than being silently counted as zero.
 from __future__ import annotations
 
 import json
+from functools import lru_cache
+from html import unescape
 from pathlib import Path
+from indoor_goals import tracked_hall
+from resolve_match_player_identities import fetch, verified_plp_url
 import re
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
@@ -56,7 +60,17 @@ def get_event(event_id: str) -> dict:
         return json.load(reply)
 
 
-def verified_protocol(match: dict, event: dict, profiles: dict) -> dict:
+@lru_cache(maxsize=256)
+def rival_profile(player_id):
+    profile = fetch(f"https://podlaskaliga.pl/wp-json/sportspress/v2/players/{player_id}", json_only=True)
+    name = unescape((profile.get("title") or {}).get("rendered") or "").strip()
+    url = profile.get("link") or ""
+    if str(profile.get("id")) != player_id or len(name.split()) < 2 or not verified_plp_url(url, "/zawodnik/"):
+        raise ValueError(f"Unknown official opponent scorer ID {player_id}")
+    return {"name": name, "profile_url": url}
+
+
+def verified_protocol(match: dict, event: dict, profiles: dict, get_rival=rival_profile) -> dict:
     match_id = str(match["id"])
     event_id = str(match["event_id"])
     teams = [str(team) for team in event.get("teams") or []]
@@ -134,11 +148,22 @@ def verified_protocol(match: dict, event: dict, profiles: dict) -> dict:
         })
         goals += amount
 
+    rival_goals, rival_own = [], []
     for player_id, entry in opposing_players.items():
         if not str(player_id).isdigit() or str(player_id) == "0" or not isinstance(entry, dict):
             continue
-        amount, _ = parse_goals(entry.get("samobje"))
-        own_goals += amount
+        own_amount, own_minutes = parse_goals(entry.get("samobje"))
+        own_goals += own_amount
+        if tracked_hall(match):
+            goals_scored, minutes = parse_goals(entry.get("goals"))
+            for count, times, group in ((goals_scored, minutes, rival_goals), (own_amount, own_minutes, rival_own)):
+                if not count:
+                    continue
+                if count != len(times):
+                    raise ValueError(f"Missing official opponent goal minutes for {player_id}")
+                group.append({**get_rival(str(player_id)), "player_id": str(player_id), "minutes": times})
+    if tracked_hall(match) and sum(len(r["minutes"]) for r in rival_goals) + own_goals_conceded != int(match["ga"]):
+        raise ValueError("Opponent scorers do not reconcile with the official result")
 
     if own_goals_conceded:
         opponent_goals = sum(
@@ -172,6 +197,7 @@ def verified_protocol(match: dict, event: dict, profiles: dict) -> dict:
         "unreadable_goal_markers": 0,
         "unreadable_goal_marker_players": [],
         "scorers": scorers,
+        **({"opponent_scorers": rival_goals, "opponent_own_goal_scorers": rival_own} if tracked_hall(match) else {}),
         "administrative_goals": 0,
         "audit_origin": "plp_event_api_verified",
     }
@@ -189,12 +215,16 @@ def extend(
     if len(indexed) != len(retained) or len(retained) < 113:
         raise ValueError("Existing 113-match historical audit is incomplete")
 
+    by_id = {str(r["id"]): r for r in retained}
     added = []
     pending = []
 
     for match in sorted(fixtures, key=lambda item: (item["date"], str(item["id"]))):
         match_id = str(match["id"])
-        if match_id in indexed:
+        previous = by_id.get(match_id)
+        if previous is not None and (not tracked_hall(match) or previous.get("administrative_goals")
+                                     or ("opponent_scorers" in previous and
+                                         (not previous.get("opponent_own_goals") or "opponent_own_goal_scorers" in previous))):
             continue
 
         if not str(match.get("event_id") or "").isdigit() or not plp_url(
@@ -210,9 +240,19 @@ def extend(
 
         try:
             item = verified_protocol(match, fetch(str(match["event_id"])), profiles)
-            retained.append(item)
-            indexed.add(match_id)
-            added.append(match_id)
+            if previous is None:
+                retained.append(item)
+                by_id[match_id] = item
+                added.append(match_id)
+            else:
+                # Supply only missing details in an older verified protocol.
+                if any(previous.get(k) != item[k] for k in ("score", "event_url", "opponent_own_goals", "bosch_own_goals")):
+                    raise ValueError("New opponent details conflict with the saved protocol")
+                merged = dict(previous)
+                for field in ("opponent_scorers", "opponent_own_goal_scorers"):
+                    merged.setdefault(field, item[field])
+                retained[retained.index(previous)] = merged
+                by_id[match_id] = merged
         except Exception as error:
             pending.append({
                 "id": match_id,

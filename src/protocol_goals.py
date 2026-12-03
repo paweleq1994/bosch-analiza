@@ -266,6 +266,15 @@ def enrich_from_protocols(
             if conceded + recorded_own_goals_conceded != int(match["ga"]):
                 raise ValueError(f"Opponent scorers disagree with result in {match_id}")
             match["goal_protocol"]["opponent_scorers"] = opposing
+        if "opponent_own_goal_scorers" in record:
+            own_scorers = record["opponent_own_goal_scorers"]
+            if (sum(len(s["minutes"]) for s in own_scorers) != own_goals
+                    or any(not s["name"].strip() or not str(s["player_id"]).isdigit()
+                           or not official_plp_link(s["profile_url"]) or not s["minutes"]
+                           or not all(re.fullmatch(r"\d+(?:\+\d+)?", m) for m in s["minutes"])
+                           for s in own_scorers)):
+                raise ValueError(f"Invalid opponent own-goal scorers in {match_id}")
+            match["goal_protocol"]["opponent_own_goal_scorers"] = own_scorers
         season_id = str(match["sid"])
         totals = by_season[season_id]
         totals["player_goals"] += scored_goals

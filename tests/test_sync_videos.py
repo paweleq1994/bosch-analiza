@@ -1,10 +1,12 @@
 import importlib.util
+import sys
 from pathlib import Path
 import unittest
 import json
 from types import SimpleNamespace
 from unittest.mock import patch
 
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
 spec=importlib.util.spec_from_file_location("vid",Path(__file__).resolve().parents[1]/"src/sync_videos.py")
 mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
 
@@ -92,7 +94,7 @@ class Videos(unittest.TestCase):
                 "tab":"streams","title_contains":"Bosch"}
         payload={"entries":[{"id":"3A0-Z_98lKQ","title":"APTEL vs BOSCH SERVICE TECH-CAR"},
                             {"id":"35diG4RKe0M","title":"Turbo Podlasiak"}]}
-        with patch.object(mod.subprocess,"run",return_value=SimpleNamespace(returncode=0,stdout=json.dumps(payload))) as run:
+        with patch.object(mod,"channel_feed",return_value={}), patch.object(mod.subprocess,"run",return_value=SimpleNamespace(returncode=0,stdout=json.dumps(payload))) as run:
             videos=mod.list_channel(source)
         self.assertEqual([v["id"] for v in videos],["3A0-Z_98lKQ"])
         self.assertEqual(run.call_args.args[0][-1],"https://www.youtube.com/channel/UCd0p73Dp5Eya7c4tQ8EoLZA/streams")

@@ -37,7 +37,12 @@ function goalMinutes(scorer,matchId,side="bosch"){
         return "Minuta nieczytelna w PLP";
     }
 
-    return scorer.minutes.length?scorer.minutes.map(minute=>matchId==null?e(minute)+"′":verifiedVideoMinuteLink(scorer.player_id,matchId,minute,side)).join(", "):"—";
+    const occurrences=new Map();
+    return scorer.minutes.length?scorer.minutes.map(minute=>{
+        const count=(occurrences.get(String(minute))||0)+1;
+        occurrences.set(String(minute),count);
+        return matchId==null?e(minute)+"′":verifiedVideoMinuteLink(scorer.player_id,matchId,minute,side,count);
+    }).join(", "):"—";
 }
 
 function goalScorerLinks(match,maximum=0){
@@ -66,10 +71,10 @@ function goalMatchTable(match){
         goalMinutes(scorer,match.id),
         '<a target="_blank" rel="noopener noreferrer" href="'+e(protocol.source_url)+'">Protokół PLP ↗</a>'
     ]);
-    const own=protocol.own_goals?'<div class="notice">Gole samobójcze rywali: <strong>'+e(protocol.own_goals)+'</strong>.</div>':"";
+    const own=protocol.own_goals?'<div class="notice">Gole samobójcze rywali: <strong>'+e(protocol.own_goals)+'</strong>. '+(protocol.opponent_own_goal_scorers||[]).map(s=>e(s.name)+" ("+goalMinutes(s,match.id)+")").join(", ")+'</div>':"";
     const ownConceded=protocol.own_goals_conceded_scorers?.length
         ? '<div class="notice">Samobóje zawodników Boscha na korzyść rywali: '+
-            protocol.own_goals_conceded_scorers.map(item=>href("player/"+encodeURIComponent(item.player_id),item.name)+(item.minutes?.length?" ("+item.minutes.map(minute=>e(minute)+"′").join(", ")+")":"")).join(", ")+
+            protocol.own_goals_conceded_scorers.map(item=>href("player/"+encodeURIComponent(item.player_id),item.name)+(item.minutes?.length?" ("+goalMinutes(item,match.id,"opponent")+")":"")).join(", ")+
             '</div>'
         : "";
     const administrative=protocol.administrative_goals?'<div class="notice">Gole przyznane administracyjnie: <strong>'+e(protocol.administrative_goals)+'</strong>. Nie są dopisywane zawodnikom.</div>':"";
@@ -126,12 +131,12 @@ function verifiedGoalVideos(matches){
     const rows=cues.map(cue=>{
         const match=selected.get(String(cue.match_id));
         const opponent=cue.side==="opponent";
-        const player=opponent?null:DB.players.find(player=>same(player.id,cue.player_id));
+        const player=(opponent!==Boolean(cue.own_goal))?null:DB.players.find(player=>same(player.id,cue.player_id));
         const seconds=cue.timestamp_seconds;
         const playback=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
-        return [e(match.date),e(opponent?match.opponent:"Bosch"),player?playerLink(player):e(cue.scorer_name||cue.player_id),matchLink(match),
+        return [e(match.date),e(opponent?match.opponent:"Bosch"),(player?playerLink(player):e(cue.scorer_name||cue.player_id))+(cue.own_goal?" (sam.)":""),matchLink(match),
             videoCueLink(cue),e(playback),
-            cue.verification_source==="official_youtube_chapter"?"Znacznik autorki filmu":cue.verification_source==="matched_recording_audio"?"Czas dopasowany po dźwięku":cue.verification_source==="broadcast_commentary_captions"?"Komentarz gola — napisy automatyczne":"Obejrzana akcja"];
+            cue.verification_source==="official_youtube_chapter"?"Znacznik w opisie filmu":cue.verification_source==="matched_recording_audio"?"Czas dopasowany po dźwięku":cue.verification_source==="broadcast_commentary_captions"?"Komentarz gola — napisy automatyczne":"Obejrzana akcja"];
     });
     return section("Bramki do obejrzenia",'<details class="card"><summary>Obejrzane akcje: '+e(cues.length-commentary-audioMatches-chapters)+(chapters?' · Znaczniki w opisie filmu: '+e(chapters):'')+(audioMatches?' · Dopasowane po dźwięku: '+e(audioMatches):'')+(commentary?' · Komentarze gola: '+e(commentary):'')+' — otwórz listę</summary>'+
         '<p>Minuta meczu pochodzi z PLP. Czas filmu wskazuje początek sprawdzonego fragmentu, zwykle kilka sekund przed strzałem.</p>'+
@@ -449,10 +454,10 @@ function playerProvenanceSection(player){
         table(["Miara","Bosch","Pewność danych","PLP cała kariera","Źródło kariery"],rows)+
         '<p class="small">ŻK to liczba żółtych kartek. Bezpośrednie czerwone zachowują zapis PLP. Wykluczenia po dwóch żółtych są wykazywane oddzielnie w protokołach: '+e(player.second_yellow||0)+' w zachowanym archiwum ligowym.</p>');
 }
-function verifiedVideoMinuteLink(playerId,matchId,minute,side="bosch"){
+function verifiedVideoMinuteLink(playerId,matchId,minute,side="bosch",occurrence=1){
     const cues=DB.analysis?.verified_goal_video_cues||[];
     const found=cues.find(row=>same(row.match_id,matchId)&&
-        (row.side||"bosch")===side&&same(row.player_id,playerId)&&String(row.minute)===String(minute));
+        (row.side||"bosch")===side&&same(row.player_id,playerId)&&String(row.minute)===String(minute)&&(row.occurrence||1)===occurrence);
     return found?videoCueLink(found):e(minute)+"′";
 }
 function videoCueLink(cue){
@@ -533,7 +538,7 @@ function playerDetail(id){
         matchLink({id:entry.match_id,opponent:entry.opponent,date:entry.date}),
         e(entry.score),
         e(entry.goals),
-        entry.minute_uncertain?"Minuta nieczytelna w PLP":entry.minutes.map(minute=>verifiedVideoMinuteLink(player.id,entry.match_id,minute)).join(", "),
+        entry.minute_uncertain?"Minuta nieczytelna w PLP":goalMinutes({...entry,player_id:player.id},entry.match_id),
         '<a target="_blank" rel="noopener noreferrer" href="'+e(entry.source_url)+'">Protokół ↗</a>'
     ]);
     const scoredMatchSection=section(
