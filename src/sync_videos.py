@@ -8,6 +8,7 @@ from __future__ import annotations
 from datetime import date
 from concurrent.futures import ThreadPoolExecutor
 from html import unescape
+from indoor_goals import tracked_hall
 from urllib.request import urlopen
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -40,6 +41,10 @@ def validate_fixture_dates(videos, matches):
         if uploaded and played and (date.fromisoformat(played) - date.fromisoformat(uploaded)).days > 1:
             raise ValueError(f"Video {video.get('id')} was published before fixture {match['id']}")
 
+def timecode_lines(description):
+    return [line.strip() for line in (description or "").splitlines() if re.match(r"^\s*\d{1,2}:\d{2}", line)]
+
+
 def video_metadata(video):
     """Use the existing Actions dependency for exact dates missing in flat lists."""
     if not VIDEO_ID.fullmatch(video["id"]):raise ValueError("Invalid video ID")
@@ -53,6 +58,10 @@ def video_metadata(video):
     stamp=iso_date(raw.get("upload_date"))
     if not stamp:raise ValueError("No exact YouTube publication date")
     result={"date":stamp,"date_source":"youtube_upload_date"}
+    if stamp >= "2026-12-03" and video_source_priority(video.get("channel")) <= 1:
+        lines = timecode_lines(raw.get("description"))
+        if lines:
+            result["goal_timecodes"] = lines
     if type(raw.get("duration")) in (int,float) and raw["duration"]>0:
         result["length_seconds"]=int(raw["duration"])
     return result
@@ -83,7 +92,7 @@ def norm(value):
 
 def video_source_priority(channel):
     """Prefer Marta's match footage when multiple channels cover the same event."""
-    return 0 if norm(channel) == "marta wnuszynska" else 1
+    return {"marta wnuszynska": 0, norm("Podlaska Liga Piłkarska"): 1}.get(norm(channel), 2)
 
 def score_in(title,match):
     pairs={(int(a),int(b)) for a,b in SCORE.findall(title)}
@@ -106,6 +115,20 @@ def match_video(video,matches):
     normalized_title = norm(title)
     if "bosch" not in normalized_title or re.search(r"\b(superpuchar|super cup)\b", normalized_title):
         return None
+
+    # PLP stream titles commonly contain just the two teams. Require an exact
+    # fixture title and a publication close to kickoff for these scoreless titles.
+    if video_source_priority(video.get("channel")) == 1 and not SCORE.search(title):
+        uploaded = iso_date(video.get("date"))
+        if not uploaded:
+            return None
+        def teams(label):
+            parts = re.split(r"\s+vs?\.?\s+", label, flags=re.I)
+            return sorted(map(norm, parts)) if len(parts) == 2 else []
+        names = teams(title)
+        candidates = [m for m in matches if tracked_hall(m) and names and names == teams(m.get("match", ""))
+                      and abs((date.fromisoformat(uploaded) - date.fromisoformat(m["date"])).days) <= 1]
+        return str(candidates[0]["id"]) if len(candidates) == 1 else None
 
     aliases = {}
     for match in matches:
@@ -184,12 +207,12 @@ def list_channel(source):
     command=["yt-dlp","--flat-playlist","--dump-single-json",
              "--no-warnings","--socket-timeout","12",url]
     recent = {}
-    if channel_id and video_source_priority(source["name"]) == 0:
+    if channel_id and video_source_priority(source["name"]) <= 1:
         try:
             recent = channel_feed(channel_id)
-            print(f"Public YouTube feed: {len(recent)} recent Marta uploads with publication metadata.")
+            print(f"Public YouTube feed: {len(recent)} recent {source['name']} uploads with publication metadata.")
         except (OSError, ET.ParseError) as error:
-            print(f"Marta feed unavailable ({type(error).__name__}). Checking the complete channel archive.")
+            print(f"{source['name']} feed unavailable ({type(error).__name__}). Checking the complete channel archive.")
     try:
         run=subprocess.run(command,capture_output=True,text=True,timeout=120)
         if run.returncode:raise RuntimeError(run.stderr.strip()[-500:] or "yt-dlp unavailable")
@@ -200,11 +223,17 @@ def list_channel(source):
         entries=[]
     by_id={v.get("id"):v for v in entries}
     for vid, info in recent.items():
+        if video_source_priority(source["name"]) == 1 and vid not in by_id and info["date"] < "2026-12-03":
+            continue
         by_id[vid]={**by_id.get(vid, {}), "id":vid, "title":info["title"], "upload_date":info["date"]}
+        if info["date"] >= "2026-12-03":
+            lines = timecode_lines(info["description"])
+            by_id[vid]["goal_timecodes"] = lines
     entries=by_id.values()
     return [{"id":str(v.get("id") or ""),"title":v.get("title") or "",
              "url":"https://www.youtube.com/watch?v="+str(v.get("id") or ""),
              "date":iso_date(v.get("upload_date")),"channel":source["name"],"segment":video_segment(v.get("title")),
+             **({"goal_timecodes":v["goal_timecodes"]} if v.get("goal_timecodes") else {}),
              "match_id":None,"status":"needs_review"} for v in entries
             if VIDEO_ID.fullmatch(str(v.get("id") or ""))
             and (not source.get("title_contains") or norm(source["title_contains"]) in norm(v.get("title")))]
@@ -225,7 +254,7 @@ def sync(sources,previous,site,archives):
                 old=existing.get(v["id"]) or next(row for row in site["videos"] if row["id"]==v["id"])
                 # Preserve reviewed bindings while filling missing metadata.
                 if iso_date(v.get("date")):
-                    existing[v["id"]]={**old,"date":iso_date(v["date"])}
+                    existing[v["id"]]={**old,"date":iso_date(v["date"]), **({"goal_timecodes":v["goal_timecodes"]} if v.get("goal_timecodes") else {})}
                 continue
             target=match_video(v,matches)
             if target:

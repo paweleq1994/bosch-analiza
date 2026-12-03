@@ -8,6 +8,7 @@ import math
 import re
 from statistics import median
 
+from indoor_goals import covers, events, goal_key, tracked_hall
 from sync_videos import video_source_priority
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,14 +20,16 @@ AUDIO_OFFSETS = (-40, -10, 20)
 AUDIO_WINDOW_SECONDS = 30
 
 
-def chapter_time(line: str, scorer: str, minute: str) -> int | None:
+def chapter_time(line: str, scorer: str, minute: str, *, own=False) -> int | None:
     """Accept an uploader timecode explicitly identifying the scorer, goal and match minute."""
     clock = re.match(r"^\s*(?:(\d{1,2}):)?(\d{1,2}):([0-5]\d)\s+(.+)$", line)
     if not clock or not scorer.strip() or (clock[1] and int(clock[2]) >= 60):
         return None
     label = clock[4].casefold()
-    names = (scorer.casefold(), scorer.split()[-1].casefold())
-    fields = [r"\b(?:gol|bramka|goal)\b",
+    words = scorer.casefold().split()
+    names = (scorer.casefold(), " ".join(reversed(words)), words[-1], words[0])
+    goal_label = r"\b(?:gol samobójczy|bramka samobójcza|samobój|own goal)\b" if own else r"\b(?:gol|bramka|goal)\b"
+    fields = [goal_label,
               r"(?<!\w)(?:" + "|".join(map(re.escape, names)) + r")(?!\w)",
               r"(?<![\d:])" + re.escape(minute) + r"\s*(?:['′’]|\.\s*min\b|\s*min\b)"]
     for field in fields:
@@ -36,6 +39,12 @@ def chapter_time(line: str, scorer: str, minute: str) -> int | None:
     if not re.fullmatch(r"[\s.,()\[\]:–—-]*", label):
         return None
     return int(clock[1] or 0) * 3600 + int(clock[2]) * 60 + int(clock[3])
+
+
+def identify_chapter(line, goals):
+    matches = [(goal_key(g), stamp) for g in goals
+               if (stamp := chapter_time(line, g["name"], g["minute"], own=g["own_goal"])) is not None]
+    return matches[0] if len(matches) == 1 else None
 
 
 def aligned_goal_time(windows: list[dict]) -> int | None:
@@ -65,11 +74,13 @@ def validate(database: dict, source: dict) -> list[dict]:
     videos = {str(item["id"]): item for item in database["videos"]}
     source_entries = source.get("entries") or []
     anchors = {
-        (r["match_id"], r.get("side", "bosch"), r["player_id"], r["minute"], r["video_id"]): r
-        for r in source_entries if r.get("preferred_segment") and r.get("verification_source") == "observed_video_frame"
+        (goal_key(r), r["video_id"]): r
+        for r in source_entries if r.get("verification_source") in {"observed_video_frame", "official_youtube_chapter"}
     }
+    protocol_events = {mid: events(m) for mid,m in matches.items() if tracked_hall(m)}
     verified = []
     keys = set()
+    playback_times = set()
 
     for row in source_entries:
         match_id = str(row.get("match_id") or "")
@@ -107,32 +118,49 @@ def validate(database: dict, source: dict) -> list[dict]:
         side = row.get("side", "bosch")
         if side not in {"bosch", "opponent"}:
             raise ValueError("Invalid scoring side")
-        if review_method == AUDIO_METHOD:
-            proof = row.get("audio_alignment") or {}
-            anchor_id = proof.get("reference_video_id")
-            anchor = anchors.get((match_id, side, player_id, minute, anchor_id))
-            if (not anchor or anchor_id == video_id or video_source_priority(video.get("channel")) != 0
-                    or video.get("segment") != anchor["preferred_segment"]
-                    or proof.get("reference_seconds") != anchor["timestamp_seconds"]
-                    or aligned_goal_time(proof.get("windows") or []) != timestamp):
-                raise ValueError("Goal audio does not align with the reviewed source")
-        scorer_key = "opponent_scorers" if side == "opponent" else "scorers"
-        scorer = next((
-            entry for entry in protocol.get(scorer_key) or []
-            if str(entry["player_id"]) == player_id
-            and minute in [str(value) for value in entry.get("minutes") or []]
-        ), None)
+        key = goal_key(row)
+        occurrence = key[-1]
+        if type(occurrence) is not int or occurrence < 1:
+            raise ValueError("Invalid goal occurrence")
+        season_goals = protocol_events.get(match_id)
+        if season_goals is not None:
+            scorer = next((g for g in season_goals if goal_key(g) == key), None)
+            if scorer and not covers(scorer, video):
+                raise ValueError("Goal is outside the recorded half")
+        else:
+            group = "opponent_scorers" if side == "opponent" else "scorers"
+            scorer = next((s for s in protocol.get(group, []) if str(s["player_id"]) == player_id
+                           and list(map(str, s.get("minutes", []))).count(minute) >= occurrence), None)
         if scorer is None:
             raise ValueError("Goal timestamp does not match proven PLP scorer and minute")
 
+        if review_method == AUDIO_METHOD:
+            proof = row.get("audio_alignment") or {}
+            anchor_id = proof.get("reference_video_id")
+            anchor = anchors.get((key, anchor_id))
+            if season_goals is None:
+                cameras_allowed = (anchor and anchor.get("preferred_segment") == video.get("segment")
+                                   and video_source_priority(video.get("channel")) == 0)
+            else:
+                cameras_allowed = {video_source_priority(videos[v].get("channel"))
+                                   for v in (anchor_id, video_id) if v in videos} == {0, 1}
+            if (not anchor or not cameras_allowed or anchor_id == video_id
+                    or proof.get("reference_seconds") != anchor["timestamp_seconds"]
+                    or aligned_goal_time(proof.get("windows") or []) != timestamp):
+                raise ValueError("Goal audio does not align with the reviewed source")
+
         if review_method == "official_youtube_chapter" and "author_timecode" in row:
             proof = row["author_timecode"]
-            requested = any(r.get("preferred_segment") == video.get("segment") and r["match_id"] == match_id
-                            and r["player_id"] == player_id and r["minute"] == minute
-                            and r.get("side", "bosch") == side for r in anchors.values())
-            if (not requested or video_source_priority(video.get("channel")) != 0
-                    or proof.get("video_id") != video_id
-                    or chapter_time(proof.get("line", ""), scorer["name"], minute) != timestamp):
+            line = proof.get("line", "")
+            if season_goals is not None:
+                valid = (video_source_priority(video.get("channel")) <= 1
+                         and identify_chapter(line, season_goals) == (key, timestamp))
+            else:
+                valid = (video_source_priority(video.get("channel")) == 0
+                         and chapter_time(line, scorer["name"], minute) == timestamp
+                         and any(k == key and r.get("preferred_segment") == video.get("segment")
+                                 for (k, _), r in anchors.items()))
+            if not valid or proof.get("video_id") != video_id:
                 raise ValueError("Invalid uploader goal timecode")
 
         duration = next((
@@ -144,12 +172,18 @@ def validate(database: dict, source: dict) -> list[dict]:
         if duration is not None and timestamp >= duration:
             raise ValueError("Playback timestamp exceeds video duration")
 
-        key = (match_id, side, player_id, minute, video_id)
+        key = (*key, video_id)
         if key in keys:
             raise ValueError("Duplicate goal timestamp")
         keys.add(key)
+        if season_goals is not None:
+            if (video_id, timestamp) in playback_times:
+                raise ValueError("Two goals cannot share the same playback timestamp in this recording")
+            playback_times.add((video_id, timestamp))
         verified.append({
             "match_id": match_id, "player_id": player_id,
+            **({"own_goal": True} if scorer.get("own_goal") else {}),
+            **({"occurrence": occurrence} if occurrence != 1 else {}),
             "side": side, "scorer_name": scorer["name"],
             "channel": video.get("channel") or "",
             "minute": minute, "video_id": video_id,
@@ -173,7 +207,7 @@ def preferred_goal_recordings(verified: list[dict]) -> list[dict]:
     """Choose one verified time per goal and keep the other angles as backups."""
     by_goal = defaultdict(list)
     for cue in verified:
-        key = (cue["match_id"], cue["side"], cue["player_id"], cue["minute"])
+        key = goal_key(cue)
         by_goal[key].append(cue)
     primary = []
     for recordings in by_goal.values():
@@ -184,7 +218,7 @@ def preferred_goal_recordings(verified: list[dict]) -> list[dict]:
     return primary
 
 def report(database: dict, verified: list[dict]) -> str:
-    proven = {(r["match_id"], r["side"], r["player_id"], r["minute"]) for r in verified}
+    proven = {goal_key(r) for r in verified}
     pending = []
     for match in database["matches"]:
         if not (match.get("goal_protocol") or {}).get("verified") or not match.get("videos"):
@@ -194,20 +228,13 @@ def report(database: dict, verified: list[dict]) -> str:
             if VID.fullmatch(str(video.get("video_id") or ""))
         ]
         protocol = match["goal_protocol"]
-        players = [("bosch", s) for s in protocol.get("scorers") or []]
-        players.extend(("opponent", s) for s in protocol.get("opponent_scorers") or [])
-        for side, scorer in players:
-            for minute in scorer.get("minutes") or []:
-                if (str(match["id"]), side, str(scorer["player_id"]), str(minute)) in proven:
-                    continue
-                links = " · ".join(
-                    f"[{v.get('segment') or 'Nagranie'}](https://www.youtube.com/watch?v={v['video_id']})"
-                    for v in clips
-                )
-                pending.append(
-                    f"| [PLP {match['id']}]({match['goal_protocol']['source_url']}) | "
-                    f"{scorer['name']} | {minute}′ | {links} |"
-                )
+        for goal in events(match):
+            if goal_key(goal) in proven:
+                continue
+            links = " · ".join(f"[{v.get('segment') or 'Nagranie'}](https://www.youtube.com/watch?v={v['video_id']})"
+                               for v in clips)
+            pending.append(f"| [PLP {match['id']}]({protocol['source_url']}) | "
+                           f"{goal['name']} | {goal['minute']}′ | {links} |")
 
     lines = [
         "# Bosch — kolejka potwierdzania momentów bramek w filmach YouTube",

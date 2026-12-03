@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       reviewed_goal:
-        description: "Opcjonalnie po obejrzeniu gola: ID filmu Marty i czas MM:SS"
+        description: "Opcjonalnie po obejrzeniu gola: ID filmu MM:SS bosch/rywal ID_zawodnika minuta [numer gola w tej samej minucie]"
         required: false
         type: string
   push:
@@ -13,6 +13,7 @@ on:
       - '.github/workflows/sync.yml'
       - 'src/sync_videos.py'
       - 'src/sync_goal_audio.py'
+      - 'src/indoor_goals.py'
       - 'src/goal_upload_review.py'
       - 'src/audit_video_coverage.py'
       - 'src/video_goal_evidence.py'
@@ -91,7 +92,7 @@ jobs:
         run: python src/sync_public_player_careers.py
       - name: Rebuild portal data
         run: python src/build_portal.py
-      - name: Match requested goal timestamps to Marta's published halves
+      - name: Verify Bosch and opponent goal timestamps on Marta and PLP recordings
         env:
           REVIEWED_GOAL: ${{ inputs.reviewed_goal }}
         run: python src/sync_goal_audio.py
@@ -143,7 +144,7 @@ jobs:
             git push origin HEAD:main
             if $pages_changed; then gh api --method POST --silent "repos/$GITHUB_REPOSITORY/pages/builds"; fi
           fi
-      - name: Track published halves awaiting a verified goal timestamp
+      - name: Update GitHub reviews for missing goal timestamps
         env:
           GH_TOKEN: ${{ github.token }}
         run: python src/goal_upload_review.py

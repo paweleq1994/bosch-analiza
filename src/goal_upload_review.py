@@ -3,6 +3,7 @@ import json
 import re
 import subprocess
 
+from indoor_goals import covers, events, goal_key, tracked_hall
 from sync_videos import norm, video_source_priority
 from video_goal_evidence import FILE, ROOT, VID, validate
 
@@ -20,6 +21,22 @@ def requested_halves(ref, preferred):
                   and (v.get("match_id") == ref["match_id"] or
                        (not v.get("match_id") and v.get("status") == "needs_review"
                         and half_title(v["title"]) in other_half))]
+
+
+def delayed_fixture(video, database):
+    """Offer an unassigned second camera half for human confirmation only."""
+    segment = video.get("segment")
+    if (video.get("match_id") or video.get("status") != "needs_review"
+            or video_source_priority(video.get("channel")) != 0 or segment not in {"I połowa", "II połowa"}):
+        return None
+    sibling = "I połowa" if segment == "II połowa" else "II połowa"
+    title = half_title(video["title"])
+    ids = {v["match_id"] for v in database["videos"] if v.get("match_id") and v.get("segment") == sibling
+           and video_source_priority(v.get("channel")) == 0 and half_title(v["title"]) == title}
+    if len(ids) == 1:
+        return next((m for m in database["matches"] if str(m["id"]) in ids and tracked_hall(m)
+                     and m["date"] <= video.get("date", "")), None)
+    return None
 
 
 def gh(*arguments):
@@ -59,6 +76,66 @@ def update_reviews(database, source, issue=gh):
                     "**Actions → Bosch data sync → Run workflow** wpisać identyfikator filmu Marty i czas "
                     "odtwarzacza w formacie MM:SS. Po potwierdzeniu czasu PLP pozostanie jako zapas.")
             issue("create", "--title", title, "--body", body)
+
+
+    update_indoor_reviews(database, cues, issue)
+
+
+def update_indoor_reviews(database, cues, issue):
+    watched = [m for m in database["matches"] if tracked_hall(m)]
+    if not watched:
+        return
+    by_id = {v["id"]: v for v in database["videos"] if video_source_priority(v.get("channel")) <= 1}
+    recordings = {}
+    for video in by_id.values():
+        if not video.get("match_id"):
+            possible = delayed_fixture(video, database)
+            if not possible:
+                continue
+            video = {**video, "match_id": str(possible["id"])}
+        recordings.setdefault(video["match_id"], []).append(video)
+    watched = [m for m in watched if recordings.get(str(m["id"]))]
+    if not watched:
+        return
+    issues = json.loads(issue("list", "--state", "all", "--search", '"Bramki hali" in:title',
+                              "--json", "number,title,body,state,author", "--limit", "1000"))
+    for m in watched:
+        mid = str(m["id"])
+        marker = f"<!-- bosch-indoor-goals:{mid} -->"
+        item = next((i for i in issues if marker in i["body"]
+                     and i["author"]["login"] in {"github-actions[bot]", "app/github-actions"}), None)
+        goals = events(m)
+        todo = []
+        for g in goals:
+            side = "bosch" if g["side"] == "bosch" else "rywal"
+            for rank in (0, 1):
+                clips = [v for v in recordings[mid] if video_source_priority(v["channel"]) == rank and covers(g, v)]
+                if not clips or any(goal_key(c) == goal_key(g) and c["video_id"] in {v["id"] for v in clips} for c in cues):
+                    continue
+                suffix = f" {g['occurrence']}" if g["occurrence"] > 1 else ""
+                options = " · ".join(f"[{v['channel']} {v.get('segment') or ''}](https://www.youtube.com/watch?v={v['id']}) "
+                                     f"`{v['id']} MM:SS {side} {g['player_id']} {g['minute']}{suffix}`" for v in clips)
+                todo.append(f"- {side.capitalize()}, {g['name']}, {g['minute']}′ — {options}")
+        protocol = m.get("goal_protocol") or {}
+        on_field = m["gf"] + m["ga"] - protocol.get("administrative_goals", 0)
+        if on_field and (not protocol.get("verified") or len(goals) < on_field):
+            todo.append("- Oczekuje na pełny protokół PLP ze strzelcami i minutami goli.")
+        if not todo:
+            if item and item["state"] == "OPEN":
+                issue("close", str(item["number"]), "--comment", "Wszystkie gole z dostępnych nagrań mają potwierdzony czas.")
+            continue
+        title = f"Bramki hali · Bosch – {m['opponent']} · {m['date']}"
+        body = (f"{marker}\n\n[Protokół PLP]({m['event_link']})\n\n"
+                "Po obejrzeniu akcji wpisz czas odtwarzacza w miejsce MM:SS. Skopiuj wpis do "
+                "**Actions → Bosch data sync → Run workflow**. Kilka wpisów można oddzielić średnikiem.\n\n"
+                + "\n".join(todo))
+        if not item:
+            issue("create", "--title", title, "--body", body)
+        else:
+            if item["state"] == "CLOSED":
+                issue("reopen", str(item["number"]))
+            if body != item["body"]:
+                issue("edit", str(item["number"]), "--body", body)
 
 
 if __name__ == "__main__":

@@ -92,4 +92,16 @@ const martaFirstIndex=fixtureVideos.findIndex(clip=>clip.video_id==="lW2UREEXQW0
 const plpIndex=fixtureVideos.findIndex(clip=>clip.video_id==="kVvQ0W43l9s");
 assert.ok(martaFirstIndex>=0 && plpIndex>martaFirstIndex);
 
+const duplicateLinks=vm.runInContext(`
+    DB.analysis.verified_goal_video_cues=[
+        {side:"opponent",player_id:"8",match_id:"future",minute:"20",url:"https://www.youtube.com/watch?v=Marta000002&t=77s",
+         fallbacks:[{channel:"Podlaska Liga Piłkarska",url:"https://www.youtube.com/watch?v=PLP00000001&t=998s"}]},
+        {side:"opponent",player_id:"8",match_id:"future",minute:"20",occurrence:2,url:"https://www.youtube.com/watch?v=Marta000002&t=91s"}
+    ];
+    goalMinutes({player_id:"8",minutes:["20","20"]},"future","opponent")
+`,scope);
+assert.equal((duplicateLinks.match(/t=77s/g)||[]).length,1);
+assert.ok(duplicateLinks.indexOf("t=998s")>duplicateLinks.indexOf("t=77s"));
+assert.ok(duplicateLinks.indexOf("t=91s")>duplicateLinks.indexOf("t=998s"));
+
 console.log("Verified reviewed goal links in profiles, match tables, records and filtered footage list; unreviewed minutes stay unlinked.");

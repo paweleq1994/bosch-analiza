@@ -92,7 +92,7 @@ class Videos(unittest.TestCase):
                 "tab":"streams","title_contains":"Bosch"}
         payload={"entries":[{"id":"3A0-Z_98lKQ","title":"APTEL vs BOSCH SERVICE TECH-CAR"},
                             {"id":"35diG4RKe0M","title":"Turbo Podlasiak"}]}
-        with patch.object(mod.subprocess,"run",return_value=SimpleNamespace(returncode=0,stdout=json.dumps(payload))) as run:
+        with patch.object(mod,"channel_feed",return_value={}), patch.object(mod.subprocess,"run",return_value=SimpleNamespace(returncode=0,stdout=json.dumps(payload))) as run:
             videos=mod.list_channel(source)
         self.assertEqual([v["id"] for v in videos],["3A0-Z_98lKQ"])
         self.assertEqual(run.call_args.args[0][-1],"https://www.youtube.com/channel/UCd0p73Dp5Eya7c4tQ8EoLZA/streams")
