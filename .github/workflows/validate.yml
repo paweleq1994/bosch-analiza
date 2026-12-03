@@ -14,8 +14,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Install Excel exporter
-        run: python -m pip install "openpyxl==3.1.5"
+      - name: Install Excel exporter and audio test dependencies
+        run: python -m pip install "openpyxl==3.1.5" "av==19.0.2" "numpy==2.3.5"
       - name: PLP synchronization regression tests
         run: python -m unittest discover -s tests -v
       - name: Verify archive can grow beyond the original 113 games

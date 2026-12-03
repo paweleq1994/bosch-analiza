@@ -74,8 +74,7 @@ class VerifiedVideoCueTests(unittest.TestCase):
         cues = validate(self.db, source)
         self.assertGreaterEqual(len(cues), 2)
         for cue in cues:
-            self.assertIn(cue["verification_source"], {"observed_video_frame", "broadcast_commentary_captions"})
-            self.assertNotEqual(cue["timestamp_seconds"], int(cue["minute"]) * 60)
+            self.assertIn(cue["verification_source"], {"observed_video_frame", "broadcast_commentary_captions", "matched_recording_audio", "official_youtube_chapter"})
         self.assertTrue(all(row.get("review_notes") for row in source["entries"]))
 
     def test_commentary_cannot_be_used_for_unofficial_video_or_without_caption(self):

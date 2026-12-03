@@ -121,6 +121,8 @@ function verifiedGoalVideos(matches){
         .slice().sort((a,b)=>selected.get(String(b.match_id)).date.localeCompare(selected.get(String(a.match_id)).date)||Number(a.minute)-Number(b.minute));
     if(!cues.length)return "";
     const commentary=cues.filter(cue=>cue.verification_source==="broadcast_commentary_captions").length;
+    const chapters=cues.filter(cue=>cue.verification_source==="official_youtube_chapter").length;
+    const audioMatches=cues.filter(cue=>cue.verification_source==="matched_recording_audio").length;
     const rows=cues.map(cue=>{
         const match=selected.get(String(cue.match_id));
         const opponent=cue.side==="opponent";
@@ -129,9 +131,9 @@ function verifiedGoalVideos(matches){
         const playback=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
         return [e(match.date),e(opponent?match.opponent:"Bosch"),player?playerLink(player):e(cue.scorer_name||cue.player_id),matchLink(match),
             videoCueLink(cue),e(playback),
-            cue.verification_source==="broadcast_commentary_captions"?"Komentarz gola — napisy automatyczne":"Obejrzana akcja"];
+            cue.verification_source==="official_youtube_chapter"?"Znacznik autorki filmu":cue.verification_source==="matched_recording_audio"?"Czas dopasowany po dźwięku":cue.verification_source==="broadcast_commentary_captions"?"Komentarz gola — napisy automatyczne":"Obejrzana akcja"];
     });
-    return section("Bramki do obejrzenia",'<details class="card"><summary>Obejrzane akcje: '+e(cues.length-commentary)+(commentary?' · Komentarze gola: '+e(commentary):'')+' — otwórz listę</summary>'+
+    return section("Bramki do obejrzenia",'<details class="card"><summary>Obejrzane akcje: '+e(cues.length-commentary-audioMatches-chapters)+(chapters?' · Znaczniki w opisie filmu: '+e(chapters):'')+(audioMatches?' · Dopasowane po dźwięku: '+e(audioMatches):'')+(commentary?' · Komentarze gola: '+e(commentary):'')+' — otwórz listę</summary>'+
         '<p>Minuta meczu pochodzi z PLP. Czas filmu wskazuje początek sprawdzonego fragmentu, zwykle kilka sekund przed strzałem.</p>'+
         table(["Data","Drużyna","Strzelec","Mecz","Minuta meczu / YouTube","Czas filmu","Potwierdzenie"],rows)+'</details>');
 }
@@ -455,7 +457,8 @@ function verifiedVideoMinuteLink(playerId,matchId,minute,side="bosch"){
 }
 function videoCueLink(cue){
     const commentary=cue.verification_source==="broadcast_commentary_captions";
-    const primary='<a target="_blank" rel="noopener noreferrer" href="'+e(cue.url)+'" title="'+(commentary?"Komentarz gola w oficjalnej transmisji — napisy automatyczne":"Potwierdzony moment akcji bramkowej")+(cue.channel?" · "+e(cue.channel):"")+'">'+e(cue.minute)+"′ ▶ YouTube"+(commentary?" — komentarz":"")+"</a>";
+    const title=cue.verification_source==="official_youtube_chapter"?"Znacznik w opisie filmu":cue.verification_source==="matched_recording_audio"?"Moment akcji dopasowany po dźwięku":commentary?"Komentarz gola w oficjalnej transmisji — napisy automatyczne":"Potwierdzony moment akcji bramkowej";
+    const primary='<a target="_blank" rel="noopener noreferrer" href="'+e(cue.url)+'" title="'+title+(cue.channel?" · "+e(cue.channel):"")+'">'+e(cue.minute)+"′ ▶ YouTube"+(commentary?" — komentarz":"")+"</a>";
     const backups=(cue.fallbacks||[]).map(clip=>'<small> (<a target="_blank" rel="noopener noreferrer" href="'+e(clip.url)+'">Zapasowe nagranie · '+e(clip.channel||"YouTube")+'</a>)</small>');
     return primary+backups.join("");
 }

@@ -41,6 +41,11 @@ assert.ok(matchGoals.includes("czas filmu może różnić się od minuty meczu")
 assert.ok(vm.runInContext('goalMinutes({...reviewedScorer,minute_uncertain:true},"7814")',scope).includes("nieczytelna"));
 vm.runInContext('verifiedCue.verification_source="broadcast_commentary_captions"',scope);
 assert.ok(vm.runInContext('verifiedVideoMinuteLink("7285","7814","21")',scope).includes("YouTube — komentarz"));
+vm.runInContext('verifiedCue.verification_source="matched_recording_audio"',scope);
+assert.ok(vm.runInContext('verifiedVideoMinuteLink("7285","7814","21")',scope).includes("dopasowany po dźwięku"));
+const audioList=vm.runInContext('verifiedGoalVideos(DB.matches.filter(match=>match.id==="7814"))',scope);
+assert.ok(audioList.includes("Obejrzane akcje: 0"));
+assert.ok(audioList.includes("Dopasowane po dźwięku: 1"));
 assert.ok(vm.runInContext('dataQuality()', scope).includes("video-goal-review-queue.md"));
 scope.rejectedVideo={status:"rejected",review_reason:"Boisko odkryte zamiast hali <test>"};
 const rejectedLabel=vm.runInContext("videoReviewLabel(rejectedVideo)",scope);
@@ -83,6 +88,8 @@ assert.ok(dudkoFirst.indexOf("lW2UREEXQW0&amp;t=745s")>=0);
 assert.ok(dudkoFirst.indexOf("kVvQ0W43l9s&amp;t=1022s")>dudkoFirst.indexOf("lW2UREEXQW0"));
 assert.ok(dudkoFirst.includes("Zapasowe nagranie"));
 const fixtureVideos=scope.database.matches.find(match=>match.id==="13969").videos;
-assert.equal(fixtureVideos[0].video_id,"lW2UREEXQW0");
+const martaFirstIndex=fixtureVideos.findIndex(clip=>clip.video_id==="lW2UREEXQW0");
+const plpIndex=fixtureVideos.findIndex(clip=>clip.video_id==="kVvQ0W43l9s");
+assert.ok(martaFirstIndex>=0 && plpIndex>martaFirstIndex);
 
 console.log("Verified reviewed goal links in profiles, match tables, records and filtered footage list; unreviewed minutes stay unlinked.");

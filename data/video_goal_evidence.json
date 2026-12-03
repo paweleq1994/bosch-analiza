@@ -613,6 +613,7 @@
       "minute": "21",
       "video_id": "kVvQ0W43l9s",
       "timestamp_seconds": 1652,
+      "preferred_segment": "II połowa",
       "verification_source": "observed_video_frame",
       "verified_by": "Codex — przegląd nagrania meczu",
       "verified_at": "2026-12-03",

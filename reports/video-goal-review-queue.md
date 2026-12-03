@@ -203,6 +203,7 @@ Znacznik wskazuje obejrzaną fazę akcji albo jawnie oznaczony komentarz gola w 
 Aby dodać bezpośredni link, zapisz w pliku data/video_goal_evidence.json
 identyfikatory meczu, zawodnika, filmu, minutę PLP, prawdziwy czas wideo
 w sekundach, metodę weryfikacji, osobę sprawdzającą i datę.
-Dopuszczalne dowody: obejrzana akcja, jednoznaczny oficjalny rozdział lub
+Czas obejrzanej akcji można przenieść między kamerami po zgodnym dopasowaniu dźwięku.
+Pozostałe dowody obejmują obejrzaną akcję, jednoznaczny oficjalny rozdział lub
 jawnie oznaczony komentarz gola w napisach oficjalnej transmisji. Komentarz
 nie oznacza, że piłka lub strzał są czytelne w kadrze. Samodzielne przeliczenie minut jest zabronione.
