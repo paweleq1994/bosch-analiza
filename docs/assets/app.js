@@ -32,12 +32,12 @@ function matchList(matches,limit=0){
     ).join("")||empty("Brak spotkań w wybranym zakresie.");
 }
 function barChart(rows,key,label){const max=Math.max(1,...rows.map(x=>Number(x[key])||0));return '<div class="card bar-chart">'+rows.map(s=>'<div class="bar-row"><span>'+e(s.name)+'</span><div class="bar-track"><span style="width:'+Math.max(0,Math.min(100,(Number(s[key])||0)/max*100))+'%"></span></div><b>'+e(label?label(s):fmt(s[key]))+'</b></div>').join("")+'</div>';}
-function goalMinutes(scorer,matchId){
+function goalMinutes(scorer,matchId,side="bosch"){
     if(scorer.minute_uncertain){
         return "Minuta nieczytelna w PLP";
     }
 
-    return scorer.minutes.length?scorer.minutes.map(minute=>matchId==null?e(minute)+"′":verifiedVideoMinuteLink(scorer.player_id,matchId,minute)).join(", "):"—";
+    return scorer.minutes.length?scorer.minutes.map(minute=>matchId==null?e(minute)+"′":verifiedVideoMinuteLink(scorer.player_id,matchId,minute,side)).join(", "):"—";
 }
 
 function goalScorerLinks(match,maximum=0){
@@ -77,7 +77,13 @@ function goalMatchTable(match){
 
     const videoHelp=(DB.analysis?.verified_goal_video_cues||[]).some(cue=>same(cue.match_id,match.id))
         ? '<p class="small">Minuty pochodzą z protokołu PLP. Link ▶ YouTube otwiera sprawdzony fragment nagrania; czas filmu może różnić się od minuty meczu.</p>' : "";
-    return (rows.length?videoHelp+table(["Zawodnik","Gole","Minuta meczu / nagranie","Źródło"],rows):empty("Brak indywidualnych goli Boscha."))+own+ownConceded+administrative+minutes;
+    const opponents=protocol.opponent_scorers||[];
+    const conceded=opponents.length?'<h3>Bramki stracone · '+e(match.opponent)+'</h3>'+
+        table(["Strzelec","Gole","Minuta meczu / nagranie"],opponents.map(scorer=>[
+            '<a href="'+e(scorer.profile_url)+'" target="_blank" rel="noopener noreferrer">'+e(scorer.name)+'</a>',
+            e(scorer.minutes.length),goalMinutes(scorer,match.id,"opponent")
+        ])):"";
+    return videoHelp+(rows.length?(opponents.length?"<h3>Bramki Boscha</h3>":"")+table(["Zawodnik","Gole","Minuta meczu / nagranie","Źródło"],rows):empty("Brak indywidualnych goli Boscha."))+own+ownConceded+administrative+minutes+conceded;
 }
 
 function goalMatchRows(matches){
@@ -117,16 +123,17 @@ function verifiedGoalVideos(matches){
     const commentary=cues.filter(cue=>cue.verification_source==="broadcast_commentary_captions").length;
     const rows=cues.map(cue=>{
         const match=selected.get(String(cue.match_id));
-        const player=DB.players.find(player=>same(player.id,cue.player_id));
+        const opponent=cue.side==="opponent";
+        const player=opponent?null:DB.players.find(player=>same(player.id,cue.player_id));
         const seconds=cue.timestamp_seconds;
         const playback=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
-        return [e(match.date),player?playerLink(player):e(cue.player_id),matchLink(match),
-            verifiedVideoMinuteLink(cue.player_id,cue.match_id,cue.minute),e(playback),
+        return [e(match.date),e(opponent?match.opponent:"Bosch"),player?playerLink(player):e(cue.scorer_name||cue.player_id),matchLink(match),
+            videoCueLink(cue),e(playback),
             cue.verification_source==="broadcast_commentary_captions"?"Komentarz gola — napisy automatyczne":"Obejrzana akcja"];
     });
     return section("Bramki do obejrzenia",'<details class="card"><summary>Obejrzane akcje: '+e(cues.length-commentary)+(commentary?' · Komentarze gola: '+e(commentary):'')+' — otwórz listę</summary>'+
         '<p>Minuta meczu pochodzi z PLP. Czas filmu wskazuje początek sprawdzonego fragmentu, zwykle kilka sekund przed strzałem.</p>'+
-        table(["Data","Strzelec","Mecz","Minuta meczu / YouTube","Czas filmu","Potwierdzenie"],rows)+'</details>');
+        table(["Data","Drużyna","Strzelec","Mecz","Minuta meczu / YouTube","Czas filmu","Potwierdzenie"],rows)+'</details>');
 }
 
 function home(){const latest=DB.seasons.at(-1),recent=DB.matches.filter(m=>same(m.sid,latest.id));const leaders=DB.players.map(player=>({player,stats:player.season_stats?.[latest.id]||null})).filter(row=>seasonPointsComplete(row.stats)).sort((a,b)=>(b.stats.goals+b.stats.assists)-(a.stats.goals+a.stats.assists)||b.stats.goals-a.stats.goals||a.player.name.localeCompare(b.player.name,"pl")).slice(0,4);return headline("Wszystko o Bosch w jednym miejscu","Wyniki, historia sezonów, statystyki zawodników, mecze i nagrania. Bez przewijania gigantycznego raportu.")+metrics([["Ostatni sezon",latest.name],["Miejsce",latest.position+"."],["Punkty",latest.points],["Bramki",latest.gf+":"+latest.ga]])+'<div class="columns">'+section("Ostatnie wyniki",'<div class="card">'+matchList(recent,5)+'</div><p>'+href("season/"+latest.id,"Otwórz pełny sezon →")+'</p>')+section("Liderzy "+latest.name,'<div class="card">'+leaders.map(({player,stats})=>'<div class="list-row">'+playerLink(player)+'<strong>'+e(stats.goals+stats.assists)+' G+A</strong></div>').join("")+'</div><p>'+href("players","Wszyscy zawodnicy →")+'</p>')+'</div>'+section("Odkrywaj kompendium",cards([["Sezony","season/"+latest.id,"Zobacz analizę sezonu "+latest.name],["Wszystkie mecze","matches","Znajdź wybrane spotkanie i nagrania"],["Gole i protokoły","goals",DB.matches.length+" meczów, strzelcy, minuty oraz samobóje"],["Rekordy","records","Najlepsze wyniki drużyny"],["Analityka","analysis","Zaawansowane porównania i benchmarking"]].map(([title,route,desc])=>'<h3>'+href(route,title+" →")+'</h3><p>'+e(desc)+'</p>')));}
@@ -440,13 +447,15 @@ function playerProvenanceSection(player){
         table(["Miara","Bosch","Pewność danych","PLP cała kariera","Źródło kariery"],rows)+
         '<p class="small">ŻK to liczba żółtych kartek. Bezpośrednie czerwone zachowują zapis PLP. Wykluczenia po dwóch żółtych są wykazywane oddzielnie w protokołach: '+e(player.second_yellow||0)+' w zachowanym archiwum ligowym.</p>');
 }
-function verifiedVideoMinuteLink(playerId,matchId,minute){
+function verifiedVideoMinuteLink(playerId,matchId,minute,side="bosch"){
     const cues=DB.analysis?.verified_goal_video_cues||[];
     const found=cues.find(row=>same(row.match_id,matchId)&&
-        same(row.player_id,playerId)&&String(row.minute)===String(minute));
-    if(!found)return e(minute)+"′";
-    const commentary=found.verification_source==="broadcast_commentary_captions";
-    return '<a target="_blank" rel="noopener noreferrer" href="'+e(found.url)+'" title="'+(commentary?"Komentarz gola w oficjalnej transmisji — napisy automatyczne":"Potwierdzony moment akcji bramkowej")+'">'+e(minute)+"′ ▶ YouTube"+(commentary?" — komentarz":"")+"</a>";
+        (row.side||"bosch")===side&&same(row.player_id,playerId)&&String(row.minute)===String(minute));
+    return found?videoCueLink(found):e(minute)+"′";
+}
+function videoCueLink(cue){
+    const commentary=cue.verification_source==="broadcast_commentary_captions";
+    return '<a target="_blank" rel="noopener noreferrer" href="'+e(cue.url)+'" title="'+(commentary?"Komentarz gola w oficjalnej transmisji — napisy automatyczne":"Potwierdzony moment akcji bramkowej")+'">'+e(cue.minute)+"′ ▶ YouTube"+(commentary?" — komentarz":"")+"</a>";
 }
 function playerDetail(id){
     const player=DB.players.find(candidate=>same(candidate.id,id)||(candidate.aliases||[]).some(alias=>same(alias,id)));

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+import re
 from urllib.parse import urlsplit
 
 from player_identity import legacy_player_id, person_key
@@ -253,6 +254,18 @@ def enrich_from_protocols(
             "verified": True,
             "minute_uncertainties": unreadable_count,
         }
+        if "opponent_scorers" in record:
+            opposing = record["opponent_scorers"]
+            for scorer in opposing:
+                minutes = scorer["minutes"]
+                if (not str(scorer["player_id"]).isdigit() or not scorer["name"].strip()
+                        or not official_plp_link(scorer["profile_url"]) or not minutes
+                        or not all(re.fullmatch(r"\d+(?:\+\d+)?", m) for m in minutes)):
+                    raise ValueError(f"Invalid opponent scorer in {match_id}")
+            conceded = sum(len(scorer["minutes"]) for scorer in opposing)
+            if conceded + recorded_own_goals_conceded != int(match["ga"]):
+                raise ValueError(f"Opponent scorers disagree with result in {match_id}")
+            match["goal_protocol"]["opponent_scorers"] = opposing
         season_id = str(match["sid"])
         totals = by_season[season_id]
         totals["player_goals"] += scored_goals

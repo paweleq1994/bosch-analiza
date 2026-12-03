@@ -61,4 +61,21 @@ const allClips=vm.runInContext('verifiedGoalVideos(DB.matches)',scope);
 assert.ok(allClips.includes("Komentarz gola — napisy automatyczne"));
 assert.ok(allClips.includes("Obejrzana akcja"));
 
+for(const id of ["13920","13935","13969"]){
+    const fixture=scope.database.matches.find(match=>match.id===id);
+    const cues=scope.database.analysis.verified_goal_video_cues.filter(cue=>cue.match_id===id);
+    assert.equal(cues.filter(cue=>cue.side==="bosch").length,fixture.gf);
+    assert.equal(cues.filter(cue=>cue.side==="opponent").length,fixture.ga);
+    scope.fixture=fixture;
+    const matchTable=vm.runInContext("goalMatchTable(fixture)",scope);
+    const videos=vm.runInContext("verifiedGoalVideos([fixture])",scope);
+    const urls=cues.map(cue=>cue.url.replaceAll("&","&amp;"));
+    assert.equal(new Set(urls).size,fixture.gf+fixture.ga);
+    for(const url of urls){
+        assert.ok(matchTable.includes('href="'+url+'"'));
+        assert.ok(videos.includes('href="'+url+'"'));
+    }
+    if(fixture.ga)assert.ok(matchTable.includes("Bramki stracone · "+fixture.opponent));
+}
+
 console.log("Verified reviewed goal links in profiles, match tables, records and filtered footage list; unreviewed minutes stay unlinked.");

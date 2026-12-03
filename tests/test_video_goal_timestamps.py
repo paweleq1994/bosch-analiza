@@ -89,6 +89,15 @@ class VerifiedVideoCueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "caption evidence"):
             validate(self.db, {"entries": [caption]})
 
+    def test_opponent_cue_is_valid_only_for_the_scoring_side(self):
+        source = json.loads((ROOT / "data/video_goal_evidence.json").read_text(encoding="utf-8"))
+        cue = next(row for row in source["entries"] if row.get("side") == "opponent")
+        verified, = validate(self.db, {"entries": [cue]})
+        self.assertEqual(verified["side"], "opponent")
+        self.assertTrue(verified["scorer_name"])
+        with self.assertRaisesRegex(ValueError, "scorer and minute"):
+            validate(self.db, {"entries": [dict(cue, side="bosch")]})
+
 
 if __name__ == "__main__":
     unittest.main()
