@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from video_goal_evidence import validate, report
+from video_goal_evidence import preferred_goal_recordings, validate, report
 
 
 class VerifiedVideoCueTests(unittest.TestCase):
@@ -97,6 +97,17 @@ class VerifiedVideoCueTests(unittest.TestCase):
         self.assertTrue(verified["scorer_name"])
         with self.assertRaisesRegex(ValueError, "scorer and minute"):
             validate(self.db, {"entries": [dict(cue, side="bosch")]})
+
+    def test_selects_verified_recordings_per_goal_regardless_of_input_order(self):
+        first = dict(match_id="fixture", side="opponent", player_id="1", minute="13")
+        league = dict(first, channel="Podlaska Liga Piłkarska", url="league-first")
+        marta = dict(first, channel="Marta Wnuszyńska", url="marta-first")
+        second = dict(league, minute="21", url="league-second")
+        for reviews in ([league, marta, second], [marta, league, second]):
+            opener, later = preferred_goal_recordings(reviews)
+            self.assertEqual(opener["url"], marta["url"])
+            self.assertEqual(opener["fallbacks"], [{"channel": league["channel"], "url": league["url"]}])
+            self.assertEqual(later, second)
 
 
 if __name__ == "__main__":

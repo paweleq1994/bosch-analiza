@@ -2,8 +2,11 @@
 from __future__ import annotations
 
 from pathlib import Path
+from collections import defaultdict
 import json
 import re
+
+from sync_videos import video_source_priority
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "data/video_goal_evidence.json"
@@ -78,6 +81,7 @@ def validate(database: dict, source: dict) -> list[dict]:
         verified.append({
             "match_id": match_id, "player_id": player_id,
             "side": side, "scorer_name": scorer["name"],
+            "channel": video.get("channel") or "",
             "minute": minute, "video_id": video_id,
             "timestamp_seconds": timestamp,
             "verification_source": review_method,
@@ -92,6 +96,20 @@ def validate(database: dict, source: dict) -> list[dict]:
 
     return verified
 
+
+def preferred_goal_recordings(verified: list[dict]) -> list[dict]:
+    """Choose one verified time per goal and keep the other angles as backups."""
+    by_goal = defaultdict(list)
+    for cue in verified:
+        key = (cue["match_id"], cue["side"], cue["player_id"], cue["minute"])
+        by_goal[key].append(cue)
+    primary = []
+    for recordings in by_goal.values():
+        best, *others = sorted(recordings, key=lambda cue: video_source_priority(cue["channel"]))
+        if others:
+            best = {**best, "fallbacks": [{"channel": cue["channel"], "url": cue["url"]} for cue in others]}
+        primary.append(best)
+    return primary
 
 def report(database: dict, verified: list[dict]) -> str:
     proven = {(r["match_id"], r["side"], r["player_id"], r["minute"]) for r in verified}

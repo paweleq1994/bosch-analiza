@@ -78,4 +78,11 @@ for(const id of ["13920","13935","13969"]){
     if(fixture.ga)assert.ok(matchTable.includes("Bramki stracone · "+fixture.opponent));
 }
 
+const dudkoFirst=vm.runInContext('verifiedVideoMinuteLink("10860","13969","13","opponent")',scope);
+assert.ok(dudkoFirst.indexOf("lW2UREEXQW0&amp;t=745s")>=0);
+assert.ok(dudkoFirst.indexOf("kVvQ0W43l9s&amp;t=1022s")>dudkoFirst.indexOf("lW2UREEXQW0"));
+assert.ok(dudkoFirst.includes("Zapasowe nagranie"));
+const fixtureVideos=scope.database.matches.find(match=>match.id==="13969").videos;
+assert.equal(fixtureVideos[0].video_id,"lW2UREEXQW0");
+
 console.log("Verified reviewed goal links in profiles, match tables, records and filtered footage list; unreviewed minutes stay unlinked.");

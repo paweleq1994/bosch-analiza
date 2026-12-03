@@ -79,6 +79,10 @@ def norm(value):
     txt=unicodedata.normalize("NFD",unescape(str(value or "")).lower())
     return re.sub(r"[^a-z0-9]+"," ","".join(c for c in txt if unicodedata.category(c)!="Mn")).strip()
 
+def video_source_priority(channel):
+    """Prefer Marta's match footage when multiple channels cover the same event."""
+    return 0 if norm(channel) == "marta wnuszynska" else 1
+
 def score_in(title,match):
     pairs={(int(a),int(b)) for a,b in SCORE.findall(title)}
     return (match["gf"],match["ga"]) in pairs or (match["ga"],match["gf"]) in pairs
