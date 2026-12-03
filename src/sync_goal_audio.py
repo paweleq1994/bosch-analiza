@@ -11,6 +11,7 @@ import subprocess
 import xml.etree.ElementTree as ET
 import sys
 from tempfile import TemporaryDirectory
+from time import monotonic
 
 import av
 import numpy as np
@@ -76,7 +77,7 @@ def match_windows(reference: np.ndarray, candidate: np.ndarray, seconds: int) ->
     return matches
 
 
-def download_features(folder: Path, video_id: str, channel_id: str) -> np.ndarray:
+def download_features(folder: Path, video_id: str, channel_id: str, timeout=150) -> np.ndarray:
     if not VID.fullmatch(video_id) or not channel_id:
         raise ValueError("Missing video or channel identity")
     command = [
@@ -88,7 +89,7 @@ def download_features(folder: Path, video_id: str, channel_id: str) -> np.ndarra
         "-o", str(folder / (video_id + ".%(ext)s")), "--print", "after_move:filepath",
         f"https://www.youtube.com/watch?v={video_id}",
     ]
-    result = subprocess.run(command, capture_output=True, text=True, timeout=150)
+    result = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
     if result.returncode:
         # Keep signed URLs and other transient request details out of the public job log.
         message = result.stderr.lower()
@@ -187,7 +188,9 @@ def sync_indoor(database, entries, added, ids, features, feed):
 
     watched = [m for m in database["matches"] if tracked_hall(m)]
     print(f"Indoor goal sync: {len(watched)} fixtures from 2026-12-03.")
-    for match in watched:
+    # Rotate the first fixture so delayed matches also receive download time.
+    start = int(datetime.now(timezone.utc).timestamp() // 3600) % max(1, len(watched))
+    for match in watched[start:] + watched[:start]:
         goals = events(match)
         recordings = by_match[str(match["id"])]
         if not goals or not recordings:
@@ -326,15 +329,26 @@ def main() -> None:
     source = json.loads(FILE.read_text(encoding="utf-8"))
     with TemporaryDirectory() as folder:
         failures = {}
+        deadline = monotonic() + 240  # Preserve time for PLP, site validation and publication.
         @lru_cache(maxsize=3)
         def features(video_id, channel_id):
             if video_id in failures:
                 raise ValueError(failures[video_id])
+            remaining = deadline - monotonic()
+            if remaining < 1:
+                raise ValueError("Retry remaining recordings at the next sync")
             try:
-                return download_features(Path(folder), video_id, channel_id)
+                return download_features(Path(folder), video_id, channel_id, timeout=min(remaining, 150))
             except (OSError, ValueError, subprocess.SubprocessError) as error:
                 failures[video_id] = type(error).__name__
                 raise
+
+        @lru_cache(maxsize=3)
+        def feed(channel_id):
+            try:
+                return channel_feed(channel_id)
+            except (OSError, ET.ParseError):
+                return {}  # One feed attempt per channel; keep saved public markers.
 
         updates_path = ROOT / "data/video_updates.json"
         updated_bindings = None
@@ -350,7 +364,7 @@ def main() -> None:
                 updated_bindings = {**updates, "manual_bindings": bindings}
         else:
             ids = {c["name"]: c.get("channel_id") for c in channels}
-            added = sync(database, source, ids, features, lru_cache(maxsize=3)(channel_feed))
+            added = sync(database, source, ids, features, feed)
     if added:
         source["entries"].extend(added)
         validate(database, source)

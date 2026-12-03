@@ -149,6 +149,8 @@ def validate(database: dict, source: dict) -> list[dict]:
                     or aligned_goal_time(proof.get("windows") or []) != timestamp):
                 raise ValueError("Goal audio does not align with the reviewed source")
 
+        if review_method == "official_youtube_chapter" and season_goals is not None and not row.get("author_timecode"):
+            raise ValueError("Missing uploader goal timecode")
         if review_method == "official_youtube_chapter" and "author_timecode" in row:
             proof = row["author_timecode"]
             line = proof.get("line", "")
