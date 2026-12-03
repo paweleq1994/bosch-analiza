@@ -8,6 +8,8 @@ from __future__ import annotations
 from datetime import date
 from concurrent.futures import ThreadPoolExecutor
 from html import unescape
+from urllib.request import urlopen
+import xml.etree.ElementTree as ET
 from pathlib import Path
 import json
 import re
@@ -150,6 +152,24 @@ def video_segment(title):
     return ""
 
 
+def channel_feed(channel_id):
+    """Recent public uploads include exact dates and the uploader's own description."""
+    if not re.fullmatch(r"UC[A-Za-z0-9_-]{22}", channel_id):
+        raise ValueError("Invalid channel ID")
+    with urlopen(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}", timeout=12) as response:
+        root = ET.fromstring(response.read(2_000_000))
+    uploads = {}
+    for entry in root.findall("{*}entry"):
+        vid = entry.findtext("{*}videoId", "")
+        if entry.findtext("{*}channelId") == channel_id and VIDEO_ID.fullmatch(vid):
+            uploads[vid] = {
+                "title": entry.findtext("{*}title", ""),
+                "date": iso_date(entry.findtext("{*}published", "")[:10]),
+                "description": entry.findtext("{*}group/{*}description", ""),
+            }
+    return uploads
+
+
 def list_channel(source):
     channel_id=source.get("channel_id")
     tab=source.get("tab", "videos")
@@ -163,9 +183,24 @@ def list_channel(source):
         url=f"https://www.youtube.com/@{handle}/{tab}"
     command=["yt-dlp","--flat-playlist","--dump-single-json",
              "--no-warnings","--socket-timeout","12",url]
-    run=subprocess.run(command,capture_output=True,text=True,timeout=120)
-    if run.returncode:raise RuntimeError(run.stderr.strip()[-500:] or "yt-dlp unavailable")
-    entries=json.loads(run.stdout).get("entries") or []
+    recent = {}
+    if channel_id and video_source_priority(source["name"]) == 0:
+        try:
+            recent = channel_feed(channel_id)
+        except (OSError, ET.ParseError):
+            pass  # The complete channel archive remains available independently.
+    try:
+        run=subprocess.run(command,capture_output=True,text=True,timeout=120)
+        if run.returncode:raise RuntimeError(run.stderr.strip()[-500:] or "yt-dlp unavailable")
+        entries=json.loads(run.stdout).get("entries") or []
+    except (OSError, subprocess.SubprocessError, RuntimeError, ValueError):
+        if not recent:
+            raise
+        entries=[]
+    by_id={v.get("id"):v for v in entries}
+    for vid, info in recent.items():
+        by_id[vid]={**by_id.get(vid, {}), "id":vid, "title":info["title"], "upload_date":info["date"]}
+    entries=by_id.values()
     return [{"id":str(v.get("id") or ""),"title":v.get("title") or "",
              "url":"https://www.youtube.com/watch?v="+str(v.get("id") or ""),
              "date":iso_date(v.get("upload_date")),"channel":source["name"],"segment":video_segment(v.get("title")),

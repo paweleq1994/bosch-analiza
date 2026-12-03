@@ -8,8 +8,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from sync_goal_audio import match_windows, sync
-from video_goal_evidence import aligned_goal_time, preferred_goal_recordings, validate
+from goal_upload_review import update_reviews
+from sync_goal_audio import match_windows, reviewed_time, sync
+from video_goal_evidence import aligned_goal_time, chapter_time, preferred_goal_recordings, validate
 
 
 class GoalAudioTests(unittest.TestCase):
@@ -59,3 +60,54 @@ class GoalAudioTests(unittest.TestCase):
         windows = match_windows(self.reference, self.target, 1022)
         windows[-1]["target_start"] += 7
         self.assertIsNone(aligned_goal_time(windows))
+
+    def test_exact_author_timecode_works_without_access_to_audio(self):
+        def feed(_channel):
+            return {"lW2UREEXQW0": {"description": "00:00 Początek\n12:26 Gol Jakub Dudko 13′"}}
+        cue, = sync(self.db, self.source, self.channels, self.fail, feed)
+        self.assertEqual((cue["timestamp_seconds"], cue["verification_source"]), (746, "official_youtube_chapter"))
+        self.source["entries"].append(cue)
+        goal, = preferred_goal_recordings(validate(self.db, self.source))
+        self.assertEqual(goal["fallbacks"][0]["url"], "https://www.youtube.com/watch?v=kVvQ0W43l9s&t=1022s")
+        for line in ("12:26 Prawie gol Dudko 13′", "12:26 Gol inny 13′", "12:26 Gol Dudko 21′",
+                     "Gol Dudko 13′", "12:26 Gol Dudko", "12:77 Gol Dudko 13′"):
+            self.assertIsNone(chapter_time(line, "Jakub Dudko", "13"))
+
+    def test_manual_workflow_time_requires_correct_half_and_valid_time(self):
+        cue, = reviewed_time(self.db, self.source, "lW2UREEXQW0 12:25", "reviewer")
+        self.assertEqual((cue["video_id"], cue["timestamp_seconds"]), ("lW2UREEXQW0", 745))
+        self.source["entries"].append(cue)
+        self.assertEqual(reviewed_time(self.db, self.source, "lW2UREEXQW0 12:25", "reviewer"), [])
+        for bad in ("kVvQ0W43l9s 00:01", "lW2UREEXQW0 99:00", "lW2UREEXQW0 12:88"):
+            with self.assertRaises(ValueError):
+                reviewed_time(self.db, self.source, bad, "reviewer")
+
+    def test_one_github_issue_only_after_upload_then_close_after_verification(self):
+        items = []
+        writes = []
+        def issue(action, *args):
+            if action == "list":
+                return json.dumps(items)
+            writes.append(action)
+            if action == "create":
+                items.append({"title": args[1], "body": args[3], "number": 7, "state": "OPEN",
+                              "author": {"login": "github-actions[bot]"}})
+            elif action == "close":
+                items[0]["state"] = "CLOSED"
+        ref = dict(self.ref, preferred_segment="II połowa", minute="21", timestamp_seconds=1652)
+        source = {"entries": [ref]}
+        update_reviews(self.db, source, self.fail)
+        half = next(v for v in self.db["videos"] if v["id"] == "lW2UREEXQW0")
+        second = dict(half, id="123456789ab", title=half["title"].replace("I POŁOWA", "II POŁOWA"),
+                      segment="II połowa", match_id=None, status="needs_review")
+        self.db["videos"].append(second)
+        update_reviews(self.db, source, issue)
+        update_reviews(self.db, source, issue)
+        self.assertIn("kVvQ0W43l9s&t=1652s", items[0]["body"])
+        self.assertIn(second["id"], items[0]["body"])
+        bindings = {}
+        source["entries"] += reviewed_time(self.db, source, "123456789ab 01:17", "maintainer", bindings)
+        self.assertEqual(bindings[second["id"]]["match_id"], "13969")
+        update_reviews(self.db, source, issue)
+        update_reviews(self.db, source, issue)
+        self.assertEqual(writes, ["create", "close"])

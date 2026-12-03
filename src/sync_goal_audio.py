@@ -4,17 +4,21 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from functools import lru_cache
 import json
+import os
+import re
 from pathlib import Path
 import subprocess
+import xml.etree.ElementTree as ET
 import sys
 from tempfile import TemporaryDirectory
 
 import av
 import numpy as np
 
-from sync_videos import video_source_priority
+from goal_upload_review import requested_halves
+from sync_videos import channel_feed, video_source_priority
 from video_goal_evidence import (
-    AUDIO_METHOD, AUDIO_OFFSETS, AUDIO_WINDOW_SECONDS, FILE, ROOT, VID, aligned_goal_time, validate,
+    AUDIO_METHOD, AUDIO_OFFSETS, AUDIO_WINDOW_SECONDS, FILE, ROOT, VID, aligned_goal_time, chapter_time, validate,
 )
 
 FRAMES_PER_SECOND = 20
@@ -98,8 +102,8 @@ def download_features(folder: Path, video_id: str, channel_id: str) -> np.ndarra
     raise ValueError("No complete public audio track from the expected channel")
 
 
-def sync(database: dict, source: dict, channel_ids: dict, features) -> list[dict]:
-    validate(database, source)
+def sync(database: dict, source: dict, channel_ids: dict, features, feed=None) -> list[dict]:
+    verified = validate(database, source)
     entries = source["entries"]
     videos = {v["id"]: v for v in database["videos"]}
     preferred = [v for v in videos.values() if video_source_priority(v.get("channel")) == 0]
@@ -118,6 +122,27 @@ def sync(database: dict, source: dict, channel_ids: dict, features) -> list[dict
         if not candidates:
             print(f"Waiting for Marta: match {ref['match_id']}, {segment}, goal {ref['minute']}'.")
         for candidate in candidates:
+            if feed:
+                try:
+                    metadata = feed(channel_ids[candidate["channel"]]).get(candidate["id"], {})
+                except (OSError, ET.ParseError):
+                    metadata = {}
+                scorer = next(c["scorer_name"] for c in verified
+                              if c["video_id"] == ref["video_id"] and all(c[k] == v for k, v in identity.items()))
+                chapters = [(stamp, line) for line in metadata.get("description", "").splitlines()
+                            if (stamp := chapter_time(line, scorer, ref["minute"])) is not None]
+                if len(chapters) == 1:
+                    timestamp, line = chapters[0]
+                    if not candidate.get("length_seconds") or timestamp < candidate["length_seconds"]:
+                        added.append({
+                            **identity, "video_id": candidate["id"], "timestamp_seconds": timestamp,
+                            "verification_source": "official_youtube_chapter",
+                            "verified_by": "GitHub Actions — opis autorki nagrania",
+                            "verified_at": datetime.now(timezone.utc).date().isoformat(),
+                            "review_notes": "Autorka podała czas gola, nazwisko strzelca i minutę meczu w opisie filmu.",
+                            "author_timecode": {"video_id": candidate["id"], "line": line.strip()},
+                        })
+                        break
             reference = videos[ref["video_id"]]
             try:
                 original = features(reference["id"], channel_ids[reference["channel"]])
@@ -143,6 +168,40 @@ def sync(database: dict, source: dict, channel_ids: dict, features) -> list[dict
     return added
 
 
+def reviewed_time(database, source, value, reviewer, bindings=None):
+    """Apply a maintainer's explicit playback time from a manual GitHub Actions run."""
+    parsed = re.fullmatch(r"([A-Za-z0-9_-]{11})\s+(\d{1,3}):([0-5]\d)", value.strip())
+    if not parsed or not reviewer:
+        raise ValueError("Enter the reviewed YouTube video ID followed by minutes:seconds")
+    video_id, minutes, seconds = parsed.groups()
+    stamp = int(minutes) * 60 + int(seconds)
+    video = next((v for v in database["videos"] if v["id"] == video_id), {})
+    preferred = [v for v in database["videos"] if video_source_priority(v.get("channel")) == 0]
+    anchors = [r for r in source["entries"] if r.get("preferred_segment")
+               and video in requested_halves(r, preferred)
+               and r["verification_source"] == "observed_video_frame"]
+    if (video_source_priority(video.get("channel")) != 0 or len(anchors) != 1
+            or stamp >= (video.get("length_seconds") or 7200)):
+        raise ValueError("Select the linked Marta half for exactly one requested goal and a time inside the recording")
+    anchor, = anchors
+    if not video.get("match_id"):
+        if bindings is None or video_id in bindings:
+            raise ValueError("An existing manual fixture decision needs a separate review")
+        video["match_id"] = anchor["match_id"]
+        bindings[video_id] = {"match_id": anchor["match_id"], "segment": video["segment"],
+                              "reviewed_at": datetime.now(timezone.utc).date().isoformat(),
+                              "review_reason": f"{reviewer} potwierdził spotkanie i moment gola w nagraniu Marty."}
+    identity = {k: anchor[k] for k in ("match_id", "player_id", "minute")}
+    identity["side"] = anchor.get("side", "bosch")
+    if any(v["video_id"] == video_id and all(v[k] == x for k, x in identity.items())
+           for v in validate(database, source)):
+        return []
+    return [{**identity, "video_id": video_id, "timestamp_seconds": stamp,
+             "verification_source": "observed_video_frame", "verified_by": reviewer + " (GitHub)",
+             "verified_at": datetime.now(timezone.utc).date().isoformat(),
+             "review_notes": "Osoba sprawdzająca obejrzała akcję i podała czas nagrania w GitHub Actions."}]
+
+
 def main() -> None:
     database = json.loads((ROOT / "docs/assets/data.json").read_text(encoding="utf-8"))
     channels = json.loads((ROOT / "data/video_channels.json").read_text(encoding="utf-8"))["channels"]
@@ -152,10 +211,23 @@ def main() -> None:
         def features(video_id, channel_id):
             return download_features(Path(folder), video_id, channel_id)
 
-        added = sync(database, source, {c["name"]: c.get("channel_id") for c in channels}, features)
+        updates_path = ROOT / "data/video_updates.json"
+        updated_bindings = None
+        manual = os.environ.get("REVIEWED_GOAL", "").strip()
+        if manual:
+            updates = json.loads(updates_path.read_text(encoding="utf-8"))
+            bindings = dict(updates["manual_bindings"])
+            added = reviewed_time(database, source, manual, os.environ.get("GITHUB_ACTOR", ""), bindings)
+            if bindings != updates["manual_bindings"]:
+                updated_bindings = {**updates, "manual_bindings": bindings}
+        else:
+            ids = {c["name"]: c.get("channel_id") for c in channels}
+            added = sync(database, source, ids, features, lru_cache(maxsize=3)(channel_feed))
     if added:
         source["entries"].extend(added)
         validate(database, source)
+        if updated_bindings:
+            updates_path.write_text(json.dumps(updated_bindings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         FILE.write_text(json.dumps(source, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

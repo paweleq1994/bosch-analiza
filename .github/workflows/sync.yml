@@ -1,6 +1,11 @@
 name: Bosch data sync
 on:
   workflow_dispatch:
+    inputs:
+      reviewed_goal:
+        description: "Opcjonalnie po obejrzeniu gola: ID filmu Marty i czas MM:SS"
+        required: false
+        type: string
   push:
     branches:
       - main
@@ -8,6 +13,7 @@ on:
       - '.github/workflows/sync.yml'
       - 'src/sync_videos.py'
       - 'src/sync_goal_audio.py'
+      - 'src/goal_upload_review.py'
       - 'src/audit_video_coverage.py'
       - 'src/video_goal_evidence.py'
       - 'data/video_goal_evidence.json'
@@ -45,6 +51,8 @@ on:
     - cron: "17 * * * *"
 permissions:
   contents: write
+  issues: write
+  pages: write
 concurrency:
   group: bosch-data-sync-v2
   cancel-in-progress: true
@@ -84,6 +92,8 @@ jobs:
       - name: Rebuild portal data
         run: python src/build_portal.py
       - name: Match requested goal timestamps to Marta's published halves
+        env:
+          REVIEWED_GOAL: ${{ inputs.reviewed_goal }}
         run: python src/sync_goal_audio.py
       - name: Search detached public PLP media archive
         run: python src/plp_media_discovery.py
@@ -116,6 +126,8 @@ jobs:
       - name: Audit incomplete player careers, appearances, assists, cards, MVP and photos
         run: python src/audit_player_coverage.py
       - name: Publish every verified generated asset atomically
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -123,8 +135,15 @@ jobs:
           if git diff --cached --quiet; then
             echo "Source snapshots, XLSX and audit reports are unchanged."
           else
+            pages_changed=false
+            if ! git diff --cached --quiet -- docs; then pages_changed=true; fi
             git commit -m "data: sync verified Bosch source archive and published exports"
             git fetch origin main
             git rebase origin/main
             git push origin HEAD:main
+            if $pages_changed; then gh api --method POST --silent "repos/$GITHUB_REPOSITORY/pages/builds"; fi
           fi
+      - name: Track published halves awaiting a verified goal timestamp
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python src/goal_upload_review.py

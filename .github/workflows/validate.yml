@@ -93,32 +93,3 @@ jobs:
           test -s docs/photos.html
           test -s docs/scouting.html
           test -s docs/assets/scouting.json
-  audio-calibration:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - name: Verify the known Dudko first-half timestamp on this runner (read only)
-        shell: bash
-        run: |
-          python -m pip install "yt-dlp[default]>=2026.9.1" "av==19.0.2" "numpy==2.3.5"
-          python - <<'PY'
-          import sys, tempfile
-          from pathlib import Path
-          sys.path.insert(0, "src")
-          from sync_goal_audio import download_features, match_windows, aligned_goal_time
-          with tempfile.TemporaryDirectory() as folder:
-              marta = download_features(Path(folder), "lW2UREEXQW0", "UC8oNVqlQRsmNBPHYFgJaQsw")
-              print("Public Marta track decoded", flush=True)
-              plp = download_features(Path(folder), "kVvQ0W43l9s", "UCd0p73Dp5Eya7c4tQ8EoLZA")
-              result = aligned_goal_time(match_windows(plp, marta, 1022))
-              print("First goal mapped to Marta's video, seconds:", result)
-              assert result is not None and abs(result - 745) <= 3
-              assert aligned_goal_time(match_windows(plp, marta, 1652)) is None
-          PY

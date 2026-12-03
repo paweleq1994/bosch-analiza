@@ -19,8 +19,29 @@ AUDIO_OFFSETS = (-40, -10, 20)
 AUDIO_WINDOW_SECONDS = 30
 
 
+def chapter_time(line: str, scorer: str, minute: str) -> int | None:
+    """Accept an uploader timecode explicitly identifying the scorer, goal and match minute."""
+    clock = re.match(r"^\s*(?:(\d{1,2}):)?(\d{1,2}):([0-5]\d)\s+(.+)$", line)
+    if not clock or not scorer.strip() or (clock[1] and int(clock[2]) >= 60):
+        return None
+    label = clock[4].casefold()
+    names = (scorer.casefold(), scorer.split()[-1].casefold())
+    fields = [r"\b(?:gol|bramka|goal)\b",
+              r"(?<!\w)(?:" + "|".join(map(re.escape, names)) + r")(?!\w)",
+              r"(?<![\d:])" + re.escape(minute) + r"\s*(?:['′’]|\.\s*min\b|\s*min\b)"]
+    for field in fields:
+        label, count = re.subn(field, "", label, count=1)
+        if count != 1:
+            return None
+    if not re.fullmatch(r"[\s.,()\[\]:–—-]*", label):
+        return None
+    return int(clock[1] or 0) * 3600 + int(clock[2]) * 60 + int(clock[3])
+
+
 def aligned_goal_time(windows: list[dict]) -> int | None:
     """Require a unique match through the action and an independent stretch of play."""
+    if not isinstance(windows, list) or not all(isinstance(w, dict) for w in windows):
+        return None
     if [window.get("reference_offset") for window in windows] != list(AUDIO_OFFSETS):
         return None
     estimates = []
@@ -104,6 +125,13 @@ def validate(database: dict, source: dict) -> list[dict]:
         if scorer is None:
             raise ValueError("Goal timestamp does not match proven PLP scorer and minute")
 
+        if review_method == "official_youtube_chapter" and "author_timecode" in row:
+            proof = row["author_timecode"]
+            if (video_source_priority(video.get("channel")) != 0
+                    or proof.get("video_id") != video_id
+                    or chapter_time(proof.get("line", ""), scorer["name"], minute) != timestamp):
+                raise ValueError("Invalid uploader goal timecode")
+
         duration = next((
             item["length_seconds"]
             for item in match.get("videos") or []
@@ -130,6 +158,7 @@ def validate(database: dict, source: dict) -> list[dict]:
             "url": f"https://www.youtube.com/watch?v={video_id}&t={timestamp}s",
             "review_notes": str(row.get("review_notes") or ""),
             "review_frame": str(row.get("review_frame") or ""),
+            **({"author_timecode": row["author_timecode"]} if "author_timecode" in row else {}),
             **({"audio_alignment": row["audio_alignment"]} if review_method == AUDIO_METHOD else {}),
             **({"subtitle_evidence": row["subtitle_evidence"]} if review_method == "broadcast_commentary_captions" else {}),
         })

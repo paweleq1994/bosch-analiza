@@ -38,6 +38,14 @@ class Videos(unittest.TestCase):
         self.assertEqual(added,0)
         self.assertFalse(warnings)
 
+    def test_marta_rss_still_discovers_upload_with_exact_date_when_archive_unavailable(self):
+        src={"name":"Marta Wnuszynska","channel_id":"UC8oNVqlQRsmNBPHYFgJaQsw"}
+        feed={"abcdefghijk":{"title":"4Technology 2:0 Bosch | II połowa","description":"","date":"2026-12-03"}}
+        failed=SimpleNamespace(returncode=1,stderr="temporarily unavailable")
+        with patch.object(mod,"channel_feed",return_value=feed), patch.object(mod.subprocess,"run",return_value=failed):
+            video,=mod.list_channel(src)
+        self.assertEqual((video["id"],video["date"],video["segment"]),("abcdefghijk","2026-12-03","II połowa"))
+
     def test_detail_metadata_failure_preserves_archive(self):
         previous={"videos":[{"id":"tllBiVSXg4o","date":"","match_id":"orlik26-14"}],"manual_bindings":{}}
         result,warnings=mod.refresh_metadata(previous,{},lambda _: (_ for _ in ()).throw(ValueError("No date")))
