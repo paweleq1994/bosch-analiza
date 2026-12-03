@@ -41,6 +41,11 @@ assert.ok(matchGoals.includes("czas filmu może różnić się od minuty meczu")
 assert.ok(vm.runInContext('goalMinutes({...reviewedScorer,minute_uncertain:true},"7814")',scope).includes("nieczytelna"));
 vm.runInContext('verifiedCue.verification_source="broadcast_commentary_captions"',scope);
 assert.ok(vm.runInContext('verifiedVideoMinuteLink("7285","7814","21")',scope).includes("YouTube — komentarz"));
+vm.runInContext('verifiedCue.verification_source="matched_recording_audio"',scope);
+assert.ok(vm.runInContext('verifiedVideoMinuteLink("7285","7814","21")',scope).includes("dopasowany po dźwięku"));
+const audioList=vm.runInContext('verifiedGoalVideos(DB.matches.filter(match=>match.id==="7814"))',scope);
+assert.ok(audioList.includes("Obejrzane akcje: 0"));
+assert.ok(audioList.includes("Dopasowane po dźwięku: 1"));
 assert.ok(vm.runInContext('dataQuality()', scope).includes("video-goal-review-queue.md"));
 scope.rejectedVideo={status:"rejected",review_reason:"Boisko odkryte zamiast hali <test>"};
 const rejectedLabel=vm.runInContext("videoReviewLabel(rejectedVideo)",scope);

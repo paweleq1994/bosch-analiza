@@ -4,7 +4,9 @@ from __future__ import annotations
 from pathlib import Path
 from collections import defaultdict
 import json
+import math
 import re
+from statistics import median
 
 from sync_videos import video_source_priority
 
@@ -12,15 +14,43 @@ ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "data/video_goal_evidence.json"
 REPORT = ROOT / "reports/video-goal-review-queue.md"
 VID = re.compile(r"^[A-Za-z0-9_-]{11}$")
+AUDIO_METHOD = "matched_recording_audio"
+AUDIO_OFFSETS = (-40, -10, 20)
+AUDIO_WINDOW_SECONDS = 30
+
+
+def aligned_goal_time(windows: list[dict]) -> int | None:
+    """Require a unique match through the action and an independent stretch of play."""
+    if [window.get("reference_offset") for window in windows] != list(AUDIO_OFFSETS):
+        return None
+    estimates = []
+    for window in windows:
+        start, peak, runner_up = (window.get(k) for k in ("target_start", "peak", "runner_up"))
+        if not all(type(v) in (float, int) and math.isfinite(v) for v in (start, peak, runner_up)):
+            return None
+        if start < 0 or not -1 <= runner_up <= peak <= 1:
+            return None
+        if peak >= 0.075 and peak - runner_up >= 0.023:
+            estimates.append(start - window["reference_offset"])
+        elif window["reference_offset"] == -10:
+            return None
+    if len(estimates) < 2 or min(estimates) < 0 or max(estimates) - min(estimates) > 0.35:
+        return None
+    return math.floor(median(estimates))
 
 
 def validate(database: dict, source: dict) -> list[dict]:
     matches = {str(item["id"]): item for item in database["matches"]}
     videos = {str(item["id"]): item for item in database["videos"]}
+    source_entries = source.get("entries") or []
+    anchors = {
+        (r["match_id"], r.get("side", "bosch"), r["player_id"], r["minute"], r["video_id"]): r
+        for r in source_entries if r.get("preferred_segment") and r.get("verification_source") == "observed_video_frame"
+    }
     verified = []
     keys = set()
 
-    for row in source.get("entries") or []:
+    for row in source_entries:
         match_id = str(row.get("match_id") or "")
         player_id = str(row.get("player_id") or "")
         minute = str(row.get("minute") or "")
@@ -32,7 +62,7 @@ def validate(database: dict, source: dict) -> list[dict]:
 
         if not VID.fullmatch(video_id) or type(timestamp) is not int or timestamp < 0:
             raise ValueError("Invalid video ID or playback timestamp")
-        if review_method not in {"observed_video_frame", "official_youtube_chapter", "broadcast_commentary_captions"}:
+        if review_method not in {"observed_video_frame", "official_youtube_chapter", "broadcast_commentary_captions", AUDIO_METHOD}:
             raise ValueError("Goal timestamp has no verifiable review method")
         if len(verified_by) < 2 or not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", reviewed_at):
             raise ValueError("Goal timestamp requires an identified reviewer and date")
@@ -56,6 +86,15 @@ def validate(database: dict, source: dict) -> list[dict]:
         side = row.get("side", "bosch")
         if side not in {"bosch", "opponent"}:
             raise ValueError("Invalid scoring side")
+        if review_method == AUDIO_METHOD:
+            proof = row.get("audio_alignment") or {}
+            anchor_id = proof.get("reference_video_id")
+            anchor = anchors.get((match_id, side, player_id, minute, anchor_id))
+            if (not anchor or anchor_id == video_id or video_source_priority(video.get("channel")) != 0
+                    or video.get("segment") != anchor["preferred_segment"]
+                    or proof.get("reference_seconds") != anchor["timestamp_seconds"]
+                    or aligned_goal_time(proof.get("windows") or []) != timestamp):
+                raise ValueError("Goal audio does not align with the reviewed source")
         scorer_key = "opponent_scorers" if side == "opponent" else "scorers"
         scorer = next((
             entry for entry in protocol.get(scorer_key) or []
@@ -91,6 +130,7 @@ def validate(database: dict, source: dict) -> list[dict]:
             "url": f"https://www.youtube.com/watch?v={video_id}&t={timestamp}s",
             "review_notes": str(row.get("review_notes") or ""),
             "review_frame": str(row.get("review_frame") or ""),
+            **({"audio_alignment": row["audio_alignment"]} if review_method == AUDIO_METHOD else {}),
             **({"subtitle_evidence": row["subtitle_evidence"]} if review_method == "broadcast_commentary_captions" else {}),
         })
 
@@ -168,7 +208,8 @@ def report(database: dict, verified: list[dict]) -> str:
         "Aby dodać bezpośredni link, zapisz w pliku data/video_goal_evidence.json",
         "identyfikatory meczu, zawodnika, filmu, minutę PLP, prawdziwy czas wideo",
         "w sekundach, metodę weryfikacji, osobę sprawdzającą i datę.",
-        "Dopuszczalne dowody: obejrzana akcja, jednoznaczny oficjalny rozdział lub",
+        "Czas obejrzanej akcji można przenieść między kamerami po zgodnym dopasowaniu dźwięku.",
+        "Pozostałe dowody obejmują obejrzaną akcję, jednoznaczny oficjalny rozdział lub",
         "jawnie oznaczony komentarz gola w napisach oficjalnej transmisji. Komentarz",
         "nie oznacza, że piłka lub strzał są czytelne w kadrze. Samodzielne przeliczenie minut jest zabronione.",
         "",
