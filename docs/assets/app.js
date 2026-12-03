@@ -131,7 +131,8 @@ function verifiedGoalVideos(matches){
 
 function home(){const latest=DB.seasons.at(-1),recent=DB.matches.filter(m=>same(m.sid,latest.id));const leaders=DB.players.map(player=>({player,stats:player.season_stats?.[latest.id]||null})).filter(row=>seasonPointsComplete(row.stats)).sort((a,b)=>(b.stats.goals+b.stats.assists)-(a.stats.goals+a.stats.assists)||b.stats.goals-a.stats.goals||a.player.name.localeCompare(b.player.name,"pl")).slice(0,4);return headline("Wszystko o Bosch w jednym miejscu","Wyniki, historia sezonów, statystyki zawodników, mecze i nagrania. Bez przewijania gigantycznego raportu.")+metrics([["Ostatni sezon",latest.name],["Miejsce",latest.position+"."],["Punkty",latest.points],["Bramki",latest.gf+":"+latest.ga]])+'<div class="columns">'+section("Ostatnie wyniki",'<div class="card">'+matchList(recent,5)+'</div><p>'+href("season/"+latest.id,"Otwórz pełny sezon →")+'</p>')+section("Liderzy "+latest.name,'<div class="card">'+leaders.map(({player,stats})=>'<div class="list-row">'+playerLink(player)+'<strong>'+e(stats.goals+stats.assists)+' G+A</strong></div>').join("")+'</div><p>'+href("players","Wszyscy zawodnicy →")+'</p>')+'</div>'+section("Odkrywaj kompendium",cards([["Sezony","season/"+latest.id,"Zobacz analizę sezonu "+latest.name],["Wszystkie mecze","matches","Znajdź wybrane spotkanie i nagrania"],["Gole i protokoły","goals",DB.matches.length+" meczów, strzelcy, minuty oraz samobóje"],["Rekordy","records","Najlepsze wyniki drużyny"],["Analityka","analysis","Zaawansowane porównania i benchmarking"]].map(([title,route,desc])=>'<h3>'+href(route,title+" →")+'</h3><p>'+e(desc)+'</p>')));}
 function seasonTableLink(selectedSeason){
-    return selectedSeason.source_url?'<a href="'+e(selectedSeason.source_url)+'" target="_blank" rel="noopener noreferrer" aria-label="Pełna tabela końcowa PLP — '+e(selectedSeason.name)+'">Pełna tabela końcowa PLP ↗</a>':"";
+    const label=same(selectedSeason.id,DB.seasons.at(-1)?.id)?"Aktualna tabela PLP":"Pełna tabela końcowa PLP";
+    return selectedSeason.source_url?'<a href="'+e(selectedSeason.source_url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+label+' — '+e(selectedSeason.name)+'">'+label+' ↗</a>':"";
 }
 function seasons(){return headline("Sezony","Wszystkie rozgrywki Boscha i porównanie ich wyników.")+metrics([["Sezonów",DB.seasons.length],["Łącznie spotkań",DB.seasons.reduce((n,s)=>n+s.matches,0)],["Najwięcej punktów",Math.max(...DB.seasons.map(s=>s.points))]])+section("Historia sezonów",cards(DB.seasons.slice().reverse().map(s=>'<span class="eyebrow">'+(normalized(s.name).includes("hala")?"HALA":"ORLIK")+'</span><h3>'+seasonLink(s)+'</h3><div class="row"><span>'+e(s.position)+'. miejsce</span><strong>'+e(s.points)+' pkt</strong></div><p>'+e(s.wins+"W "+s.draws+"R "+s.losses+"P • "+s.gf+":"+s.ga+" • "+ppg(s)+" PPG")+'</p>'+(s.source_url?'<p>'+seasonTableLink(s)+'</p>':""))))+section("Porównanie punktów",barChart(DB.seasons,"points",s=>String(s.points)));}
 function seasonPointsComplete(stats){
@@ -175,7 +176,10 @@ function seasonPage(id){
     ])):empty("Brak potwierdzonych statystyk indywidualnych dla tego sezonu.");
     return headline(selectedSeason.name,"Sezon Bosch Service Tech-Car • "+e(selectedSeason.table||"Podlaska Liga Piłkarska"))+
         metrics([["Pozycja",selectedSeason.position+"."],["Punkty",selectedSeason.points],["Bilans",selectedSeason.wins+"-"+selectedSeason.draws+"-"+selectedSeason.losses],["Bramki",selectedSeason.gf+":"+selectedSeason.ga],["PPG",ppg(selectedSeason)],["Czyste konta",selectedSeason.clean_sheets??"—"]])+
-        (selectedSeason.source_url?section("Tabela końcowa",'<div class="card"><p>'+e(selectedSeason.table)+' — końcowa klasyfikacja wszystkich drużyn.</p>'+seasonTableLink(selectedSeason)+'</div>'):"")+
+        (selectedSeason.source_url?section(same(selectedSeason.id,DB.seasons.at(-1)?.id)?"Tabela ligowa":"Tabela końcowa",'<div class="card"><p>'+e(selectedSeason.table)+'</p>'+seasonTableLink(selectedSeason)+'</div>'):"")+
+        (selectedSeason.upcoming?.length?section("Terminarz PLP",table(["Data","Godzina","Mecz"],selectedSeason.upcoming.map(game=>[
+            e(game.date),e(game.time),'<a href="'+e(game.url)+'" target="_blank" rel="noopener noreferrer">'+e(game.title)+' ↗</a>'
+        ]))):"")+
         section("Przebieg sezonu",'<div class="card">'+matchList(matches)+'</div>')+
         section("Liderzy sezonu — kanadyjka (G+A)",leadersTable)+
         (registeredWithoutApps.length?section("Zgłoszeni zawodnicy bez występów",
@@ -292,7 +296,7 @@ function dataQuality(){
     return headline("Jakość i źródła danych","Przejrzysty stan archiwum i wymagające weryfikacji elementy.")+
         metrics([["Mecze",DB.matches.length],["Protokoły",DB.matches.filter(m=>m.goal_protocol?.verified).length],
         ["Zawodnicy",players.length],["Niezidentyfikowane ID",unknown.length],
-        ["Brak zdjęcia",noPhoto.size],["Brak pełnej kariery",players.filter(p=>!p.career_totals).length],["Mecze bez nagrania",DB.matches.filter(m=>(m.videos||[]).length===0).length],["Filmy do identyfikacji",visibleVideos().filter(v=>!v.match_id&&v.status!=="rejected").length]])+
+        ["Brak zdjęcia",noPhoto.size],["Brak pełnej kariery",players.filter(p=>!p.career_totals).length],["Mecze bez nagrania",DB.matches.filter(m=>(m.videos||[]).length===0).length],["Filmy do identyfikacji",visibleVideos().filter(v=>!v.match_id&&v.status!=="rejected"&&v.status!=="verified_cup").length]])+
         '<div class="notice">Kariery PLP: '+e(players.filter(p=>p.career_totals&&!p.career_totals.reconstructed).length)+' publicznych bilansów oraz '+e(players.filter(p=>p.career_totals?.reconstructed).length)+' rekonstrukcji z protokołów. W rekonstrukcjach zakres gry wyłącznie w Boschu potwierdził użytkownik; liczby pochodzą z PLP. Niedostępny profil nadal jest oznaczony w karcie zawodnika.</div>'+
         section("Kwestie do uzupełnienia",table(["Zawodnik","Sezony","Kariera","Zdjęcia"],rows))+
         section("Nierozpoznane identyfikatory z meczów",
@@ -679,6 +683,7 @@ function videoDateLabel(video){
     return normalizedVideoDate(video.date)|| (videoDate(video)?"Mecz: "+videoDate(video)+" (brak daty publikacji)":"Data publikacji nieznana");
 }
 function videoReviewLabel(video){
+    if(video.status==="verified_cup")return '<p class="small">'+e(video.review_reason)+' <a href="'+e(video.verification_source)+'" target="_blank" rel="noopener noreferrer">Protokół PLP ↗</a></p>';
     if(video.review_category==="possible_plp_tournament")return '<p class="notice">Prawdopodobny turniej PLP / Superpuchar — rozgrywki do potwierdzenia.</p>';
     return video.status==="rejected"?'<p class="notice">Powiązanie odrzucone: '+e(video.review_reason||"Materiał wymaga ponownej identyfikacji")+'</p>':
         video.match_id?"":'<p class="small">Materiał oczekuje na potwierdzenie meczu.</p>';
@@ -706,7 +711,7 @@ function records(){
     const seasons=DB.seasons.slice();
     const matches=DB.matches.slice();
     const players=DB.players.slice();
-    const sourceNote='<div class="notice">Gole 113 ligowych spotkań zostały zweryfikowane w oryginalnych protokołach PLP. Łączne statystyki zawodników mogą obejmować również Superpuchary, a asysty, kartki i występy mają odrębne źródła.</div>';
+    const sourceNote='<div class="notice">Gole w '+DB.matches.filter(m=>m.goal_protocol?.verified).length+' meczach ligowych zostały zweryfikowane w oryginalnych protokołach PLP. Łączne statystyki zawodników mogą obejmować również Superpuchary, a asysty, kartki i występy mają odrębne źródła.</div>';
     const measures=[
         ["Strzelcy — gole","goals",player=>player.goals,0],
         ["Asysty","assists",player=>player.assists,0],
@@ -754,7 +759,7 @@ function records(){
         table(["Sezon","Bramki drużyny","Gole zawodników","Samobóje rywali","Administracyjne","Czeka na protokół","Do wyjaśnienia"],goalCoverage.map(row=>[
             e(row.season),e(row.team_goals),e(row.attributed_goals),e(row.opponent_own_goals||0),e(row.administrative_goals),e(row.pending_match_goals||0),e(row.unattributed_goals)
         ]))+
-        '<p>'+href("goals","Zobacz wszystkie 113 meczów i oryginalne protokoły →")+'</p>'
+        '<p>'+href("goals","Zobacz mecze ("+DB.matches.length+") i oryginalne protokoły →")+'</p>'
     );
     const allScorerGames=matches.flatMap(match=>(match.goal_protocol?.scorers||[]).map(scorer=>({...scorer,match})));
     const biggestPerformances=allScorerGames.slice().sort((a,b)=>b.goals-a.goals||a.match.date.localeCompare(b.match.date)).slice(0,15);

@@ -87,8 +87,8 @@ class BackfillPlayerEvidenceTests(unittest.TestCase):
 
     def test_full_evidence_has_113_distinct_matches_and_source_urls(self):
         matches = self.evidence["matches"]
-        self.assertEqual(len(matches), 113)
-        self.assertEqual(len({record["match_id"] for record in matches}), 113)
+        self.assertEqual({m["match_id"] for m in matches}, {m["id"] for m in self.matches})
+        self.assertEqual(len({record["match_id"] for record in matches}), len(matches))
         self.assertTrue(all(record["source_url"].startswith("https://podlaskaliga.pl/wydarzenie/") for record in matches))
 
     def test_reconstructs_archived_player_seasons_without_guessing_career_totals(self):
@@ -106,7 +106,7 @@ class BackfillPlayerEvidenceTests(unittest.TestCase):
         self.assertEqual(solowiej["season_stats"]["139"]["apps"], 7)
         self.assertEqual(solowiej["season_stats"]["139"]["assists"], 3)
         self.assertEqual(solowiej["apps"], 32)
-        self.assertEqual(report["verified_matches"], 113)
+        self.assertEqual(report["verified_matches"], len(self.evidence["matches"]))
 
     def test_rejects_partial_fixture_archive(self):
         with self.assertRaises(ValueError):

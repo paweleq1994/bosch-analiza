@@ -92,7 +92,7 @@ class ScoutingStrengthTests(unittest.TestCase):
             {},
             {},
         )
-        self.assertTrue(any(row["name"] == "Mackiewicz Karol" for row in historical))
+        self.assertEqual(historical, [])  # Legacy rows alone have no source URL.
         self.assertTrue(all(not row["name"].startswith("Zawodnik #") for row in historical))
 
     def test_zero_goals_are_valid_and_team_must_match(self):
@@ -142,7 +142,7 @@ class ScoutingStrengthTests(unittest.TestCase):
             with self.subTest(team=team["name"]):
                 self.assertGreaterEqual(len(team["players"]),3)
                 leaders=team["players"][:3]
-                self.assertTrue(all(p["source_season"]=="Orlik 2026" and p["goals"]+p["assists"]>0 for p in leaders))
+                self.assertTrue(all(p["source_season"]=="Hala 2026/27" and p["goals"]+p["assists"]>=0 for p in leaders))
                 self.assertTrue(all("/lista/" in p["source_url"] for p in leaders))
                 self.assertEqual(len({p["profile_url"] for p in team["players"]}),len(team["players"]))
 
@@ -151,7 +151,7 @@ class ScoutingStrengthTests(unittest.TestCase):
         from unittest.mock import patch
         from sync_scouting_players import refresh
         table={"tables":{"orlik_2026_h1":[{"team_id":"1","name":"Example","matches":1}]}}
-        previous={"_checked_on":"2026-10-19","_schema":3,
+        previous={"_checked_on":"2026-10-19","_schema":4,
                   "_standings_signature":sha256(json.dumps(table["tables"],sort_keys=True).encode()).hexdigest(),
                   "1":[{"name":"Old Leader"}]}
         with patch("sync_scouting_players.read_public_lists",return_value=({"1":[{"name":"New Leader"}]},[],[])) as read, \

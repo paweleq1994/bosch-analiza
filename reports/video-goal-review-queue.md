@@ -3,7 +3,7 @@
 Minuta meczu i czas nagrania nie są równoważne. Montaż, opóźniony
 start nagrania, dogrywka i różne połowy wymagają obejrzenia materiału.
 Potwierdzone linki: **35**.
-Niepotwierdzone gole w meczach z filmem: **133**.
+Niepotwierdzone gole w meczach z filmem: **141**.
 
 ## Zweryfikowane odnośniki do akcji lub komentarza gola
 
@@ -184,6 +184,14 @@ Znacznik wskazuje obejrzaną fazę akcji albo jawnie oznaczony komentarz gola w 
 | [PLP orlik26-15](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-juan-pablo-bialystok-2/) | Bączek Szymon | 9′ | [I połowa](https://www.youtube.com/watch?v=Shz8gokQDX4) · [II połowa](https://www.youtube.com/watch?v=s6b3nODwBC0) |
 | [PLP orlik26-15](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-juan-pablo-bialystok-2/) | Bączek Szymon | 38′ | [I połowa](https://www.youtube.com/watch?v=Shz8gokQDX4) · [II połowa](https://www.youtube.com/watch?v=s6b3nODwBC0) |
 | [PLP orlik26-15](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-juan-pablo-bialystok-2/) | Nowicki Patryk | 16′ | [I połowa](https://www.youtube.com/watch?v=Shz8gokQDX4) · [II połowa](https://www.youtube.com/watch?v=s6b3nODwBC0) |
+| [PLP 13920](https://podlaskaliga.pl/wydarzenie/hanbud-vs-bosch-service-tech-car-3/) | Damian Rogon | 13′ | [I połowa](https://www.youtube.com/watch?v=ZrWybIWMses) · [II połowa](https://www.youtube.com/watch?v=jONJ9FPnC7Q) |
+| [PLP 13935](https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car-2/) | Damian Rogon | 13′ | [I połowa](https://www.youtube.com/watch?v=F5lYgE686kc) · [II połowa](https://www.youtube.com/watch?v=Qi-X7QMLT9U) |
+| [PLP 13935](https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car-2/) | Jurkowicz Rafał | 19′ | [I połowa](https://www.youtube.com/watch?v=F5lYgE686kc) · [II połowa](https://www.youtube.com/watch?v=Qi-X7QMLT9U) |
+| [PLP 13935](https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car-2/) | Jurkowicz Rafał | 30′ | [I połowa](https://www.youtube.com/watch?v=F5lYgE686kc) · [II połowa](https://www.youtube.com/watch?v=Qi-X7QMLT9U) |
+| [PLP 13935](https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car-2/) | Muczyński Karol | 26′ | [I połowa](https://www.youtube.com/watch?v=F5lYgE686kc) · [II połowa](https://www.youtube.com/watch?v=Qi-X7QMLT9U) |
+| [PLP 13935](https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car-2/) | Muczyński Karol | 28′ | [I połowa](https://www.youtube.com/watch?v=F5lYgE686kc) · [II połowa](https://www.youtube.com/watch?v=Qi-X7QMLT9U) |
+| [PLP 13935](https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car-2/) | Karpowicz Kamil | 27′ | [I połowa](https://www.youtube.com/watch?v=F5lYgE686kc) · [II połowa](https://www.youtube.com/watch?v=Qi-X7QMLT9U) |
+| [PLP 13935](https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car-2/) | Karpowicz Kamil | 32′ | [I połowa](https://www.youtube.com/watch?v=F5lYgE686kc) · [II połowa](https://www.youtube.com/watch?v=Qi-X7QMLT9U) |
 
 Aby dodać bezpośredni link, zapisz w pliku data/video_goal_evidence.json
 identyfikatory meczu, zawodnika, filmu, minutę PLP, prawdziwy czas wideo

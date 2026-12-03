@@ -1,15 +1,15 @@
 {
-  "all_players": 46,
-  "players_with_public_career": 35,
+  "all_players": 47,
+  "players_with_public_career": 36,
   "players_with_reconstructed_career": 11,
   "career_source_differences": [
     {
       "id": "7272",
       "name": "Jurkowicz Rafał",
       "field": "apps",
-      "html": 105,
-      "rest": 101,
-      "difference": 4,
+      "html": 109,
+      "rest": 104,
+      "difference": 5,
       "url": "https://podlaskaliga.pl/zawodnik/jurkowicz-rafal/",
       "type": "official_html_versus_sportspress_api",
       "note": "Difference located in official season rows; the cause of non-Supercup source variance remains unconfirmed",
@@ -76,6 +76,27 @@
           "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/7272",
           "reason": "supercup_source_scope",
           "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+        },
+        {
+          "id": "7272",
+          "name": "Jurkowicz Rafał",
+          "season": "Superpuchar 2026",
+          "season_ids": [
+            "149"
+          ],
+          "rest_teams": [
+            "Bosch Service Tech-Car"
+          ],
+          "field": "apps",
+          "html": 1,
+          "rest": 0,
+          "difference": 1,
+          "html_row_present": true,
+          "rest_row_present": true,
+          "html_url": "https://podlaskaliga.pl/zawodnik/jurkowicz-rafal/",
+          "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/7272",
+          "reason": "supercup_source_scope",
+          "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
         }
       ],
       "status": "explained_supercup_scope"
@@ -84,8 +105,8 @@
       "id": "7272",
       "name": "Jurkowicz Rafał",
       "field": "goals",
-      "html": 17,
-      "rest": 16,
+      "html": 19,
+      "rest": 18,
       "difference": 1,
       "url": "https://podlaskaliga.pl/zawodnik/jurkowicz-rafal/",
       "type": "official_html_versus_sportspress_api",
@@ -119,9 +140,9 @@
       "id": "1960",
       "name": "Moskal Paweł",
       "field": "apps",
-      "html": 139,
-      "rest": 132,
-      "difference": 7,
+      "html": 143,
+      "rest": 135,
+      "difference": 8,
       "url": "https://podlaskaliga.pl/zawodnik/moskal-pawel/",
       "type": "official_html_versus_sportspress_api",
       "note": "Difference located in official season rows; the cause of non-Supercup source variance remains unconfirmed",
@@ -191,6 +212,27 @@
           "season": "Superpuchar 2025",
           "season_ids": [
             "145"
+          ],
+          "rest_teams": [
+            "Bosch Service Tech-Car"
+          ],
+          "field": "apps",
+          "html": 1,
+          "rest": 0,
+          "difference": 1,
+          "html_row_present": true,
+          "rest_row_present": true,
+          "html_url": "https://podlaskaliga.pl/zawodnik/moskal-pawel/",
+          "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/1960",
+          "reason": "supercup_source_scope",
+          "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+        },
+        {
+          "id": "1960",
+          "name": "Moskal Paweł",
+          "season": "Superpuchar 2026",
+          "season_ids": [
+            "149"
           ],
           "rest_teams": [
             "Bosch Service Tech-Car"
@@ -296,9 +338,9 @@
       "id": "7284",
       "name": "Rutkowski Mateusz (GK)",
       "field": "apps",
-      "html": 93,
-      "rest": 89,
-      "difference": 4,
+      "html": 95,
+      "rest": 90,
+      "difference": 5,
       "url": "https://podlaskaliga.pl/zawodnik/rutkowski-mateusz/",
       "type": "official_html_versus_sportspress_api",
       "note": "Difference located in official season rows; the cause of non-Supercup source variance remains unconfirmed",
@@ -365,6 +407,27 @@
           "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/7284",
           "reason": "supercup_source_scope",
           "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+        },
+        {
+          "id": "7284",
+          "name": "Rutkowski Mateusz (GK)",
+          "season": "Superpuchar 2026",
+          "season_ids": [
+            "149"
+          ],
+          "rest_teams": [
+            "Bosch Service Tech-Car"
+          ],
+          "field": "apps",
+          "html": 1,
+          "rest": 0,
+          "difference": 1,
+          "html_row_present": true,
+          "rest_row_present": true,
+          "html_url": "https://podlaskaliga.pl/zawodnik/rutkowski-mateusz/",
+          "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/7284",
+          "reason": "supercup_source_scope",
+          "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
         }
       ],
       "status": "explained_supercup_scope"
@@ -373,8 +436,8 @@
       "id": "7284",
       "name": "Rutkowski Mateusz (GK)",
       "field": "apps",
-      "html": 93,
-      "rest": 94,
+      "html": 95,
+      "rest": 96,
       "difference": -1,
       "url": "https://podlaskaliga.pl/zawodnik/rutkowski-mateusz/",
       "type": "displayed_career_disagrees_with_html",
@@ -411,9 +474,9 @@
       "id": "7277",
       "name": "Klepacki Przemysław",
       "field": "apps",
-      "html": 89,
-      "rest": 86,
-      "difference": 3,
+      "html": 93,
+      "rest": 89,
+      "difference": 4,
       "url": "https://podlaskaliga.pl/zawodnik/klepacki-przemyslaw/",
       "type": "official_html_versus_sportspress_api",
       "note": "Difference located in official season rows; the cause of non-Supercup source variance remains unconfirmed",
@@ -459,6 +522,27 @@
           "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/7277",
           "reason": "supercup_source_scope",
           "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+        },
+        {
+          "id": "7277",
+          "name": "Klepacki Przemysław",
+          "season": "Superpuchar 2026",
+          "season_ids": [
+            "149"
+          ],
+          "rest_teams": [
+            "Bosch Service Tech-Car"
+          ],
+          "field": "apps",
+          "html": 1,
+          "rest": 0,
+          "difference": 1,
+          "html_row_present": true,
+          "rest_row_present": true,
+          "html_url": "https://podlaskaliga.pl/zawodnik/klepacki-przemyslaw/",
+          "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/7277",
+          "reason": "supercup_source_scope",
+          "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
         }
       ],
       "status": "explained_supercup_scope"
@@ -467,8 +551,8 @@
       "id": "7277",
       "name": "Klepacki Przemysław",
       "field": "assists",
-      "html": 26,
-      "rest": 25,
+      "html": 28,
+      "rest": 27,
       "difference": 1,
       "url": "https://podlaskaliga.pl/zawodnik/klepacki-przemyslaw/",
       "type": "official_html_versus_sportspress_api",
@@ -1153,6 +1237,41 @@
       "status": "explained_supercup_scope"
     },
     {
+      "id": "9400",
+      "name": "Hyżyk Szymon",
+      "field": "apps",
+      "html": 28,
+      "rest": 27,
+      "difference": 1,
+      "url": "https://podlaskaliga.pl/zawodnik/hyzyk-szymon/",
+      "type": "official_html_versus_sportspress_api",
+      "note": "Difference located in official season rows; the cause of non-Supercup source variance remains unconfirmed",
+      "season_breakdown": [
+        {
+          "id": "9400",
+          "name": "Hyżyk Szymon",
+          "season": "Superpuchar 2026",
+          "season_ids": [
+            "149"
+          ],
+          "rest_teams": [
+            "Bosch Service Tech-Car"
+          ],
+          "field": "apps",
+          "html": 1,
+          "rest": 0,
+          "difference": 1,
+          "html_row_present": true,
+          "rest_row_present": true,
+          "html_url": "https://podlaskaliga.pl/zawodnik/hyzyk-szymon/",
+          "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/9400",
+          "reason": "supercup_source_scope",
+          "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+        }
+      ],
+      "status": "explained_supercup_scope"
+    },
+    {
       "id": "8654",
       "name": "Bączek Szymon",
       "field": "apps",
@@ -1226,9 +1345,9 @@
       "id": "2204",
       "name": "Dawid Daniluk",
       "field": "apps",
-      "html": 69,
-      "rest": 66,
-      "difference": 3,
+      "html": 73,
+      "rest": 69,
+      "difference": 4,
       "url": "https://podlaskaliga.pl/zawodnik/daniluk-dawid/",
       "type": "official_html_versus_sportspress_api",
       "note": "Official event protocols reconcile the season totals; events without a league term are omitted by REST league aggregates. Bosch totals unchanged.",
@@ -1301,6 +1420,27 @@
           "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/2204",
           "reason": "supercup_source_scope",
           "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+        },
+        {
+          "id": "2204",
+          "name": "Dawid Daniluk",
+          "season": "Superpuchar 2026",
+          "season_ids": [
+            "149"
+          ],
+          "rest_teams": [
+            "Bosch Service Tech-Car"
+          ],
+          "field": "apps",
+          "html": 1,
+          "rest": 0,
+          "difference": 1,
+          "html_row_present": true,
+          "rest_row_present": true,
+          "html_url": "https://podlaskaliga.pl/zawodnik/daniluk-dawid/",
+          "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/2204",
+          "reason": "supercup_source_scope",
+          "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
         }
       ],
       "status": "explained_source_rows_and_match_evidence"
@@ -1334,6 +1474,76 @@
           "rest_row_present": true,
           "html_url": "https://podlaskaliga.pl/zawodnik/daniluk-dawid/",
           "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/2204",
+          "reason": "supercup_source_scope",
+          "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+        }
+      ],
+      "status": "explained_supercup_scope"
+    },
+    {
+      "id": "13197",
+      "name": "Filip Szparło",
+      "field": "apps",
+      "html": 11,
+      "rest": 10,
+      "difference": 1,
+      "url": "https://podlaskaliga.pl/zawodnik/szparlo-filip/",
+      "type": "official_html_versus_sportspress_api",
+      "note": "Difference located in official season rows; the cause of non-Supercup source variance remains unconfirmed",
+      "season_breakdown": [
+        {
+          "id": "13197",
+          "name": "Filip Szparło",
+          "season": "Superpuchar 2026",
+          "season_ids": [
+            "149"
+          ],
+          "rest_teams": [
+            "Bosch Service Tech-Car"
+          ],
+          "field": "apps",
+          "html": 1,
+          "rest": 0,
+          "difference": 1,
+          "html_row_present": true,
+          "rest_row_present": true,
+          "html_url": "https://podlaskaliga.pl/zawodnik/szparlo-filip/",
+          "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/13197",
+          "reason": "supercup_source_scope",
+          "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+        }
+      ],
+      "status": "explained_supercup_scope"
+    },
+    {
+      "id": "13194",
+      "name": "Karpowicz Kamil",
+      "field": "apps",
+      "html": 7,
+      "rest": 6,
+      "difference": 1,
+      "url": "https://podlaskaliga.pl/zawodnik/karpowicz-kamil/",
+      "type": "official_html_versus_sportspress_api",
+      "note": "Difference located in official season rows; the cause of non-Supercup source variance remains unconfirmed",
+      "season_breakdown": [
+        {
+          "id": "13194",
+          "name": "Karpowicz Kamil",
+          "season": "Superpuchar 2026",
+          "season_ids": [
+            "149"
+          ],
+          "rest_teams": [
+            "Bosch Service Tech-Car"
+          ],
+          "field": "apps",
+          "html": 1,
+          "rest": 0,
+          "difference": 1,
+          "html_row_present": true,
+          "rest_row_present": true,
+          "html_url": "https://podlaskaliga.pl/zawodnik/karpowicz-kamil/",
+          "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/13194",
           "reason": "supercup_source_scope",
           "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
         }
@@ -1505,9 +1715,9 @@
       "id": "7223",
       "name": "Grabowski Jakub (GK)",
       "field": "apps",
-      "html": 19,
-      "rest": 17,
-      "difference": 2,
+      "html": 21,
+      "rest": 18,
+      "difference": 3,
       "url": "https://podlaskaliga.pl/zawodnik/grabowski-jakub/",
       "type": "official_html_versus_sportspress_api",
       "note": "Official event protocols reconcile the season totals; events without a league term are omitted by REST league aggregates. Bosch totals unchanged.",
@@ -1557,6 +1767,27 @@
           "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/7223",
           "reason": "supercup_source_scope",
           "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+        },
+        {
+          "id": "7223",
+          "name": "Grabowski Jakub (GK)",
+          "season": "Superpuchar 2026",
+          "season_ids": [
+            "149"
+          ],
+          "rest_teams": [
+            "CEDC Polmos Białystok"
+          ],
+          "field": "apps",
+          "html": 1,
+          "rest": 0,
+          "difference": 1,
+          "html_row_present": true,
+          "rest_row_present": true,
+          "html_url": "https://podlaskaliga.pl/zawodnik/grabowski-jakub/",
+          "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/7223",
+          "reason": "supercup_source_scope",
+          "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
         }
       ],
       "status": "explained_source_rows_and_match_evidence"
@@ -1592,6 +1823,58 @@
           }
         }
       ]
+    },
+    {
+      "id": "2128",
+      "name": "Chmielewski Patryk",
+      "field": "apps",
+      "html": 17,
+      "rest": 14,
+      "difference": 3,
+      "url": "https://podlaskaliga.pl/zawodnik/chmielewski-patryk/",
+      "type": "official_html_versus_sportspress_api",
+      "note": "Difference located in official season rows; the cause of non-Supercup source variance remains unconfirmed",
+      "season_breakdown": [
+        {
+          "id": "2128",
+          "name": "Chmielewski Patryk",
+          "season": "2021 - Superpuchar",
+          "season_ids": [],
+          "rest_teams": [],
+          "field": "apps",
+          "html": 2,
+          "rest": 0,
+          "difference": 2,
+          "html_row_present": true,
+          "rest_row_present": false,
+          "html_url": "https://podlaskaliga.pl/zawodnik/chmielewski-patryk/",
+          "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/2128",
+          "reason": "supercup_source_scope",
+          "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+        },
+        {
+          "id": "2128",
+          "name": "Chmielewski Patryk",
+          "season": "Superpuchar 2022",
+          "season_ids": [
+            "119"
+          ],
+          "rest_teams": [
+            "IST Trade"
+          ],
+          "field": "apps",
+          "html": 2,
+          "rest": 1,
+          "difference": 1,
+          "html_row_present": true,
+          "rest_row_present": true,
+          "html_url": "https://podlaskaliga.pl/zawodnik/chmielewski-patryk/",
+          "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/2128",
+          "reason": "supercup_source_scope",
+          "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+        }
+      ],
+      "status": "explained_supercup_scope"
     }
   ],
   "career_season_differences": [
@@ -1664,6 +1947,27 @@
       "season": "Superpuchar 2025",
       "season_ids": [
         "145"
+      ],
+      "rest_teams": [
+        "Bosch Service Tech-Car"
+      ],
+      "field": "apps",
+      "html": 1,
+      "rest": 0,
+      "difference": 1,
+      "html_row_present": true,
+      "rest_row_present": true,
+      "html_url": "https://podlaskaliga.pl/zawodnik/jurkowicz-rafal/",
+      "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/7272",
+      "reason": "supercup_source_scope",
+      "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+    },
+    {
+      "id": "7272",
+      "name": "Jurkowicz Rafał",
+      "season": "Superpuchar 2026",
+      "season_ids": [
+        "149"
       ],
       "rest_teams": [
         "Bosch Service Tech-Car"
@@ -1815,6 +2119,27 @@
       "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
     },
     {
+      "id": "1960",
+      "name": "Moskal Paweł",
+      "season": "Superpuchar 2026",
+      "season_ids": [
+        "149"
+      ],
+      "rest_teams": [
+        "Bosch Service Tech-Car"
+      ],
+      "field": "apps",
+      "html": 1,
+      "rest": 0,
+      "difference": 1,
+      "html_row_present": true,
+      "rest_row_present": true,
+      "html_url": "https://podlaskaliga.pl/zawodnik/moskal-pawel/",
+      "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/1960",
+      "reason": "supercup_source_scope",
+      "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+    },
+    {
       "id": "7284",
       "name": "Rutkowski Mateusz (GK)",
       "season": "Superpuchar 2023",
@@ -1878,6 +2203,27 @@
       "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
     },
     {
+      "id": "7284",
+      "name": "Rutkowski Mateusz (GK)",
+      "season": "Superpuchar 2026",
+      "season_ids": [
+        "149"
+      ],
+      "rest_teams": [
+        "Bosch Service Tech-Car"
+      ],
+      "field": "apps",
+      "html": 1,
+      "rest": 0,
+      "difference": 1,
+      "html_row_present": true,
+      "rest_row_present": true,
+      "html_url": "https://podlaskaliga.pl/zawodnik/rutkowski-mateusz/",
+      "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/7284",
+      "reason": "supercup_source_scope",
+      "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+    },
+    {
       "id": "7277",
       "name": "Klepacki Przemysław",
       "season": "Superpuchar 2023",
@@ -1925,6 +2271,27 @@
       "season": "Superpuchar 2025",
       "season_ids": [
         "145"
+      ],
+      "rest_teams": [
+        "Bosch Service Tech-Car"
+      ],
+      "field": "apps",
+      "html": 1,
+      "rest": 0,
+      "difference": 1,
+      "html_row_present": true,
+      "rest_row_present": true,
+      "html_url": "https://podlaskaliga.pl/zawodnik/klepacki-przemyslaw/",
+      "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/7277",
+      "reason": "supercup_source_scope",
+      "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+    },
+    {
+      "id": "7277",
+      "name": "Klepacki Przemysław",
+      "season": "Superpuchar 2026",
+      "season_ids": [
+        "149"
       ],
       "rest_teams": [
         "Bosch Service Tech-Car"
@@ -2399,6 +2766,27 @@
       "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
     },
     {
+      "id": "9400",
+      "name": "Hyżyk Szymon",
+      "season": "Superpuchar 2026",
+      "season_ids": [
+        "149"
+      ],
+      "rest_teams": [
+        "Bosch Service Tech-Car"
+      ],
+      "field": "apps",
+      "html": 1,
+      "rest": 0,
+      "difference": 1,
+      "html_row_present": true,
+      "rest_row_present": true,
+      "html_url": "https://podlaskaliga.pl/zawodnik/hyzyk-szymon/",
+      "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/9400",
+      "reason": "supercup_source_scope",
+      "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+    },
+    {
       "id": "8654",
       "name": "Bączek Szymon",
       "season": "Superpuchar 2024",
@@ -2527,6 +2915,69 @@
       "rest_row_present": true,
       "html_url": "https://podlaskaliga.pl/zawodnik/daniluk-dawid/",
       "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/2204",
+      "reason": "supercup_source_scope",
+      "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+    },
+    {
+      "id": "2204",
+      "name": "Dawid Daniluk",
+      "season": "Superpuchar 2026",
+      "season_ids": [
+        "149"
+      ],
+      "rest_teams": [
+        "Bosch Service Tech-Car"
+      ],
+      "field": "apps",
+      "html": 1,
+      "rest": 0,
+      "difference": 1,
+      "html_row_present": true,
+      "rest_row_present": true,
+      "html_url": "https://podlaskaliga.pl/zawodnik/daniluk-dawid/",
+      "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/2204",
+      "reason": "supercup_source_scope",
+      "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+    },
+    {
+      "id": "13197",
+      "name": "Filip Szparło",
+      "season": "Superpuchar 2026",
+      "season_ids": [
+        "149"
+      ],
+      "rest_teams": [
+        "Bosch Service Tech-Car"
+      ],
+      "field": "apps",
+      "html": 1,
+      "rest": 0,
+      "difference": 1,
+      "html_row_present": true,
+      "rest_row_present": true,
+      "html_url": "https://podlaskaliga.pl/zawodnik/szparlo-filip/",
+      "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/13197",
+      "reason": "supercup_source_scope",
+      "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+    },
+    {
+      "id": "13194",
+      "name": "Karpowicz Kamil",
+      "season": "Superpuchar 2026",
+      "season_ids": [
+        "149"
+      ],
+      "rest_teams": [
+        "Bosch Service Tech-Car"
+      ],
+      "field": "apps",
+      "html": 1,
+      "rest": 0,
+      "difference": 1,
+      "html_row_present": true,
+      "rest_row_present": true,
+      "html_url": "https://podlaskaliga.pl/zawodnik/karpowicz-kamil/",
+      "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/13194",
       "reason": "supercup_source_scope",
       "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
     },
@@ -2680,16 +3131,75 @@
       "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/7223",
       "reason": "supercup_source_scope",
       "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+    },
+    {
+      "id": "7223",
+      "name": "Grabowski Jakub (GK)",
+      "season": "Superpuchar 2026",
+      "season_ids": [
+        "149"
+      ],
+      "rest_teams": [
+        "CEDC Polmos Białystok"
+      ],
+      "field": "apps",
+      "html": 1,
+      "rest": 0,
+      "difference": 1,
+      "html_row_present": true,
+      "rest_row_present": true,
+      "html_url": "https://podlaskaliga.pl/zawodnik/grabowski-jakub/",
+      "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/7223",
+      "reason": "supercup_source_scope",
+      "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+    },
+    {
+      "id": "2128",
+      "name": "Chmielewski Patryk",
+      "season": "2021 - Superpuchar",
+      "season_ids": [],
+      "rest_teams": [],
+      "field": "apps",
+      "html": 2,
+      "rest": 0,
+      "difference": 2,
+      "html_row_present": true,
+      "rest_row_present": false,
+      "html_url": "https://podlaskaliga.pl/zawodnik/chmielewski-patryk/",
+      "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/2128",
+      "reason": "supercup_source_scope",
+      "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
+    },
+    {
+      "id": "2128",
+      "name": "Chmielewski Patryk",
+      "season": "Superpuchar 2022",
+      "season_ids": [
+        "119"
+      ],
+      "rest_teams": [
+        "IST Trade"
+      ],
+      "field": "apps",
+      "html": 2,
+      "rest": 1,
+      "difference": 1,
+      "html_row_present": true,
+      "rest_row_present": true,
+      "html_url": "https://podlaskaliga.pl/zawodnik/chmielewski-patryk/",
+      "rest_url": "https://podlaskaliga.pl/wp-json/sportspress/v2/players/2128",
+      "reason": "supercup_source_scope",
+      "resolution": "Retain official HTML whole-career value; do not add this difference to Bosch"
     }
   ],
   "career_difference_status_counts": {
     "explained_independent_supercup_protocol": 1,
     "explained_source_rows_and_match_evidence": 5,
-    "explained_supercup_scope": 26,
+    "explained_supercup_scope": 30,
     "explained_verified_identity_merge": 2
   },
   "season_source_conflicts": [],
   "missing_full_careers": [],
-  "verified_goal_matches": 113,
+  "verified_goal_matches": 116,
   "unattributed_team_goals": 0
 }

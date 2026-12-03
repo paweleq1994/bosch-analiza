@@ -1965,5 +1965,12 @@
     "evidence_urls": [
       "https://podlaskaliga.pl/lista/orlik25-kartki-ii-liga/"
     ]
+  },
+  "2128": {
+    "player_id": 2128,
+    "profile_url": "https://podlaskaliga.pl/zawodnik/chmielewski-patryk/",
+    "public": true,
+    "resolved_name": "Chmielewski Patryk",
+    "source": "verified_current_roster"
   }
 }

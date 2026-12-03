@@ -27,10 +27,10 @@ class GrowingArchiveTests(unittest.TestCase):
         fixture["ga"] = 0
         matches = self.db["matches"] + [fixture]
         audit = integrate_match_protocols(deepcopy(self.db["players"]), deepcopy(matches), self.index)
-        self.assertEqual(audit["audited_matches"], 113)
+        self.assertEqual(audit["audited_matches"], len(self.index["matches"]))
 
         report = backfill_seasons(deepcopy(self.db["players"]), matches, self.box_scores)
-        self.assertEqual(report["verified_matches"], 113)
+        self.assertEqual(report["verified_matches"], len(self.box_scores["matches"]))
 
     def test_less_than_113_source_evidence_is_still_rejected(self):
         with self.assertRaises(ValueError):

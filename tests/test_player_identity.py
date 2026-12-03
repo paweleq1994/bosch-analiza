@@ -148,7 +148,7 @@ class PlayerIdentityTests(unittest.TestCase):
             observed = {
                 str(record["sid"])
                 for record in player.get("season_history", [])
-                if str(record["sid"]) in {"119", "127", "140", "145"}
+                if "superpuchar" in record["name"].lower()
             }
             self.assertEqual(observed, expected, player["name"])
 

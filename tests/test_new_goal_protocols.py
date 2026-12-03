@@ -64,8 +64,8 @@ class FuturePLPGoalProtocolTests(unittest.TestCase):
             self.roster,
             fetch=lambda _: self.source,
         )
-        self.assertEqual(len(updated["matches"]), 114)
-        self.assertEqual(updated["matches"][:113], self.official_history["matches"])
+        self.assertEqual(len(updated["matches"]), len(self.official_history["matches"]) + 1)
+        self.assertEqual(updated["matches"][:-1], self.official_history["matches"])
         self.assertEqual(audit["newly_verified_match_ids"], ["16555"])
         self.assertEqual(audit["pending"], [])
 

@@ -235,7 +235,10 @@ def synchronize(team, fetch_tables, fetch_events, existing, known_seasons, legac
                 continue
             title, counts, source_table = table
             local_sid = season_id_for(sid, title, known_seasons)
-            local_name = next((s["name"] for s in known_seasons if str(s["id"]) == local_sid), None) or (" ".join(season_key(title)) if season_key(title) else title).strip()
+            local_name = next((s["name"] for s in known_seasons if str(s["id"]) == local_sid), None)
+            if not local_name:
+                key = season_key(title)
+                local_name = key[0].capitalize() + " " + "/".join(filter(None, key[1:])) if key else title
             standing = {
                 "id": local_sid, "plp_id": str(sid), "name": local_name,
                 **counts, "clean_sheets": None, "table": title, "origin": "plp_sync",
@@ -245,7 +248,18 @@ def synchronize(team, fetch_tables, fetch_events, existing, known_seasons, legac
             }
             if standing["matches"] == 0 and not any(str(s["id"]) == local_sid for s in known_seasons):
                 continue  # Keep homepage focused on last played season.
-            events = [parsed for event in fetch_events(sid)
+            source_events = fetch_events(sid)
+            scheduled = sorted(({
+                "date": event["date"][:10], "time": event["date"][11:16],
+                "title": clean(event["title"]), "url": event["link"],
+            } for event in source_events if BOSCH_ID in (event.get("teams") or [])
+                and str(event.get("date") or "")[:10] >= date_today()
+                and number(((event.get("results") or {}).get(str(BOSCH_ID)) or {}).get("goals")) is None
+                and str(event.get("link") or "").startswith("https://podlaskaliga.pl/")),
+                key=lambda game: (game["date"], game["time"]))
+            if scheduled:
+                standing["upcoming"] = scheduled
+            events = [parsed for event in source_events
                       if (parsed := parse_event(event, sid, local_sid, local_name, legacy_matches, profiles)) is not None]
             if not validate_season(standing, events):
                 errors.append(f"Season {local_name}: table/match mismatch; snapshot unchanged")

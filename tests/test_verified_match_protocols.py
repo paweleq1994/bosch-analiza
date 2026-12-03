@@ -19,8 +19,8 @@ class VerifiedHistoricalProtocolTests(unittest.TestCase):
         cls.coverage = {str(row["sid"]): row for row in cls.database["analysis"]["player_goal_coverage"]}
 
     def test_every_protocol_is_linked(self):
-        self.assertEqual(len(self.matches), 113)
-        self.assertEqual(len([row for row in self.matches.values() if row.get("protocol")]), 113)
+        self.assertEqual(sum(m["date"] <= "2026-10-17" for m in self.matches.values()), 113)
+        self.assertEqual(len([row for row in self.matches.values() if row.get("protocol")]), len(self.matches))
         self.assertTrue(all(row["protocol"]["source_url"] == row["event_link"] for row in self.matches.values()))
 
     def test_exact_missing_goals_are_confirmed(self):
@@ -63,7 +63,9 @@ class VerifiedHistoricalProtocolTests(unittest.TestCase):
         goalkeeper = self.players["7284"]
         self.assertNotIn("13060", self.players)
         self.assertIn("13060", goalkeeper["aliases"])
-        self.assertEqual((goalkeeper["apps"], goalkeeper["goals"]), (94, 2))
+        later_apps = sum(row["apps"] for row in goalkeeper["season_history"]
+                         if str(row["sid"]).isdigit() and int(row["sid"]) > 148)
+        self.assertEqual((goalkeeper["apps"], goalkeeper["goals"]), (94 + later_apps, 2))
 
 
 if __name__ == "__main__":

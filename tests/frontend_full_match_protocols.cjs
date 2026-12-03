@@ -22,16 +22,17 @@ assert.ok(indexHtml.includes('href="#/goals"'));
 
 const archive = render("goalsArchive()");
 assert.ok(archive.includes("Zweryfikowane protokoły"));
-assert.ok(archive.includes("113"));
-assert.ok(archive.includes("293"));
-assert.ok(archive.includes("289"));
+const goals = field => database.analysis.player_goal_coverage.reduce((total, season) => total + season[field], 0);
+assert.ok(archive.includes(String(database.matches.length)));
+assert.ok(archive.includes(String(goals("team_goals"))));
+assert.ok(archive.includes(String(goals("attributed_goals"))));
 assert.ok(archive.includes("Samobóje rywali"));
 assert.ok(archive.includes("Samobóje Boscha"));
 assert.ok(archive.includes("6"));
 assert.ok(archive.includes('id="filtered-goals"'));
 
 const goalRows = render("goalMatchRows(DB.matches)");
-assert.equal(goalRows.length, 113);
+assert.equal(goalRows.length, database.matches.length);
 assert.ok(goalRows.every(row => row.length === 9));
 assert.ok(goalRows.every(row => row[8].includes("podlaskaliga.pl")));
 
@@ -40,7 +41,7 @@ assert.ok(rutkowski);
 assert.equal(database.players.filter(player => player.name.toLowerCase().includes("rutkowski")).length, 1);
 assert.deepEqual(
     [rutkowski.apps, rutkowski.goals, rutkowski.assists],
-    [94, 2, 7]
+    [94 + rutkowski.season_history.filter(row => Number(row.sid) > 148).reduce((sum, row) => sum + row.apps, 0), 2, 7]
 );
 
 const oldProfile = render('playerDetail("13060")');
@@ -72,7 +73,7 @@ assert.ok(orlik2024.includes("Sołowiej Tomasz"));
 assert.ok(orlik2024.includes("Gole i protokoły wszystkich meczów"));
 
 const records = render("records()");
-assert.ok(records.includes("293 = 289"));
+assert.ok(records.includes(`${goals("team_goals")} = ${goals("attributed_goals")}`));
 assert.ok(records.includes("Najszybsze gole"));
 assert.ok(records.includes("Najwięcej goli jednego zawodnika w meczu"));
 assert.ok(records.includes("Kontrola kompletności strzelców"));

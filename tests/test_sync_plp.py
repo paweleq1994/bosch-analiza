@@ -16,6 +16,21 @@ KNOWN=[{"id":"orlik-2026","name":"Orlik 2026"}]
 LEGACY=[{"id":"orlik26-1","sid":"orlik-2026","date":"2026-04-19","opponent":"VESTA"}]
 
 class SynchronizationTests(unittest.TestCase):
+    def test_upcoming_game_is_listed_without_adding_points_or_player_appearances(self):
+        played = match(901, "2026-11-15", 2, 1)
+        upcoming = {**match(902, "2099-12-13T11:40:00", "", ""),
+                    "link": "https://podlaskaliga.pl/wydarzenie/next/"}
+        other = {**upcoming, "id": 903, "teams": [12, 11]}
+        standings = table(1,1,0,0,2,1,3)
+        standings[0]["title"]["rendered"] = "1. LIGA Hala’26/27"
+        result, _, errors = sync.synchronize({"seasons":[150]}, lambda _: standings,
+            lambda _: [played, upcoming, other], {}, [], [], {})
+        self.assertFalse(errors)
+        season = result["season_rows"][0]
+        self.assertEqual((season["name"], season["matches"], season["points"]), ("Hala 2026/2027", 1, 3))
+        self.assertEqual([(g["time"], g["url"]) for g in season["upcoming"]], [("11:40", upcoming["link"])])
+        self.assertEqual(result["player_seasons"][0]["apps"], 1)
+
     def test_existing_season_receives_new_match_and_correction(self):
         old,valid,err=sync.synchronize({"seasons":[234]},lambda _:table(1,1,0,0,2,1,3),lambda _:[match(901,"2026-04-19",2,1)],{},KNOWN,LEGACY,{})
         self.assertEqual(len(valid),1)

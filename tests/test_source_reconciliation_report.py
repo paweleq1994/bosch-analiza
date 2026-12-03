@@ -21,7 +21,7 @@ class CareerSourceReconciliationTests(unittest.TestCase):
 
     def test_all_45_players_and_verified_goals_are_audited(self):
         self.assertEqual(self.report["all_players"], len(self.db["players"]))
-        self.assertEqual(self.report["verified_goal_matches"], 113)
+        self.assertEqual(self.report["verified_goal_matches"], sum(bool(m.get("goal_protocol", {}).get("verified")) for m in self.db["matches"]))
         self.assertEqual(self.report["unattributed_team_goals"], 0)
         self.assertEqual(
             len(self.report["missing_full_careers"]),
@@ -35,16 +35,16 @@ class CareerSourceReconciliationTests(unittest.TestCase):
             if record["id"] == "1960" and record["type"] == "official_html_versus_sportspress_api"
         }
         self.assertIn("apps", records)
-        self.assertEqual(records["apps"]["html"], 139)
-        self.assertEqual(records["apps"]["rest"], 132)
-        self.assertEqual(records["apps"]["difference"], 7)
+        self.assertEqual(records["apps"]["html"], self.html["players"]["1960"]["totals"]["apps"])
+        self.assertEqual(records["apps"]["rest"], self.rest["1960"]["apps"])
+        self.assertEqual(records["apps"]["difference"], records["apps"]["html"] - records["apps"]["rest"])
         self.assertIn("moskal-pawel", records["apps"]["url"])
 
     def test_report_cites_public_urls_and_separates_uncertain_values(self):
         content = markdown(self.report)
         self.assertIn("Moskal Paweł", content)
-        self.assertIn("139", content)
-        self.assertIn("132", content)
+        self.assertIn(str(self.html["players"]["1960"]["totals"]["apps"]), content)
+        self.assertIn(str(self.rest["1960"]["apps"]), content)
         self.assertIn("Kariera", content.replace("kariera", "Kariera"))
         self.assertIn("https://podlaskaliga.pl/", content)
         self.assertIn("cała kariera plp", content.lower())
@@ -53,7 +53,7 @@ class CareerSourceReconciliationTests(unittest.TestCase):
         row = next(r for r in self.report["career_source_differences"]
                    if r["id"] == "1960" and r["field"] == "apps")
         self.assertEqual(row["status"], "explained_supercup_scope")
-        self.assertEqual(sum(r["difference"] for r in row["season_breakdown"]), 7)
+        self.assertEqual(sum(r["difference"] for r in row["season_breakdown"]), row["difference"])
         self.assertTrue(all("superpuchar" in r["season"].lower() for r in row["season_breakdown"]))
 
     def test_verified_goalkeeper_alias_explains_canonical_career_difference(self):
