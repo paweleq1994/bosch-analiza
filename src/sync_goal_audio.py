@@ -187,7 +187,7 @@ def sync_fixture_goals(database, entries, added, ids, features, feed):
         occupied.add((cue["video_id"], cue["timestamp_seconds"]))
 
     watched = [m for m in database["matches"] if tracked_fixture(m)]
-    print(f"Goal sync: {len(watched)} fixtures (Orlik 2026 and subsequent indoor matches).")
+    print(f"Goal sync: {len(watched)} fixtures (Orlik 2025, Orlik 2026 and subsequent indoor matches).")
     # Rotate the first fixture so delayed matches also receive download time.
     start = int(datetime.now(timezone.utc).timestamp() // 3600) % max(1, len(watched))
     for match in watched[start:] + watched[:start]:

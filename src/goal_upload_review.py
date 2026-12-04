@@ -101,7 +101,7 @@ def update_fixture_reviews(database, cues, issue):
                               "--json", "number,title,body,state,author", "--limit", "1000"))
     for m in watched:
         mid = str(m["id"])
-        orlik = m.get("sid") == "orlik-2026"
+        orlik = {"144": "Orlika 2025", "orlik-2026": "Orlika 2026"}.get(m.get("sid"))
         marker = f"<!-- bosch-{'orlik' if orlik else 'indoor'}-goals:{mid} -->"
         item = next((i for i in issues if marker in i["body"]
                      and i["author"]["login"] in {"github-actions[bot]", "app/github-actions"}), None)
@@ -125,7 +125,7 @@ def update_fixture_reviews(database, cues, issue):
             if item and item["state"] == "OPEN":
                 issue("close", str(item["number"]), "--comment", "Wszystkie gole z dostępnych nagrań mają potwierdzony czas.")
             continue
-        title = f"Bramki {'Orlika 2026' if orlik else 'hali'} · Bosch – {m['opponent']} · {m['date']}"
+        title = f"Bramki {orlik or 'hali'} · Bosch – {m['opponent']} · {m['date']}"
         body = (f"{marker}\n\n[Protokół PLP]({m['event_link']})\n\n"
                 "Po obejrzeniu akcji wpisz czas odtwarzacza w miejsce MM:SS. Skopiuj wpis do "
                 "**Actions → Bosch data sync → Run workflow**. Kilka wpisów można oddzielić średnikiem.\n\n"

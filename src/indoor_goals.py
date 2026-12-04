@@ -4,7 +4,7 @@ import re
 
 
 def tracked_fixture(match):
-    return match.get("sid") == "orlik-2026" or (
+    return match.get("sid") in {"144", "orlik-2026"} or (
         match.get("date", "") >= "2026-12-03" and match.get("season", "").casefold().startswith("hala ")
     )
 
