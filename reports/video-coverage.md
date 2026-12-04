@@ -10,7 +10,7 @@ gdy wiele meczów pasuje, materiał pozostaje nieprzypisany.
 - Mecze bez materiału wideo: **59**
 - Znane filmy: **132**
 - Filmy bez powiązanego meczu: **14**
-- Materiały oczekujące na identyfikację: **3**; odrzucone powiązania / materiały spoza meczów: **3**
+- Materiały oczekujące na identyfikację: **3**; odrzucone powiązania / materiały spoza meczów: **2**
 - Filmy pomijane poza PLP: **5**; widoczne w archiwum: **127**
 
 ## Pokrycie według sezonów
@@ -40,6 +40,7 @@ gdy wiele meczów pasuje, materiał pozostaje nieprzypisany.
 - [PLP Super Cup Bosch Service Tech-Car 0:0 Intaf | FIRST HALF](https://www.youtube.com/watch?v=FM8bDVE15dQ) · [Protokół PLP](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-intaf-2/)
 - [Superpuchar PLP Bosch Service Tech-Car 0:0 Intaf | II POŁOWA ](https://www.youtube.com/watch?v=kxxDpxzan8Q) · [Protokół PLP](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-intaf-2/)
 - [Superpuchar PLP Bosch Service Tech-Car 0:0 Intaf (Karne 7:8)](https://www.youtube.com/watch?v=3N0u9sVpYf4) · [Protokół PLP](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-intaf-2/)
+- [Top Auto vs Bosch Service Tech-Car - 1 RUNDA | Superpuchar PLP 2022](https://www.youtube.com/watch?v=Sglay1fT-00) · [Protokół PLP](https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car/)
 
 ## Filmy poza PLP — pomijane w archiwum i dopasowywaniu
 
@@ -57,7 +58,6 @@ gdy wiele meczów pasuje, materiał pozostaje nieprzypisany.
 |---|---|---|
 | [Bosch Tech Car Service - Vesta 2:1](https://www.youtube.com/watch?v=hcfb9Ttmswo) | Obejrzany materiał pokazuje boisko odkryte. Mecz PLP 7814 (26.02.2023) rozegrano w hali VI LO: oficjalne wydarzenie wskazuje venue 109. Film opublikowano 26.08.2023; tytuł i wynik 2:1 nie dowodzą tego samego meczu. | 2026-10-19 |
 | [Bosch Tech Car Service - CF Bojary 1:1](https://www.youtube.com/watch?v=Qc0s7ZjnInM) | Film opublikowano 26.08.2023 i obejrzany kadr przedstawia odkryte boisko. Nie może pokazywać meczu 9721 rozegranego później, 10.02.2024 w hali VI LO (venue 109). Wynik 1:1 w tytule nie dowodzi tożsamości z wynikiem do przerwy tego meczu. Usunięto błędne powiązanie; rzeczywisty mecz pozostaje nierozpoznany. | 2026-10-19 |
-| [Top Auto vs Bosch Service Tech-Car - 1 RUNDA ¦ Superpuchar PLP 2022](https://www.youtube.com/watch?v=Sglay1fT-00) | Oficjalna transmisja Superpucharu PLP z 06.11.2022 (42:40). Zachowana jako materiał Boscha poza archiwum 113 meczów ligowych; nie zwiększa pokrycia ligowego ani nie jest przypisywana do innego meczu z Top Auto. | 2026-10-19 |
 
 ## Mecze bez powiązanego nagrania
 

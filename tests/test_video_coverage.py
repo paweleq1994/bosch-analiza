@@ -100,7 +100,8 @@ class VideoCoverageTests(unittest.TestCase):
             self.assertTrue(any(v["video_id"]==video_id for v in match["videos"]))
         cup=next(v for v in self.database["videos"] if v["id"]=="Sglay1fT-00")
         self.assertIsNone(cup["match_id"])
-        self.assertEqual(cup["review_category"],"outside_league_archive")
+        self.assertEqual(cup["status"],"verified_cup")
+        self.assertEqual([g["score"] for g in cup["cup_goals"]], ["1:0", "2:0", "2:1", "3:1"])
 
     def test_legacy_films_are_reconciled_by_date_venue_and_half_score(self):
         videos = {v["id"]: v for v in self.database["videos"]}

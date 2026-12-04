@@ -3,8 +3,8 @@ import json
 import re
 import subprocess
 
-from indoor_goals import covers, events, goal_key, tracked_fixture
-from sync_videos import norm, video_source_priority
+from indoor_goals import covers, events, goal_key, scheduled_fixture, tracked_fixture
+from sync_videos import PLP, norm, video_source_priority
 from video_goal_evidence import FILE, ROOT, VID, validate
 
 
@@ -82,10 +82,10 @@ def update_reviews(database, source, issue=gh):
 
 
 def update_fixture_reviews(database, cues, issue):
-    watched = [m for m in database["matches"] if tracked_fixture(m)]
+    watched = [m for m in database["matches"] if scheduled_fixture(m)]
     if not watched:
         return
-    by_id = {v["id"]: v for v in database["videos"] if video_source_priority(v.get("channel")) <= 1}
+    by_id = {v["id"]: v for v in database["videos"] if video_source_priority(v.get("channel")) <= PLP}
     recordings = {}
     for video in by_id.values():
         if not video.get("match_id"):
@@ -101,7 +101,7 @@ def update_fixture_reviews(database, cues, issue):
                               "--json", "number,title,body,state,author", "--limit", "1000"))
     for m in watched:
         mid = str(m["id"])
-        orlik = {"144": "Orlika 2025", "orlik-2026": "Orlika 2026"}.get(m.get("sid"))
+        orlik = m.get("season", "").replace("Orlik ", "Orlika ", 1) if m.get("season", "").startswith("Orlik ") else None
         marker = f"<!-- bosch-{'orlik' if orlik else 'indoor'}-goals:{mid} -->"
         item = next((i for i in issues if marker in i["body"]
                      and i["author"]["login"] in {"github-actions[bot]", "app/github-actions"}), None)
@@ -109,7 +109,7 @@ def update_fixture_reviews(database, cues, issue):
         todo = []
         for g in goals:
             side = "bosch" if g["side"] == "bosch" else "rywal"
-            for rank in (0, 1):
+            for rank in range(PLP + 1):
                 clips = [v for v in recordings[mid] if video_source_priority(v["channel"]) == rank and covers(g, v)]
                 if not clips or any(goal_key(c) == goal_key(g) and c["video_id"] in {v["id"] for v in clips} for c in cues):
                     continue

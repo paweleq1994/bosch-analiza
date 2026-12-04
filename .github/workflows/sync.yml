@@ -93,7 +93,7 @@ jobs:
         run: python src/sync_public_player_careers.py
       - name: Rebuild portal data
         run: python src/build_portal.py
-      - name: Verify Bosch and opponent goal timestamps on Marta and PLP recordings
+      - name: Verify Bosch and opponent goal timestamps on Marta, Piotr and PLP recordings
         env:
           REVIEWED_GOAL: ${{ inputs.reviewed_goal }}
         run: python src/sync_goal_audio.py

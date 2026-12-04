@@ -260,11 +260,12 @@ def enrich_from_protocols(
             opposing = record["opponent_scorers"]
             for scorer in opposing:
                 minutes = scorer["minutes"]
+                unknown = scorer.get("minute_uncertain") is True and not minutes and match["ga"] == 1
                 if (not str(scorer["player_id"]).isdigit() or not scorer["name"].strip()
-                        or not official_plp_link(scorer["profile_url"]) or not minutes
+                        or not official_plp_link(scorer["profile_url"]) or (not minutes and not unknown)
                         or not all(re.fullmatch(r"\d+(?:\+\d+)?", m) for m in minutes)):
                     raise ValueError(f"Invalid opponent scorer in {match_id}")
-            conceded = sum(len(scorer["minutes"]) for scorer in opposing)
+            conceded = sum(len(scorer["minutes"]) or int(scorer.get("minute_uncertain", False)) for scorer in opposing)
             if conceded + recorded_own_goals_conceded != int(match["ga"]):
                 raise ValueError(f"Opponent scorers disagree with result in {match_id}")
             match["goal_protocol"]["opponent_scorers"] = opposing
