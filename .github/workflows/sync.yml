@@ -55,8 +55,8 @@ permissions:
   issues: write
   pages: write
 concurrency:
-  group: bosch-data-sync-v2
-  cancel-in-progress: true
+  group: bosch-repository-publish
+  queue: max
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -64,6 +64,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: main
           persist-credentials: true
       - uses: actions/setup-python@v6
         with:
