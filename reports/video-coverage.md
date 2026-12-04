@@ -8,10 +8,10 @@ gdy wiele meczów pasuje, materiał pozostaje nieprzypisany.
 
 - Mecze z materiałem wideo: **57 / 116**
 - Mecze bez materiału wideo: **59**
-- Znane filmy: **131**
+- Znane filmy: **132**
 - Filmy bez powiązanego meczu: **14**
 - Materiały oczekujące na identyfikację: **3**; odrzucone powiązania / materiały spoza meczów: **3**
-- Filmy pomijane poza PLP: **5**; widoczne w archiwum: **126**
+- Filmy pomijane poza PLP: **5**; widoczne w archiwum: **127**
 
 ## Pokrycie według sezonów
 
