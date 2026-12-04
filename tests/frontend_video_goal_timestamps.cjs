@@ -90,8 +90,7 @@ for(const fixture of orlik){
     const matchTable=vm.runInContext("goalMatchTable(fixture)",scope);
     const cues=scope.database.analysis.verified_goal_video_cues.filter(c=>c.match_id===fixture.id);
     assert.equal(cues.filter(c=>c.side==="opponent").length,fixture.ga);
-    const missing=fixture.id==="orlik26-12" && !cues.some(c=>c.side==="bosch" && c.minute==="16") ? 1 : 0;
-    assert.equal(cues.filter(c=>c.side==="bosch").length,fixture.gf-missing);
+    assert.equal(cues.filter(c=>c.side==="bosch").length,fixture.gf);
     for(const cue of cues){
         assert.match(cue.channel,/^Marta /);
         assert.ok(matchTable.includes('href="'+cue.url.replaceAll("&","&amp;")+'"'));

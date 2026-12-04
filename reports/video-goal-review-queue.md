@@ -2,8 +2,8 @@
 
 Minuta meczu i czas nagrania nie są równoważne. Montaż, opóźniony
 start nagrania, dogrywka i różne połowy wymagają obejrzenia materiału.
-Potwierdzone linki: **102**.
-Niepotwierdzone gole w meczach z filmem: **96**.
+Potwierdzone linki: **103**.
+Niepotwierdzone gole w meczach z filmem: **95**.
 
 ## Zweryfikowane odnośniki do akcji lub komentarza gola
 
@@ -116,6 +116,7 @@ Znacznik wskazuje obejrzaną fazę akcji albo jawnie oznaczony komentarz gola w 
 | [PLP orlik26-15](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-juan-pablo-bialystok-2/) / Bączek Szymon (Bosch) / 38′ | [YouTube 1004 s](https://www.youtube.com/watch?v=s6b3nODwBC0&t=1004s) | Nagranie Marty, II połowa. Akcja na 4:2 od 16:44. Klatki z 16:53 i 17:04 pokazują zakończenie akcji i sytuację po niej. |
 | [PLP orlik26-15](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-juan-pablo-bialystok-2/) / Kuliś Karol (rywal) / 39′ | [YouTube 1121 s](https://www.youtube.com/watch?v=s6b3nODwBC0&t=1121s) | Nagranie Marty, II połowa. Akcja na 4:3 od 18:41. Klatki z 18:50 i 19:09 pokazują zakończenie akcji i sytuację po niej. |
 | [PLP 13969](https://podlaskaliga.pl/wydarzenie/4technology-vs-bosch-service-tech-car-2/) / Jakub Dudko (rywal) / 21′ | [YouTube 330 s](https://www.youtube.com/watch?v=XJz8j25SShs&t=330s) | Moment akcji dopasowano do dźwięku tej samej bramki w drugim nagraniu. |
+| [PLP orlik26-12](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-osmar-3/) / Dawid Daniluk (Bosch) / 16′ | [YouTube 850 s](https://www.youtube.com/watch?v=4Mngm8vsRu8&t=850s) | Daniluk przyjmuje piłkę przed prawą bramką i uderza po zejściu do lewej. Przy 14:17,4 piłka jest w siatce, bramkarz leży po interwencji, a obrońca wraca po piłkę. Jedyny gol przed przerwą. Kamera i protokół PLP mają różne zegary. |
 
 ## Gole oczekujące na weryfikację
 
@@ -216,7 +217,6 @@ Znacznik wskazuje obejrzaną fazę akcji albo jawnie oznaczony komentarz gola w 
 | [PLP 12041](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-grubassy-2/) | Jurkowicz Rafał | 5′ | [I połowa](https://www.youtube.com/watch?v=Q7knb1DrXHo) · [II połowa](https://www.youtube.com/watch?v=UvrBdNIANlM) |
 | [PLP 12041](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-grubassy-2/) | Nowicki Patryk | 13′ | [I połowa](https://www.youtube.com/watch?v=Q7knb1DrXHo) · [II połowa](https://www.youtube.com/watch?v=UvrBdNIANlM) |
 | [PLP 12041](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-grubassy-2/) | Klepacki Przemysław | 38′ | [I połowa](https://www.youtube.com/watch?v=Q7knb1DrXHo) · [II połowa](https://www.youtube.com/watch?v=UvrBdNIANlM) |
-| [PLP orlik26-12](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-osmar-3/) | Dawid Daniluk | 16′ | [I połowa](https://www.youtube.com/watch?v=4Mngm8vsRu8) · [II połowa](https://www.youtube.com/watch?v=g_ooIeqQFJE) |
 
 Aby dodać bezpośredni link, zapisz w pliku data/video_goal_evidence.json
 identyfikatory meczu, zawodnika, filmu, minutę PLP, prawdziwy czas wideo

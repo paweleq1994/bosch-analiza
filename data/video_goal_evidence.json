@@ -1383,6 +1383,19 @@
           }
         ]
       }
+    },
+    {
+      "match_id": "orlik26-12",
+      "side": "bosch",
+      "player_id": "2204",
+      "minute": "16",
+      "video_id": "4Mngm8vsRu8",
+      "timestamp_seconds": 850,
+      "verification_source": "observed_video_frame",
+      "verified_by": "Codex — przegląd nagrania Marty Wnuszyńskiej w 4K",
+      "verified_at": "2026-12-04",
+      "review_frame": "reports/evidence/orlik-2026-osmar-daniluk-16.jpg",
+      "review_notes": "Daniluk przyjmuje piłkę przed prawą bramką i uderza po zejściu do lewej. Przy 14:17,4 piłka jest w siatce, bramkarz leży po interwencji, a obrońca wraca po piłkę. Jedyny gol przed przerwą. Kamera i protokół PLP mają różne zegary."
     }
   ]
 }

@@ -86,7 +86,13 @@ class SourceSyncPublishingTests(unittest.TestCase):
     def test_scheduled_job_has_time_bounds(self):
         workflow = (ROOT / ".github/workflows/sync.yml").read_text(encoding="utf-8")
         self.assertIn("timeout-minutes: 28", workflow)
-        self.assertIn("cancel-in-progress: true", workflow)
+
+    def test_writers_queue_before_checkout_of_latest_target_branch(self):
+        for name, branch in (("sync", "main"), ("publish-downloads", "main"), ("plp-sitemap", "${{ github.ref_name }}")):
+            with self.subTest(workflow=name):
+                workflow = (ROOT / f".github/workflows/{name}.yml").read_text(encoding="utf-8")
+                self.assertIn("concurrency:\n  group: bosch-repository-publish\n  queue: max\njobs:", workflow)
+                self.assertIn(f"      - uses: actions/checkout@v6\n        with:\n          ref: {branch}\n", workflow)
 
 
 if __name__ == "__main__":
