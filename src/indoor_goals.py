@@ -3,8 +3,10 @@ from collections import Counter
 import re
 
 
-def tracked_hall(match):
-    return match.get("date", "") >= "2026-12-03" and match.get("season", "").casefold().startswith("hala ")
+def tracked_fixture(match):
+    return match.get("sid") == "orlik-2026" or (
+        match.get("date", "") >= "2026-12-03" and match.get("season", "").casefold().startswith("hala ")
+    )
 
 
 def goal_key(row):

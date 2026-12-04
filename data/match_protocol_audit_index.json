@@ -3798,7 +3798,18 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/karolczuk-patryk/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Kryński Natan",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/krynski-natan/",
+          "player_id": "4698",
+          "minutes": [
+            "20"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "orlik26-2",
@@ -3862,7 +3873,9 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/wojciuk-piotr/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "orlik26-3",
@@ -3946,7 +3959,9 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/wojciuk-piotr/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "orlik26-4",
@@ -3994,7 +4009,27 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/moskal-pawel/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Hryń Tomasz",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/hryn-tomasz/",
+          "player_id": "13387",
+          "minutes": [
+            "31"
+          ]
+        },
+        {
+          "name": "Łupiński Emil Oskar",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/lupinski-emil-oskar/",
+          "player_id": "7183",
+          "minutes": [
+            "36"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": [],
+      "conceded_attribution_note": "Gol na 3:3 ma dwa wpisy w protokole PLP. W tabeli Boscha widnieje samobój Pawła Moskala w 39. minucie, a u rywali gol Emila Oskara Łupińskiego w 40. minucie. Nagranie pokazuje jedno wyrównanie. Autorstwo ostatniego dotknięcia pozostaje sporne."
     },
     {
       "id": "orlik26-5",
@@ -4034,7 +4069,26 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/kuzma-piotr/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Manikowski Adrian",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/manikowski-adrian/",
+          "player_id": "13205",
+          "minutes": [
+            "34"
+          ]
+        },
+        {
+          "name": "Szereszewski Łukasz",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/szereszewski-lukasz/",
+          "player_id": "11951",
+          "minutes": [
+            "9"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "orlik26-6",
@@ -4052,7 +4106,18 @@
       "unreadable_goal_markers": 0,
       "unreadable_goal_marker_players": [],
       "scorers": [],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Roszkowski Michał",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/roszkowski-michal/",
+          "player_id": "11902",
+          "minutes": [
+            "35"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "orlik26-7",
@@ -4081,7 +4146,27 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/daniluk-dawid/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Mosiej Łukasz",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/mosiej-lukasz/",
+          "player_id": "4448",
+          "minutes": [
+            "32",
+            "35"
+          ]
+        },
+        {
+          "name": "Żukowski Łukasz",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/zukowski-lukasz/",
+          "player_id": "13024",
+          "minutes": [
+            "36"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "orlik26-8",
@@ -4111,7 +4196,18 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/klepacki-przemyslaw/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Łupiński Piotr",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/lupinski-piotr/",
+          "player_id": "10926",
+          "minutes": [
+            "33"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "orlik26-9",
@@ -4151,7 +4247,9 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/rogon-damian/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "orlik26-10",
@@ -4202,7 +4300,26 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/klepacki-przemyslaw/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Bajko Dawid",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/bajko-dawid/",
+          "player_id": "12422",
+          "minutes": [
+            "8"
+          ]
+        },
+        {
+          "name": "Rojek Sebastian",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/rojek-sebastian/",
+          "player_id": "11819",
+          "minutes": [
+            "28"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "orlik26-11",
@@ -4252,7 +4369,9 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/malesinski-adam/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "orlik26-12",
@@ -4293,7 +4412,9 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/hyzyk-szymon/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "orlik26-13",
@@ -4353,7 +4474,9 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/malesinski-adam/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "orlik26-14",
@@ -4394,7 +4517,18 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/szparlo-filip/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Milewski Przemysław",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/milewski-przemyslaw/",
+          "player_id": "12264",
+          "minutes": [
+            "40"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "orlik26-15",
@@ -4444,7 +4578,27 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/nowicki-patryk/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Kuliś Karol",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/kulis-karol/",
+          "player_id": "13176",
+          "minutes": [
+            "39"
+          ]
+        },
+        {
+          "name": "Szoda Kamil",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/szoda-kamil/",
+          "player_id": "13654",
+          "minutes": [
+            "8",
+            "14"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "13920",

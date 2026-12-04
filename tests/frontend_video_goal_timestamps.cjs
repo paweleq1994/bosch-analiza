@@ -83,10 +83,29 @@ for(const id of ["13920","13935","13969"]){
     if(fixture.ga)assert.ok(matchTable.includes("Bramki stracone · "+fixture.opponent));
 }
 
+const orlik=scope.database.matches.filter(fixture=>fixture.sid==="orlik-2026");
+assert.equal(orlik.length,15);
+for(const fixture of orlik){
+    scope.fixture=fixture;
+    const matchTable=vm.runInContext("goalMatchTable(fixture)",scope);
+    const cues=scope.database.analysis.verified_goal_video_cues.filter(c=>c.match_id===fixture.id);
+    assert.equal(cues.filter(c=>c.side==="opponent").length,fixture.ga);
+    const missing=fixture.id==="orlik26-12" && !cues.some(c=>c.side==="bosch" && c.minute==="16") ? 1 : 0;
+    assert.equal(cues.filter(c=>c.side==="bosch").length,fixture.gf-missing);
+    for(const cue of cues){
+        assert.match(cue.channel,/^Marta /);
+        assert.ok(matchTable.includes('href="'+cue.url.replaceAll("&","&amp;")+'"'));
+    }
+    if(fixture.id==="orlik26-4")assert.ok(matchTable.includes("Autorstwo ostatniego dotknięcia pozostaje sporne."));
+}
+
 const dudkoFirst=vm.runInContext('verifiedVideoMinuteLink("10860","13969","13","opponent")',scope);
 assert.ok(dudkoFirst.indexOf("lW2UREEXQW0&amp;t=745s")>=0);
 assert.ok(dudkoFirst.indexOf("kVvQ0W43l9s&amp;t=1022s")>dudkoFirst.indexOf("lW2UREEXQW0"));
 assert.ok(dudkoFirst.includes("Zapasowe nagranie"));
+const dudkoSecond=vm.runInContext('verifiedVideoMinuteLink("10860","13969","21","opponent")',scope);
+assert.ok(dudkoSecond.includes("XJz8j25SShs&amp;t=330s"));
+assert.ok(dudkoSecond.indexOf("kVvQ0W43l9s&amp;t=1652s")>dudkoSecond.indexOf("XJz8j25SShs"));
 const fixtureVideos=scope.database.matches.find(match=>match.id==="13969").videos;
 const martaFirstIndex=fixtureVideos.findIndex(clip=>clip.video_id==="lW2UREEXQW0");
 const plpIndex=fixtureVideos.findIndex(clip=>clip.video_id==="kVvQ0W43l9s");
