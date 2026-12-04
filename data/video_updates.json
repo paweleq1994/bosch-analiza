@@ -723,11 +723,36 @@
     },
     "Sglay1fT-00": {
       "match_id": null,
-      "review_category": "outside_league_archive",
-      "reviewed_at": "2026-10-19",
-      "review_reason": "Oficjalna transmisja Superpucharu PLP z 06.11.2022 (42:40). Zachowana jako materiał Boscha poza archiwum 113 meczów ligowych; nie zwiększa pokrycia ligowego ani nie jest przypisywana do innego meczu z Top Auto.",
-      "verification_source": [
-        "https://www.youtube.com/watch?v=Sglay1fT-00"
+      "review_category": "verified_cup",
+      "reviewed_at": "2026-12-04",
+      "review_reason": "Superpuchar PLP 2022 · Top Auto 3:1 Bosch, 6 listopada.",
+      "verification_source": "https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car/",
+      "status": "verified_cup",
+      "cup_goals": [
+        {
+          "minute": 19,
+          "scorer": "Łukasz Pilipiuk",
+          "score": "1:0",
+          "timestamp_seconds": 1853
+        },
+        {
+          "minute": 28,
+          "scorer": "Marcin Kozłowski",
+          "score": "2:0",
+          "timestamp_seconds": 2421
+        },
+        {
+          "minute": 29,
+          "scorer": "Paweł Moskal",
+          "score": "2:1",
+          "timestamp_seconds": 2451
+        },
+        {
+          "minute": 29,
+          "scorer": "Łukasz Skrzypek",
+          "score": "3:1",
+          "timestamp_seconds": 2480
+        }
       ]
     },
     "bQ3De8L7mnA": {

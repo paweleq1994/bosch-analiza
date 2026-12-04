@@ -34,7 +34,7 @@ function matchList(matches,limit=0){
 function barChart(rows,key,label){const max=Math.max(1,...rows.map(x=>Number(x[key])||0));return '<div class="card bar-chart">'+rows.map(s=>'<div class="bar-row"><span>'+e(s.name)+'</span><div class="bar-track"><span style="width:'+Math.max(0,Math.min(100,(Number(s[key])||0)/max*100))+'%"></span></div><b>'+e(label?label(s):fmt(s[key]))+'</b></div>').join("")+'</div>';}
 function goalMinutes(scorer,matchId,side="bosch"){
     if(scorer.minute_uncertain){
-        return "Minuta nieczytelna w PLP";
+        return side==="opponent"&&matchId!=null?verifiedVideoMinuteLink(scorer.player_id,matchId,"?",side):"Minuta nieczytelna w PLP";
     }
 
     const occurrences=new Map();
@@ -86,7 +86,7 @@ function goalMatchTable(match){
     const conceded=opponents.length?'<h3>Bramki stracone · '+e(match.opponent)+'</h3>'+
         table(["Strzelec","Gole","Minuta meczu / nagranie"],opponents.map(scorer=>[
             '<a href="'+e(scorer.profile_url)+'" target="_blank" rel="noopener noreferrer">'+e(scorer.name)+'</a>',
-            e(scorer.minutes.length),goalMinutes(scorer,match.id,"opponent")
+            e(scorer.minute_uncertain?1:scorer.minutes.length),goalMinutes(scorer,match.id,"opponent")
         ])):"";
     return videoHelp+(rows.length?(opponents.length?"<h3>Bramki Boscha</h3>":"")+table(["Zawodnik","Gole","Minuta meczu / nagranie","Źródło"],rows):empty("Brak indywidualnych goli Boscha."))+own+ownConceded+administrative+minutes+conceded;
 }
@@ -115,7 +115,7 @@ function goalsArchive(){
 
     return headline("Gole i protokoły PLP","Zweryfikowane protokoły i spotkania oczekujące na źródłowy zapis strzelców.")+
         metrics([["Mecze",DB.matches.length],["Gole drużyny",sum("team_goals")],["Gole zawodników",sum("attributed_goals")],["Samobóje rywali",sum("opponent_own_goals")],["Samobóje Boscha",DB.analysis?.match_protocol_audit?.total_own_goals_conceded||0],["Administracyjne",sum("administrative_goals")]])+
-        '<div class="notice">Każdy mecz posiada oryginalny link PLP. Jedna minuta gola w spotkaniu z VESTA jest nieczytelna w źródle.</div>'+
+        '<div class="notice">Przy każdym meczu znajdziesz protokół PLP. Jeśli liga nie podała czytelnej minuty gola, przy nazwisku strzelca zobaczysz tę informację.</div>'+
         filterInput("Data, rywal, zawodnik lub wynik…")+
         '<div id="filtered-goals"></div>';
 }
@@ -458,12 +458,12 @@ function verifiedVideoMinuteLink(playerId,matchId,minute,side="bosch",occurrence
     const cues=DB.analysis?.verified_goal_video_cues||[];
     const found=cues.find(row=>same(row.match_id,matchId)&&
         (row.side||"bosch")===side&&same(row.player_id,playerId)&&String(row.minute)===String(minute)&&(row.occurrence||1)===occurrence);
-    return found?videoCueLink(found):e(minute)+"′";
+    return found?videoCueLink(found):minute==="?"?"Minuta niepodana w PLP":e(minute)+"′";
 }
 function videoCueLink(cue){
     const commentary=cue.verification_source==="broadcast_commentary_captions";
     const title=cue.verification_source==="official_youtube_chapter"?"Znacznik w opisie filmu":cue.verification_source==="matched_recording_audio"?"Moment akcji dopasowany po dźwięku":commentary?"Komentarz gola w oficjalnej transmisji — napisy automatyczne":"Potwierdzony moment akcji bramkowej";
-    const primary='<a target="_blank" rel="noopener noreferrer" href="'+e(cue.url)+'" title="'+title+(cue.channel?" · "+e(cue.channel):"")+'">'+e(cue.minute)+"′ ▶ YouTube"+(commentary?" — komentarz":"")+"</a>";
+    const primary='<a target="_blank" rel="noopener noreferrer" href="'+e(cue.url)+'" title="'+title+(cue.channel?" · "+e(cue.channel):"")+'">'+(cue.minute==="?"?"Minuta niepodana w PLP":e(cue.minute)+"′")+" ▶ YouTube"+(commentary?" — komentarz":"")+"</a>";
     const backups=(cue.fallbacks||[]).map(clip=>'<small> (<a target="_blank" rel="noopener noreferrer" href="'+e(clip.url)+'">Zapasowe nagranie · '+e(clip.channel||"YouTube")+'</a>)</small>');
     return primary+backups.join("");
 }
@@ -702,7 +702,8 @@ function videoDateLabel(video){
     return normalizedVideoDate(video.date)|| (videoDate(video)?"Mecz: "+videoDate(video)+" (brak daty publikacji)":"Data publikacji nieznana");
 }
 function videoReviewLabel(video){
-    if(video.status==="verified_cup")return '<p class="small">'+e(video.review_reason)+' <a href="'+e(video.verification_source)+'" target="_blank" rel="noopener noreferrer">Protokół PLP ↗</a></p>';
+    if(video.status==="verified_cup")return '<p class="small">'+e(video.review_reason)+' <a href="'+e(video.verification_source)+'" target="_blank" rel="noopener noreferrer">Protokół PLP ↗</a></p>'+
+        (video.cup_goals?.length?'<ul>'+video.cup_goals.map(goal=>'<li><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+e(video.id)+'&amp;t='+e(goal.timestamp_seconds)+'s">'+e(goal.score)+' · '+e(goal.scorer)+' · '+e(goal.minute)+'′ ▶ YouTube</a></li>').join("")+'</ul>':"");
     if(video.review_category==="possible_plp_tournament")return '<p class="notice">Prawdopodobny turniej PLP / Superpuchar — rozgrywki do potwierdzenia.</p>';
     return video.status==="rejected"?'<p class="notice">Powiązanie odrzucone: '+e(video.review_reason||"Materiał wymaga ponownej identyfikacji")+'</p>':
         video.match_id?"":'<p class="small">Materiał oczekuje na potwierdzenie meczu.</p>';

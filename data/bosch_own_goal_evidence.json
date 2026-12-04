@@ -3,7 +3,11 @@
     {
       "match_id": "7839",
       "player_id": "1960",
-      "goals": 1
+      "goals": 1,
+      "minutes": [
+        "30"
+      ],
+      "source_url": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-cedc-polmos-bialystok/"
     },
     {
       "match_id": "9657",
@@ -13,12 +17,20 @@
     {
       "match_id": "9805",
       "player_id": "1970",
-      "goals": 1
+      "goals": 1,
+      "minutes": [
+        "15"
+      ],
+      "source_url": "https://podlaskaliga.pl/wydarzenie/aptel-vs-bosch-service-tech-car/"
     },
     {
       "match_id": "11317",
       "player_id": "1960",
-      "goals": 1
+      "goals": 1,
+      "minutes": [
+        "31"
+      ],
+      "source_url": "https://podlaskaliga.pl/wydarzenie/eskular-vs-bosch-service-tech-car/"
     },
     {
       "match_id": "12562",

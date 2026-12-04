@@ -3,10 +3,14 @@ from collections import Counter
 import re
 
 
-def tracked_fixture(match):
+def scheduled_fixture(match):
     return match.get("sid") in {"144", "orlik-2026"} or (
         match.get("date", "") >= "2026-12-03" and match.get("season", "").casefold().startswith("hala ")
     )
+
+
+def tracked_fixture(match):
+    return bool(match.get("videos")) or scheduled_fixture(match)
 
 
 def goal_key(row):
@@ -36,18 +40,19 @@ def events(match):
         counts = Counter()
         for group in (field, own_field):
             for scorer in protocol.get(group, []):
-                if scorer.get("minute_uncertain"):
+                unknown = side == "opponent" and scorer.get("minute_uncertain") and match.get(score) == 1
+                if scorer.get("minute_uncertain") and not unknown:
                     continue
-                for value in scorer.get("minutes", []):
+                for value in (["?"] if unknown else scorer.get("minutes", [])):
                     minute = str(value)
-                    if not re.fullmatch(r"\d+(?:\+\d+)?", minute):
+                    if not unknown and not re.fullmatch(r"\d+(?:\+\d+)?", minute):
                         continue
                     player = str(scorer["player_id"])
                     counts[player, minute] += 1
                     team.append(dict(match_id=str(match["id"]), side=side, player_id=player,
                                      name=scorer["name"], minute=minute, occurrence=counts[player, minute],
                                      own_goal=group == own_field, half=None))
-        ordered = sorted(team, key=lambda g: tuple(map(int, g["minute"].split("+"))))
+        ordered = sorted(team, key=lambda g: tuple(map(int, g["minute"].split("+"))) if g["minute"] != "?" else (999,))
         if halftime and len(team) == match.get(score):
             cut = int(halftime[half_index])
             if cut <= len(team):

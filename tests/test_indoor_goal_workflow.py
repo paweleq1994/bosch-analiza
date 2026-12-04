@@ -51,6 +51,30 @@ class IndoorGoalWorkflow(unittest.TestCase):
         self.run_sync(self.fail)
         self.assertEqual(self.source,saved)
 
+    def test_historical_piotr_recording_is_preferred_over_league_stream(self):
+        self.m.update(date="2023-08-05", sid="archiwum", season="Orlik 2023", videos=[self.plp])
+        piotr = dict(self.marta, channel="Piotr Gołabeski", id="Piotr000001")
+        self.db["videos"].append(piotr)
+        self.ids[piotr["channel"]] = "piotr"
+        cues = {cue["minute"]: cue for cue in self.run_sync()}
+        self.assertEqual(cues["25"]["video_id"], piotr["id"])
+        self.assertIn(self.plp["id"], cues["25"]["fallbacks"][0]["url"])
+        self.db["videos"].append(self.marta)
+        cues = {cue["minute"]: cue for cue in self.run_sync()}
+        self.assertEqual(cues["25"]["video_id"], self.marta["id"])
+        self.assertEqual([v["channel"] for v in cues["25"]["fallbacks"]],
+                         [piotr["channel"], self.plp["channel"]])
+
+    def test_lone_opponent_goal_without_official_minute_keeps_its_identity(self):
+        rival = self.m["goal_protocol"]["opponent_scorers"][0]
+        rival.update(minutes=[], minute_uncertain=True)
+        goal, = [g for g in events(self.m) if g["side"] == "opponent"]
+        self.assertEqual((goal["player_id"], goal["minute"], goal["half"]), ("8", "?", "II połowa"))
+        cues = reviewed_time(self.db, self.source, self.plp["id"] + " 12:34 rywal 8 ?", "reviewer")
+        self.assertEqual(validate(self.db, {"entries": cues})[0]["timestamp_seconds"], 754)
+        self.m["ga"] = 2
+        self.assertFalse(any(g["side"] == "opponent" for g in events(self.m)))
+
     def test_marta_first_then_plp_and_reverse_audio_alignment(self):
         self.db["videos"] = [self.marta]
         self.assertEqual(len(self.run_sync()), 2)

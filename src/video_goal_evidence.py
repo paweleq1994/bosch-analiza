@@ -9,7 +9,7 @@ import re
 from statistics import median
 
 from indoor_goals import covers, events, goal_key, tracked_fixture
-from sync_videos import video_source_priority
+from sync_videos import PLP, video_source_priority
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "data/video_goal_evidence.json"
@@ -142,8 +142,9 @@ def validate(database: dict, source: dict) -> list[dict]:
                 cameras_allowed = (anchor and anchor.get("preferred_segment") == video.get("segment")
                                    and video_source_priority(video.get("channel")) == 0)
             else:
-                cameras_allowed = {video_source_priority(videos[v].get("channel"))
-                                   for v in (anchor_id, video_id) if v in videos} == {0, 1}
+                cameras = {video_source_priority(videos[v].get("channel"))
+                                   for v in (anchor_id, video_id) if v in videos}
+                cameras_allowed = len(cameras) == 2 and max(cameras) <= PLP
             if (not anchor or not cameras_allowed or anchor_id == video_id
                     or proof.get("reference_seconds") != anchor["timestamp_seconds"]
                     or aligned_goal_time(proof.get("windows") or []) != timestamp):
@@ -155,7 +156,7 @@ def validate(database: dict, source: dict) -> list[dict]:
             proof = row["author_timecode"]
             line = proof.get("line", "")
             if season_goals is not None:
-                valid = (video_source_priority(video.get("channel")) <= 1
+                valid = (video_source_priority(video.get("channel")) <= PLP
                          and identify_chapter(line, season_goals) == (key, timestamp))
             else:
                 valid = (video_source_priority(video.get("channel")) == 0
@@ -219,9 +220,10 @@ def preferred_goal_recordings(verified: list[dict]) -> list[dict]:
         primary.append(best)
     return primary
 
-def report(database: dict, verified: list[dict]) -> str:
+def report(database: dict, verified: list[dict], pending_reviews=()) -> str:
     proven = {goal_key(r) for r in verified}
     pending = []
+    notes = {goal_key(row): row["note"] for row in pending_reviews}
     for match in database["matches"]:
         if not (match.get("goal_protocol") or {}).get("verified") or not match.get("videos"):
             continue
@@ -233,10 +235,21 @@ def report(database: dict, verified: list[dict]) -> str:
         for goal in events(match):
             if goal_key(goal) in proven:
                 continue
+            eligible = [v for v in clips if covers(goal, {**v, "match_id": str(match["id"])})]
             links = " · ".join(f"[{v.get('segment') or 'Nagranie'}](https://www.youtube.com/watch?v={v['video_id']})"
-                               for v in clips)
+                               for v in eligible)
+            detail = notes.get(goal_key(goal), "")
+            minute = "brak w PLP" if goal["minute"] == "?" else goal["minute"] + "′"
             pending.append(f"| [PLP {match['id']}]({protocol['source_url']}) | "
-                           f"{goal['name']} | {goal['minute']}′ | {links} |")
+                           f"{goal['name']} | {minute} | {links or 'Brak nagrania tej połowy'} | {detail} |")
+
+    cup_goals = []
+    for video in database.get("videos", []):
+        for goal in video.get("cup_goals", []):
+            stamp = goal["timestamp_seconds"]
+            url = f"https://www.youtube.com/watch?v={video['id']}&t={stamp}s"
+            cup_goals.append(f"| [{video['title']}]({video['verification_source']}) | {goal['score']} | "
+                             f"{goal['scorer']} · {goal['minute']}′ | [YouTube {stamp} s]({url}) |")
 
     lines = [
         "# Bosch — kolejka potwierdzania momentów bramek w filmach YouTube",
@@ -260,10 +273,12 @@ def report(database: dict, verified: list[dict]) -> str:
             for r in verified
         ],
         "",
+        *(["## Bramki Superpucharu", "", "| Mecz | Wynik po golu | Strzelec | Nagranie |",
+           "|---|---|---|---|", *cup_goals, ""] if cup_goals else []),
         "## Gole oczekujące na weryfikację",
         "",
-        "| Mecz | Strzelec | Minuta PLP | Nagrania do weryfikacji |",
-        "|---|---|---|---|",
+        "| Mecz | Strzelec | Minuta PLP | Nagrania do weryfikacji | Ustalenie z przeglądu |",
+        "|---|---|---|---|---|",
         *pending,
         "",
         "Aby dodać bezpośredni link, zapisz w pliku data/video_goal_evidence.json",
@@ -282,7 +297,7 @@ def main() -> None:
     database = json.loads((ROOT / "docs/assets/data.json").read_text(encoding="utf-8"))
     payload = json.loads(FILE.read_text(encoding="utf-8"))
     verified = validate(database, payload)
-    text = report(database, verified)
+    text = report(database, verified, payload.get("pending_reviews", []))
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     if not REPORT.exists() or REPORT.read_text(encoding="utf-8") != text:
         REPORT.write_text(text, encoding="utf-8")

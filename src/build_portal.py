@@ -349,6 +349,12 @@ def main() -> None:
                 raise ValueError("Invalid manually reviewed video status")
             if status == "verified_cup" and not binding.get("verification_source", "").startswith("https://podlaskaliga.pl/wydarzenie/"):
                 raise ValueError("A cup recording requires an official fixture link")
+            if binding.get("cup_goals"):
+                stamps = [goal["timestamp_seconds"] for goal in binding["cup_goals"]]
+                if (status != "verified_cup" or stamps != sorted(set(stamps))
+                        or any(type(t) is not int or not 0 <= t < video_by_id[video_id]["length_seconds"] for t in stamps)):
+                    raise ValueError(f"Invalid cup goal timestamps for {video_id}")
+                video_by_id[video_id]["cup_goals"] = binding["cup_goals"]
             video_by_id[video_id]["status"] = status
             for key in ("review_reason", "reviewed_at", "review_category", "verification_source"):
                 if key in binding:

@@ -58,7 +58,7 @@ def video_metadata(video):
     stamp=iso_date(raw.get("upload_date"))
     if not stamp:raise ValueError("No exact YouTube publication date")
     result={"date":stamp,"date_source":"youtube_upload_date"}
-    if stamp >= "2026-12-03" and video_source_priority(video.get("channel")) <= 1:
+    if stamp >= "2026-12-03" and video_source_priority(video.get("channel")) <= PLP:
         lines = timecode_lines(raw.get("description"))
         if lines:
             result["goal_timecodes"] = lines
@@ -90,9 +90,14 @@ def norm(value):
     txt=unicodedata.normalize("NFD",unescape(str(value or "")).lower())
     return re.sub(r"[^a-z0-9]+"," ","".join(c for c in txt if unicodedata.category(c)!="Mn")).strip()
 
+MARTA, PIOTR, PLP, OTHER_CHANNEL = range(4)
+
+
 def video_source_priority(channel):
-    """Prefer Marta's match footage when multiple channels cover the same event."""
-    return {"marta wnuszynska": 0, norm("Podlaska Liga Piłkarska"): 1}.get(norm(channel), 2)
+    """Prefer Marta, then Piotr’s archive, then the official league broadcast."""
+    name = norm(str(channel or "").replace("ł", "l").replace("Ł", "L"))
+    return {"marta wnuszynska": MARTA, "piotr golabeski": PIOTR,
+            "podlaska liga pilkarska": PLP}.get(name, OTHER_CHANNEL)
 
 def score_in(title,match):
     pairs={(int(a),int(b)) for a,b in SCORE.findall(title)}
@@ -118,7 +123,7 @@ def match_video(video,matches):
 
     # PLP stream titles commonly contain just the two teams. Require an exact
     # fixture title and a publication close to kickoff for these scoreless titles.
-    if video_source_priority(video.get("channel")) == 1 and not SCORE.search(title):
+    if video_source_priority(video.get("channel")) == PLP and not SCORE.search(title):
         uploaded = iso_date(video.get("date"))
         if not uploaded:
             return None
@@ -207,7 +212,7 @@ def list_channel(source):
     command=["yt-dlp","--flat-playlist","--dump-single-json",
              "--no-warnings","--socket-timeout","12",url]
     recent = {}
-    if channel_id and video_source_priority(source["name"]) <= 1:
+    if channel_id and video_source_priority(source["name"]) <= PLP:
         try:
             recent = channel_feed(channel_id)
             print(f"Public YouTube feed: {len(recent)} recent {source['name']} uploads with publication metadata.")
@@ -223,7 +228,7 @@ def list_channel(source):
         entries=[]
     by_id={v.get("id"):v for v in entries}
     for vid, info in recent.items():
-        if video_source_priority(source["name"]) == 1 and vid not in by_id and info["date"] < "2026-12-03":
+        if video_source_priority(source["name"]) == PLP and vid not in by_id and info["date"] < "2026-12-03":
             continue
         by_id[vid]={**by_id.get(vid, {}), "id":vid, "title":info["title"], "upload_date":info["date"]}
         if info["date"] >= "2026-12-03":

@@ -111,6 +111,18 @@ const martaFirstIndex=fixtureVideos.findIndex(clip=>clip.video_id==="lW2UREEXQW0
 const plpIndex=fixtureVideos.findIndex(clip=>clip.video_id==="kVvQ0W43l9s");
 assert.ok(martaFirstIndex>=0 && plpIndex>martaFirstIndex);
 
+scope.bajaga = scope.database.matches.find(match => match.id === "8452");
+const historicalTable = vm.runInContext("goalMatchTable(bajaga)", scope);
+assert.match(historicalTable, /Moniuszko Adrian<\/a><\/td><td>1<\/td><td>Minuta niepodana w PLP/);
+
+const cupVideo = scope.database.videos.find(video => video.id === "Sglay1fT-00");
+scope.cupVideo = cupVideo;
+const cupLinks = vm.runInContext("videoReviewLabel(cupVideo)", scope);
+for (const goal of cupVideo.cup_goals) {
+    assert.ok(cupLinks.includes("watch?v=" + cupVideo.id + "&amp;t=" + goal.timestamp_seconds + "s"));
+    assert.ok(cupLinks.includes(goal.scorer));
+}
+
 const duplicateLinks=vm.runInContext(`
     DB.analysis.verified_goal_video_cues=[
         {side:"opponent",player_id:"8",match_id:"future",minute:"20",url:"https://www.youtube.com/watch?v=Marta000002&t=77s",

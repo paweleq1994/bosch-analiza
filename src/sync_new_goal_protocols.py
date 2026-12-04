@@ -11,8 +11,9 @@ from functools import lru_cache
 from html import unescape
 from pathlib import Path
 from indoor_goals import tracked_fixture
-from resolve_match_player_identities import fetch, verified_plp_url
+from resolve_match_player_identities import PlayerAnchorParser, fetch, verified_plp_url
 import re
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
@@ -68,6 +69,25 @@ def rival_profile(player_id):
     if str(profile.get("id")) != player_id or len(name.split()) < 2 or not verified_plp_url(url, "/zawodnik/"):
         raise ValueError(f"Unknown official opponent scorer ID {player_id}")
     return {"name": name, "profile_url": url}
+
+
+@lru_cache(maxsize=32)
+def event_player_names(source):
+    parser = PlayerAnchorParser()
+    parser.feed(fetch(source))
+    return parser.anchors
+
+
+def opponent_identity(player_id, source, get_rival):
+    try:
+        return get_rival(player_id)
+    except HTTPError as error:
+        if error.code not in {401, 403, 404}:
+            raise
+        names = {name for identifier, name in event_player_names(source) if identifier == player_id}
+        if len(names) != 1:
+            raise ValueError(f"Unknown opponent scorer ID {player_id} in {source}") from error
+        return {"name": names.pop(), "profile_url": source}
 
 
 def verified_protocol(match: dict, event: dict, profiles: dict, get_rival=rival_profile) -> dict:
@@ -159,10 +179,12 @@ def verified_protocol(match: dict, event: dict, profiles: dict, get_rival=rival_
             for count, times, group in ((goals_scored, minutes, rival_goals), (own_amount, own_minutes, rival_own)):
                 if not count:
                     continue
-                if count != len(times):
+                unknown = group is rival_goals and count == 1 and not times and match["ga"] == 1
+                if count != len(times) and not unknown:
                     raise ValueError(f"Missing official opponent goal minutes for {player_id}")
-                group.append({**get_rival(str(player_id)), "player_id": str(player_id), "minutes": times})
-    if tracked_fixture(match) and sum(len(r["minutes"]) for r in rival_goals) + own_goals_conceded != int(match["ga"]):
+                group.append({**opponent_identity(str(player_id), source, get_rival),
+                              **({"minute_uncertain": True} if unknown else {}), "player_id": str(player_id), "minutes": times})
+    if tracked_fixture(match) and sum(len(r["minutes"]) or int(r.get("minute_uncertain", False)) for r in rival_goals) + own_goals_conceded != int(match["ga"]):
         raise ValueError("Opponent scorers do not reconcile with the official result")
 
     if own_goals_conceded:
@@ -249,7 +271,7 @@ def extend(
                 if any(previous.get(k) != item[k] for k in ("score", "event_url", "opponent_own_goals", "bosch_own_goals")):
                     raise ValueError("New opponent details conflict with the saved protocol")
                 merged = dict(previous)
-                for field in ("opponent_scorers", "opponent_own_goal_scorers"):
+                for field in ("opponent_scorers", "opponent_own_goal_scorers", "bosch_own_goal_scorers"):
                     merged.setdefault(field, item[field])
                 retained[retained.index(previous)] = merged
                 by_id[match_id] = merged
@@ -282,8 +304,14 @@ def extend_own_goal_evidence(previous: dict, protocols: dict) -> dict:
             row = {"match_id": str(match["id"]), **scorer}
             key = (row["match_id"], row["player_id"])
             if key in indexed:
-                if indexed[key]["goals"] != row["goals"]:
+                saved = indexed[key]
+                if (saved["goals"] != row["goals"] or
+                        ("minutes" in saved and saved["minutes"] != row["minutes"])):
                     raise ValueError(f"Own-goal evidence conflicts with archive: {key}")
+                if "minutes" not in saved:
+                    updated = {**saved, "minutes": row["minutes"], "source_url": row["source_url"]}
+                    events[events.index(saved)] = updated
+                    indexed[key] = updated
                 continue
             indexed[key] = row
             events.append(row)
@@ -294,7 +322,15 @@ def main() -> None:
     league = json.loads((DATA / "league_updates.json").read_text(encoding="utf-8"))
     profiles = json.loads((DATA / "player_profile_map.json").read_text(encoding="utf-8"))
     archive = json.loads(INDEX.read_text(encoding="utf-8"))
-    merged, audit = extend(archive, league.get("matches") or [], profiles)
+    site = json.loads((ROOT / "docs/assets/data.json").read_text(encoding="utf-8"))
+    recorded_ids = {str(row["id"]) for row in site["matches"] if row.get("videos")}
+    uploads = json.loads((DATA / "video_updates.json").read_text(encoding="utf-8"))
+    for video in uploads["videos"]:
+        binding = uploads.get("manual_bindings", {}).get(video["id"], video)
+        if binding.get("match_id"):
+            recorded_ids.add(str(binding["match_id"]))
+    fixtures = [{**row, "videos": str(row["id"]) in recorded_ids} for row in league.get("matches") or []]
+    merged, audit = extend(archive, fixtures, profiles)
     own_path = DATA / "bosch_own_goal_evidence.json"
     own_evidence = json.loads(own_path.read_text(encoding="utf-8"))
     updated_own_evidence = extend_own_goal_evidence(own_evidence, merged)
