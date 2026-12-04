@@ -2723,7 +2723,35 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/kadlubowski-krzysztof/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Charytoniuk Karol",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/charytoniuk-karol/",
+          "player_id": "8975",
+          "minutes": [
+            "14"
+          ]
+        },
+        {
+          "name": "Piekunko Dawid Mariusz",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/piekunko-dawid-mariusz/",
+          "player_id": "10618",
+          "minutes": [
+            "24"
+          ]
+        },
+        {
+          "name": "Puchalski Dawid",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/puchalski-dawid/",
+          "player_id": "11955",
+          "minutes": [
+            "7",
+            "31"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "11798",
@@ -2752,7 +2780,35 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/karpinski-hubert/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Han Bartosz",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/han-bartosz/",
+          "player_id": "10344",
+          "minutes": [
+            "40"
+          ]
+        },
+        {
+          "name": "Panasewicz Aleksander",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/panasewicz-aleksander/",
+          "player_id": "9308",
+          "minutes": [
+            "21"
+          ]
+        },
+        {
+          "name": "Sakowski Damian",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/sakowski-damian/",
+          "player_id": "8625",
+          "minutes": [
+            "34",
+            "39"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "12011",
@@ -2782,7 +2838,9 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/malinowski-piotr/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "12026",
@@ -2847,7 +2905,19 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/nowicki-patryk/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Sawicki Szymon",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/sawicki-szymon-2/",
+          "player_id": "10877",
+          "minutes": [
+            "5",
+            "21"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "12014",
@@ -2898,7 +2968,9 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/moskal-pawel/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "12029",
@@ -2937,7 +3009,43 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/moskal-pawel/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Juszczyński Sebastian",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/juszczynski-sebastian/",
+          "player_id": "4431",
+          "minutes": [
+            "32"
+          ]
+        },
+        {
+          "name": "Łupiński Piotr",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/lupinski-piotr/",
+          "player_id": "10926",
+          "minutes": [
+            "28"
+          ]
+        },
+        {
+          "name": "Wołczacki Przemysław",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/wolczacki-przemyslaw/",
+          "player_id": "4440",
+          "minutes": [
+            "10",
+            "39"
+          ]
+        },
+        {
+          "name": "Zabokrzecki Hubert",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/zabokrzecki-hubert/",
+          "player_id": "10938",
+          "minutes": [
+            "27"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "12041",
@@ -2986,7 +3094,26 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/nowicki-patryk/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Margużewicz Mariusz",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/marguzewicz-mariusz/",
+          "player_id": "2031",
+          "minutes": [
+            "38"
+          ]
+        },
+        {
+          "name": "Orpik Kacper",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/orpik-kacper/",
+          "player_id": "10373",
+          "minutes": [
+            "11"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "12127",
@@ -3016,7 +3143,34 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/nowicki-patryk/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Daniłowicz Piotr",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/danilowicz-piotr/",
+          "player_id": "12268",
+          "minutes": [
+            "13"
+          ]
+        },
+        {
+          "name": "Rojek Sebastian",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/rojek-sebastian/",
+          "player_id": "11819",
+          "minutes": [
+            "21"
+          ]
+        },
+        {
+          "name": "Steckiewicz Michał",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/steckiewicz-michal/",
+          "player_id": "6742",
+          "minutes": [
+            "38"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "12132",
@@ -3055,7 +3209,42 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/malinowski-piotr/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Biełaga Krystian",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/bielaga-krystian/",
+          "player_id": "11903",
+          "minutes": [
+            "15"
+          ]
+        },
+        {
+          "name": "Pawluczuk Przemysław",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/pawluczuk-przemyslaw/",
+          "player_id": "10910",
+          "minutes": [
+            "26"
+          ]
+        },
+        {
+          "name": "Stachurski Kacper",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/stachurski-kacper/",
+          "player_id": "10915",
+          "minutes": [
+            "14"
+          ]
+        },
+        {
+          "name": "Stachurski Łukasz",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/stachurski-lukasz/",
+          "player_id": "10911",
+          "minutes": [
+            "2"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "12143",
@@ -3084,7 +3273,18 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/kadlubowski-krzysztof/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Olszewski Sebastian",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/olszewski-sebastian/",
+          "player_id": "11953",
+          "minutes": [
+            "33"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "12151",
@@ -3114,7 +3314,27 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/kuzma-piotr/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Andrzejewski Kamil",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/andrzejewski-kamil/",
+          "player_id": "10346",
+          "minutes": [
+            "32",
+            "33"
+          ]
+        },
+        {
+          "name": "Bieliavskyj Sergii",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/bieliavskyj-sergii/",
+          "player_id": "12246",
+          "minutes": [
+            "20"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "12153",
@@ -3153,7 +3373,27 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/pietruczuk-pawel/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Drozdowski Krystian",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/drozdowski-krystian/",
+          "player_id": "10882",
+          "minutes": [
+            "21"
+          ]
+        },
+        {
+          "name": "Halicki Radosław",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/halicki-radoslaw/",
+          "player_id": "11917",
+          "minutes": [
+            "25",
+            "39"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "12165",
@@ -3182,7 +3422,9 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/kamil-kakarenko/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "12169",
@@ -3211,7 +3453,27 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/mironiuk-zbigniew/"
         }
       ],
-      "administrative_goals": 0
+      "administrative_goals": 0,
+      "opponent_scorers": [
+        {
+          "name": "Mackiewicz Karol",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/mackiewicz-karol/",
+          "player_id": "12242",
+          "minutes": [
+            "11",
+            "34"
+          ]
+        },
+        {
+          "name": "Nazar Tomasz",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/nazar-tomasz/",
+          "player_id": "8519",
+          "minutes": [
+            "16"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": []
     },
     {
       "id": "12562",

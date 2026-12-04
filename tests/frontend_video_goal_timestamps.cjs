@@ -66,7 +66,8 @@ const allClips=vm.runInContext('verifiedGoalVideos(DB.matches)',scope);
 assert.ok(allClips.includes("Komentarz gola — napisy automatyczne"));
 assert.ok(allClips.includes("Obejrzana akcja"));
 
-for(const id of ["13920","13935","13969"]){
+const reviewedOrlik2025 = ["11793", "11798", "12011", "12014", "12026", "12029", "12041"];
+for(const id of [...reviewedOrlik2025, "13920", "13935", "13969"]){
     const fixture=scope.database.matches.find(match=>match.id===id);
     const cues=scope.database.analysis.verified_goal_video_cues.filter(cue=>cue.match_id===id);
     assert.equal(cues.filter(cue=>cue.side==="bosch").length,fixture.gf);
