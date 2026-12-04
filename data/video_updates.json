@@ -51,6 +51,177 @@
       "date_source": "youtube_upload_date"
     },
     {
+      "id": "66-xHXFSMto",
+      "title": "Bosch Tech Car Service - Vesta - I połowa (1:0)",
+      "url": "https://www.youtube.com/watch?v=66-xHXFSMto",
+      "date": "2023-09-17",
+      "channel": "Piotr Gołabeski",
+      "segment": "I połowa",
+      "match_id": "8437",
+      "status": "matched_archive"
+    },
+    {
+      "id": "g-wUv6q9g-E",
+      "title": "Bosch Tech Car Service - Ramis - II połowa (3:0)",
+      "url": "https://www.youtube.com/watch?v=g-wUv6q9g-E",
+      "date": "2023-09-23",
+      "channel": "Piotr Gołabeski",
+      "segment": "II połowa",
+      "match_id": "8438",
+      "status": "matched_archive"
+    },
+    {
+      "id": "klfQxOQhk6k",
+      "title": "Bosch Tech Car Service - Ramis - I połowa (1:0)",
+      "url": "https://www.youtube.com/watch?v=klfQxOQhk6k",
+      "date": "2023-09-23",
+      "channel": "Piotr Gołabeski",
+      "segment": "I połowa",
+      "match_id": "8438",
+      "status": "matched_archive"
+    },
+    {
+      "id": "CxOVXkWO5po",
+      "title": "Bosch Tech Car Service - Bajaga - I połowa (2:1)",
+      "url": "https://www.youtube.com/watch?v=CxOVXkWO5po",
+      "date": "2023-10-01",
+      "channel": "Piotr Gołabeski",
+      "segment": "I połowa",
+      "match_id": "8452",
+      "status": "matched_archive"
+    },
+    {
+      "id": "xWO9MLKJMXg",
+      "title": "Bosch Service Tech Car - Bajaga - II połowa (5:1)",
+      "url": "https://www.youtube.com/watch?v=xWO9MLKJMXg",
+      "date": "2023-10-01",
+      "channel": "Piotr Gołabeski",
+      "segment": "II połowa",
+      "match_id": "8452",
+      "status": "matched_archive"
+    },
+    {
+      "id": "HzJC0DhBhTs",
+      "title": "Bosch Tech Car Service - Progress - I połowa (2:0)",
+      "url": "https://www.youtube.com/watch?v=HzJC0DhBhTs",
+      "date": "2023-10-07",
+      "channel": "Piotr Gołabeski",
+      "segment": "I połowa",
+      "match_id": "8455",
+      "status": "matched_archive"
+    },
+    {
+      "id": "OV8wO2RDQW4",
+      "title": "Bosch Tech Car Service - Progress - 3cia kwarta (jakieś 3-4:0)",
+      "url": "https://www.youtube.com/watch?v=OV8wO2RDQW4",
+      "date": "2023-10-07",
+      "channel": "Piotr Gołabeski",
+      "segment": "III segment",
+      "match_id": "8455",
+      "status": "matched_archive"
+    },
+    {
+      "id": "hkXg02Uo1QE",
+      "title": "Bosch Tech Car Service - Progress - 4ta kwarta (5 zerko normalnie byku)",
+      "url": "https://www.youtube.com/watch?v=hkXg02Uo1QE",
+      "date": "2023-10-07",
+      "channel": "Piotr Gołabeski",
+      "segment": "IV segment",
+      "match_id": "8455",
+      "status": "matched_archive"
+    },
+    {
+      "id": "1AObhyvfoq8",
+      "title": "Bosch Tech Car Service vs Unibep - I połowa (0:0)",
+      "url": "https://www.youtube.com/watch?v=1AObhyvfoq8",
+      "date": "2023-10-21",
+      "channel": "Piotr Gołabeski",
+      "segment": "I połowa",
+      "match_id": "8472",
+      "status": "matched_archive"
+    },
+    {
+      "id": "XMZANMMtBgs",
+      "title": "Bosch Tech Car Service vs Unibep - II połowa (2:1)",
+      "url": "https://www.youtube.com/watch?v=XMZANMMtBgs",
+      "date": "2023-10-21",
+      "channel": "Piotr Gołabeski",
+      "segment": "II połowa",
+      "match_id": "8472",
+      "status": "matched_archive"
+    },
+    {
+      "id": "4jC6z9ZjOWc",
+      "title": "Bosch Tech Car Service - Waleczne Orły - I połowa (0:0)",
+      "url": "https://www.youtube.com/watch?v=4jC6z9ZjOWc",
+      "date": "2023-10-28",
+      "channel": "Piotr Gołabeski",
+      "segment": "I połowa",
+      "match_id": "8467",
+      "status": "matched_archive"
+    },
+    {
+      "id": "L9f3bBLjZsI",
+      "title": "Bosch Tech Car Service - Waleczne Orły - II połowa (1:2)",
+      "url": "https://www.youtube.com/watch?v=L9f3bBLjZsI",
+      "date": "2023-10-28",
+      "channel": "Piotr Gołabeski",
+      "segment": "II połowa",
+      "match_id": "8467",
+      "status": "matched_archive"
+    },
+    {
+      "id": "2TgTJHeWd4o",
+      "title": "Bosch Tech Car Service - Krokus",
+      "url": "https://www.youtube.com/watch?v=2TgTJHeWd4o",
+      "date": "2023-10-29",
+      "channel": "Piotr Gołabeski",
+      "segment": "",
+      "match_id": null,
+      "status": "needs_review",
+      "review_reason": "Użytkownik wskazał 19.10.2026 prawdopodobny Superpuchar lub inny turniej PLP. Rozpoznanie nie jest pewne; brak potwierdzonej nazwy rozgrywek, daty meczu i protokołu. Materiał zachowany do identyfikacji poza meczami ligowymi.",
+      "reviewed_at": "2026-10-19",
+      "review_category": "possible_plp_tournament",
+      "verification_source": [
+        "data/source-evidence/user-video-classification-20261019.json",
+        "https://www.youtube.com/watch?v=2TgTJHeWd4o"
+      ]
+    },
+    {
+      "id": "ip4f5qE7-Cs",
+      "title": "Bosch Tech Car Service - Rambo",
+      "url": "https://www.youtube.com/watch?v=ip4f5qE7-Cs",
+      "date": "2023-10-29",
+      "channel": "Piotr Gołabeski",
+      "segment": "",
+      "match_id": null,
+      "status": "needs_review",
+      "review_reason": "Użytkownik wskazał 19.10.2026 prawdopodobny Superpuchar lub inny turniej PLP. Rozpoznanie nie jest pewne; brak potwierdzonej nazwy rozgrywek, daty meczu i protokołu. Materiał zachowany do identyfikacji poza meczami ligowymi.",
+      "reviewed_at": "2026-10-19",
+      "review_category": "possible_plp_tournament",
+      "verification_source": [
+        "data/source-evidence/user-video-classification-20261019.json",
+        "https://www.youtube.com/watch?v=ip4f5qE7-Cs"
+      ]
+    },
+    {
+      "id": "o4tWJ0ngczs",
+      "title": "Bosch Tech Car Service - Prestige",
+      "url": "https://www.youtube.com/watch?v=o4tWJ0ngczs",
+      "date": "2023-10-29",
+      "channel": "Piotr Gołabeski",
+      "segment": "",
+      "match_id": null,
+      "status": "needs_review",
+      "review_reason": "Użytkownik wskazał 19.10.2026 prawdopodobny Superpuchar lub inny turniej PLP. Rozpoznanie nie jest pewne; brak potwierdzonej nazwy rozgrywek, daty meczu i protokołu. Materiał zachowany do identyfikacji poza meczami ligowymi.",
+      "reviewed_at": "2026-10-19",
+      "review_category": "possible_plp_tournament",
+      "verification_source": [
+        "data/source-evidence/user-video-classification-20261019.json",
+        "https://www.youtube.com/watch?v=o4tWJ0ngczs"
+      ]
+    },
+    {
       "id": "PWnZ2yifLNI",
       "title": "ZPS BIAFORM SA VS BOSCH SERVICE TECH-CAR | ORLIK 2023 - 2. KOLEJKA | WHITE BEAR COFFEE GAME",
       "url": "https://www.youtube.com/watch?v=PWnZ2yifLNI",
