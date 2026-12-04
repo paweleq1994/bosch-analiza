@@ -37,12 +37,15 @@ function goalMinutes(scorer,matchId,side="bosch"){
         return side==="opponent"&&matchId!=null?verifiedVideoMinuteLink(scorer.player_id,matchId,"?",side):"Minuta nieczytelna w PLP";
     }
 
+    if(!scorer.minutes.length)return "—";
     const occurrences=new Map();
-    return scorer.minutes.length?scorer.minutes.map(minute=>{
+    const minutes=scorer.minutes.map(minute=>{
         const count=(occurrences.get(String(minute))||0)+1;
         occurrences.set(String(minute),count);
         return matchId==null?e(minute)+"′":verifiedVideoMinuteLink(scorer.player_id,matchId,minute,side,count);
-    }).join(", "):"—";
+    });
+    if(minutes.length===1)return minutes[0];
+    return '<div class="goal-minutes">'+minutes.join('<span class="goal-minute-separator">, </span>')+'</div>';
 }
 
 function goalScorerLinks(match,maximum=0){
@@ -81,7 +84,7 @@ function goalMatchTable(match){
     const minutes=protocol.minute_uncertainties?'<div class="notice">Jedno oznaczenie gola PLP nie ma czytelnej minuty. Nazwisko strzelca pozostaje potwierdzone.</div>':"";
 
     const videoHelp=(DB.analysis?.verified_goal_video_cues||[]).some(cue=>same(cue.match_id,match.id))
-        ? '<p class="small">Minuty pochodzą z protokołu PLP. Link ▶ YouTube otwiera sprawdzony fragment nagrania; czas filmu może różnić się od minuty meczu.</p>' : "";
+        ? '<p class="small">Minuty pochodzą z protokołu PLP. Nagranie otwiera się na YouTube przy danej bramce. Czas filmu może różnić się od minuty meczu.</p>' : "";
     const opponents=protocol.opponent_scorers||[];
     const conceded=opponents.length?'<h3>Bramki stracone · '+e(match.opponent)+'</h3>'+
         table(["Strzelec","Gole","Minuta meczu / nagranie"],opponents.map(scorer=>[
@@ -463,9 +466,22 @@ function verifiedVideoMinuteLink(playerId,matchId,minute,side="bosch",occurrence
 function videoCueLink(cue){
     const commentary=cue.verification_source==="broadcast_commentary_captions";
     const title=cue.verification_source==="official_youtube_chapter"?"Znacznik w opisie filmu":cue.verification_source==="matched_recording_audio"?"Moment akcji dopasowany po dźwięku":commentary?"Komentarz gola w oficjalnej transmisji — napisy automatyczne":"Potwierdzony moment akcji bramkowej";
-    const primary='<a target="_blank" rel="noopener noreferrer" href="'+e(cue.url)+'" title="'+title+(cue.channel?" · "+e(cue.channel):"")+'">'+(cue.minute==="?"?"Minuta niepodana w PLP":e(cue.minute)+"′")+" ▶ YouTube"+(commentary?" — komentarz":"")+"</a>";
-    const backups=(cue.fallbacks||[]).map(clip=>'<small> (<a target="_blank" rel="noopener noreferrer" href="'+e(clip.url)+'">Zapasowe nagranie · '+e(clip.channel||"YouTube")+'</a>)</small>');
-    return primary+backups.join("");
+    const minute=cue.minute==="?"?"Minuta niepodana w PLP":cue.minute+"′";
+    const target=' target="_blank" rel="noopener noreferrer"';
+    const primaryAttrs=target+' href="'+e(cue.url)+'" title="'+e([title,cue.channel].filter(Boolean).join(" · "))+'"';
+    if(!cue.fallbacks?.length){
+        return '<a'+primaryAttrs+'>'+e(minute)+" ▶ YouTube"+(commentary?" — komentarz":"")+"</a>";
+    }
+
+    const action=commentary?"Główne nagranie — komentarz":"Główne nagranie";
+    const channel=cue.channel?'<span class="recording-channel">'+e(cue.channel)+'</span>':"";
+    const backups=cue.fallbacks.map(clip=>{
+        const source=clip.channel||"YouTube";
+        return '<a'+target+' href="'+e(clip.url)+'" aria-label="'+e(minute+" · Zapasowe nagranie · "+source)+'">'+e(source)+' ↗</a>';
+    });
+    return '<div class="goal-recording"><strong class="recording-minute">'+e(minute)+'</strong><div>'+
+        '<div class="recording-header"><a class="recording-primary"'+primaryAttrs+' aria-label="'+e([minute,action,cue.channel].filter(Boolean).join(" · "))+'"><span aria-hidden="true">▶</span> '+action+'</a>'+channel+'</div>'+
+        '<details class="recording-backups"><summary>'+(backups.length===1?"Zapasowe nagranie":"Zapasowe nagrania ("+backups.length+")")+'</summary>'+backups.join("")+'</details></div></div>';
 }
 function playerDetail(id){
     const player=DB.players.find(candidate=>same(candidate.id,id)||(candidate.aliases||[]).some(alias=>same(alias,id)));

@@ -23,3 +23,27 @@ th[aria-sort="ascending"] .table-sort-indicator,th[aria-sort="descending"] .tabl
 a.video-thumb{color:var(--text);border:1px solid transparent}
 a.video-thumb:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
 a.video-thumb:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.goal-minutes{display:inline}
+.goal-minutes:has(.goal-recording){display:grid;gap:12px}
+.goal-minutes:has(.goal-recording)>.goal-minute-separator{display:none}
+.goal-minutes>.goal-recording~.goal-recording{padding-top:12px;border-top:1px solid var(--border)}
+.goal-recording{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:10px}
+.recording-minute{font-variant-numeric:tabular-nums}
+.recording-header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.recording-primary{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:var(--accent);color:var(--bg);font-size:.875rem;font-weight:700}
+.recording-primary:hover{text-decoration:underline}
+.recording-channel,.recording-backups{font-size:.85rem;color:var(--muted)}
+.recording-backups{margin-top:4px}
+.recording-backups summary{width:fit-content;padding:3px 0;cursor:pointer}
+.recording-backups summary:hover{text-decoration:underline}
+.recording-backups a{display:block;width:fit-content;padding:4px 0;text-decoration:underline}
+.goal-recording :is(a,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:600px){
+    .table:has(.goal-recording):not(:has(th:nth-child(5))){
+        min-width:100%;
+        & :is(th,td){padding:8px}
+        & th,& .table-sort-button{white-space:normal}
+    }
+    .goal-recording{gap:6px}
+}
