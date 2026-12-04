@@ -18,7 +18,7 @@ import numpy as np
 
 from collections import defaultdict
 
-from indoor_goals import covers, events, goal_identity, goal_key, tracked_hall
+from indoor_goals import covers, events, goal_identity, goal_key, tracked_fixture
 from goal_upload_review import delayed_fixture, requested_halves
 from sync_videos import channel_feed, video_source_priority
 from video_goal_evidence import (
@@ -151,7 +151,7 @@ def sync(database: dict, source: dict, channel_ids: dict, features, feed=None) -
             if cue:
                 added.append(cue)
                 break
-    sync_indoor(database, entries, added, channel_ids, features, feed)
+    sync_fixture_goals(database, entries, added, channel_ids, features, feed)
     return added
 
 
@@ -174,7 +174,7 @@ def audio_cue(ref, reference, target, ids, features):
                                 "reference_seconds": ref["timestamp_seconds"], "windows": windows}}
 
 
-def sync_indoor(database, entries, added, ids, features, feed):
+def sync_fixture_goals(database, entries, added, ids, features, feed):
     videos = {v["id"]: v for v in database["videos"]}
     by_match = defaultdict(list)
     for video in videos.values():
@@ -186,8 +186,8 @@ def sync_indoor(database, entries, added, ids, features, feed):
         by_goal[goal_key(cue)].append(cue)
         occupied.add((cue["video_id"], cue["timestamp_seconds"]))
 
-    watched = [m for m in database["matches"] if tracked_hall(m)]
-    print(f"Indoor goal sync: {len(watched)} fixtures from 2026-12-03.")
+    watched = [m for m in database["matches"] if tracked_fixture(m)]
+    print(f"Goal sync: {len(watched)} fixtures (Orlik 2026 and subsequent indoor matches).")
     # Rotate the first fixture so delayed matches also receive download time.
     start = int(datetime.now(timezone.utc).timestamp() // 3600) % max(1, len(watched))
     for match in watched[start:] + watched[:start]:
@@ -265,7 +265,7 @@ def reviewed_time(database, source, value, reviewer, bindings=None):
         match = next((m for m in database["matches"] if str(m["id"]) == video.get("match_id")), {})
         late = delayed_fixture(video, database) if not match else None
         match = match or late or {}
-        if not (reviewer and tracked_hall(match) and video_source_priority(video.get("channel")) <= 1
+        if not (reviewer and tracked_fixture(match) and video_source_priority(video.get("channel")) <= 1
                 and re.fullmatch(r"\d{1,3}:[0-5]\d", clock) and instance.isdigit()):
             raise ValueError("Invalid reviewed recording or playback time")
         key = (str(match["id"]), {"bosch": "bosch", "rywal": "opponent"}.get(side.lower()),

@@ -8,7 +8,7 @@ import math
 import re
 from statistics import median
 
-from indoor_goals import covers, events, goal_key, tracked_hall
+from indoor_goals import covers, events, goal_key, tracked_fixture
 from sync_videos import video_source_priority
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,7 +77,7 @@ def validate(database: dict, source: dict) -> list[dict]:
         (goal_key(r), r["video_id"]): r
         for r in source_entries if r.get("verification_source") in {"observed_video_frame", "official_youtube_chapter"}
     }
-    protocol_events = {mid: events(m) for mid,m in matches.items() if tracked_hall(m)}
+    protocol_events = {mid: events(m) for mid,m in matches.items() if tracked_fixture(m)}
     verified = []
     keys = set()
     playback_times = set()

@@ -254,6 +254,8 @@ def enrich_from_protocols(
             "verified": True,
             "minute_uncertainties": unreadable_count,
         }
+        if record.get("conceded_attribution_note"):
+            match["goal_protocol"]["conceded_attribution_note"] = record["conceded_attribution_note"]
         if "opponent_scorers" in record:
             opposing = record["opponent_scorers"]
             for scorer in opposing:

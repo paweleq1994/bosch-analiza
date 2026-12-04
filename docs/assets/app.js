@@ -73,7 +73,7 @@ function goalMatchTable(match){
     ]);
     const own=protocol.own_goals?'<div class="notice">Gole samobójcze rywali: <strong>'+e(protocol.own_goals)+'</strong>. '+(protocol.opponent_own_goal_scorers||[]).map(s=>e(s.name)+" ("+goalMinutes(s,match.id)+")").join(", ")+'</div>':"";
     const ownConceded=protocol.own_goals_conceded_scorers?.length
-        ? '<div class="notice">Samobóje zawodników Boscha na korzyść rywali: '+
+        ? '<div class="notice">'+(protocol.conceded_attribution_note?e(protocol.conceded_attribution_note)+' Nagranie przy wpisie PLP dla zawodnika Boscha: ':"Samobóje zawodników Boscha na korzyść rywali: ")+
             protocol.own_goals_conceded_scorers.map(item=>href("player/"+encodeURIComponent(item.player_id),item.name)+(item.minutes?.length?" ("+goalMinutes(item,match.id,"opponent")+")":"")).join(", ")+
             '</div>'
         : "";

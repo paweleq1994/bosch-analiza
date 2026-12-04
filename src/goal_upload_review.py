@@ -3,7 +3,7 @@ import json
 import re
 import subprocess
 
-from indoor_goals import covers, events, goal_key, tracked_hall
+from indoor_goals import covers, events, goal_key, tracked_fixture
 from sync_videos import norm, video_source_priority
 from video_goal_evidence import FILE, ROOT, VID, validate
 
@@ -34,7 +34,7 @@ def delayed_fixture(video, database):
     ids = {v["match_id"] for v in database["videos"] if v.get("match_id") and v.get("segment") == sibling
            and video_source_priority(v.get("channel")) == 0 and half_title(v["title"]) == title}
     if len(ids) == 1:
-        return next((m for m in database["matches"] if str(m["id"]) in ids and tracked_hall(m)
+        return next((m for m in database["matches"] if str(m["id"]) in ids and tracked_fixture(m)
                      and m["date"] <= video.get("date", "")), None)
     return None
 
@@ -78,11 +78,11 @@ def update_reviews(database, source, issue=gh):
             issue("create", "--title", title, "--body", body)
 
 
-    update_indoor_reviews(database, cues, issue)
+    update_fixture_reviews(database, cues, issue)
 
 
-def update_indoor_reviews(database, cues, issue):
-    watched = [m for m in database["matches"] if tracked_hall(m)]
+def update_fixture_reviews(database, cues, issue):
+    watched = [m for m in database["matches"] if tracked_fixture(m)]
     if not watched:
         return
     by_id = {v["id"]: v for v in database["videos"] if video_source_priority(v.get("channel")) <= 1}
@@ -97,11 +97,12 @@ def update_indoor_reviews(database, cues, issue):
     watched = [m for m in watched if recordings.get(str(m["id"]))]
     if not watched:
         return
-    issues = json.loads(issue("list", "--state", "all", "--search", '"Bramki hali" in:title',
+    issues = json.loads(issue("list", "--state", "all", "--search", '"Bramki" in:title',
                               "--json", "number,title,body,state,author", "--limit", "1000"))
     for m in watched:
         mid = str(m["id"])
-        marker = f"<!-- bosch-indoor-goals:{mid} -->"
+        orlik = m.get("sid") == "orlik-2026"
+        marker = f"<!-- bosch-{'orlik' if orlik else 'indoor'}-goals:{mid} -->"
         item = next((i for i in issues if marker in i["body"]
                      and i["author"]["login"] in {"github-actions[bot]", "app/github-actions"}), None)
         goals = events(m)
@@ -124,7 +125,7 @@ def update_indoor_reviews(database, cues, issue):
             if item and item["state"] == "OPEN":
                 issue("close", str(item["number"]), "--comment", "Wszystkie gole z dostępnych nagrań mają potwierdzony czas.")
             continue
-        title = f"Bramki hali · Bosch – {m['opponent']} · {m['date']}"
+        title = f"Bramki {'Orlika 2026' if orlik else 'hali'} · Bosch – {m['opponent']} · {m['date']}"
         body = (f"{marker}\n\n[Protokół PLP]({m['event_link']})\n\n"
                 "Po obejrzeniu akcji wpisz czas odtwarzacza w miejsce MM:SS. Skopiuj wpis do "
                 "**Actions → Bosch data sync → Run workflow**. Kilka wpisów można oddzielić średnikiem.\n\n"

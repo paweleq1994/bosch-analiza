@@ -28,7 +28,11 @@
     {
       "match_id": "orlik26-4",
       "player_id": "1960",
-      "goals": 1
+      "goals": 1,
+      "minutes": [
+        "39"
+      ],
+      "source_url": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-zachodzacy-mistrzowie/"
     }
   ]
 }

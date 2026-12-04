@@ -8,7 +8,7 @@ from __future__ import annotations
 from datetime import date
 from concurrent.futures import ThreadPoolExecutor
 from html import unescape
-from indoor_goals import tracked_hall
+from indoor_goals import tracked_fixture
 from urllib.request import urlopen
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -126,7 +126,7 @@ def match_video(video,matches):
             parts = re.split(r"\s+vs?\.?\s+", label, flags=re.I)
             return sorted(map(norm, parts)) if len(parts) == 2 else []
         names = teams(title)
-        candidates = [m for m in matches if tracked_hall(m) and names and names == teams(m.get("match", ""))
+        candidates = [m for m in matches if tracked_fixture(m) and names and names == teams(m.get("match", ""))
                       and abs((date.fromisoformat(uploaded) - date.fromisoformat(m["date"])).days) <= 1]
         return str(candidates[0]["id"]) if len(candidates) == 1 else None
 

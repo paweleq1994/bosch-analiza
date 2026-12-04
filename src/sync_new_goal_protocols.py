@@ -10,7 +10,7 @@ import json
 from functools import lru_cache
 from html import unescape
 from pathlib import Path
-from indoor_goals import tracked_hall
+from indoor_goals import tracked_fixture
 from resolve_match_player_identities import fetch, verified_plp_url
 import re
 from urllib.parse import urlsplit
@@ -154,7 +154,7 @@ def verified_protocol(match: dict, event: dict, profiles: dict, get_rival=rival_
             continue
         own_amount, own_minutes = parse_goals(entry.get("samobje"))
         own_goals += own_amount
-        if tracked_hall(match):
+        if tracked_fixture(match):
             goals_scored, minutes = parse_goals(entry.get("goals"))
             for count, times, group in ((goals_scored, minutes, rival_goals), (own_amount, own_minutes, rival_own)):
                 if not count:
@@ -162,7 +162,7 @@ def verified_protocol(match: dict, event: dict, profiles: dict, get_rival=rival_
                 if count != len(times):
                     raise ValueError(f"Missing official opponent goal minutes for {player_id}")
                 group.append({**get_rival(str(player_id)), "player_id": str(player_id), "minutes": times})
-    if tracked_hall(match) and sum(len(r["minutes"]) for r in rival_goals) + own_goals_conceded != int(match["ga"]):
+    if tracked_fixture(match) and sum(len(r["minutes"]) for r in rival_goals) + own_goals_conceded != int(match["ga"]):
         raise ValueError("Opponent scorers do not reconcile with the official result")
 
     if own_goals_conceded:
@@ -197,7 +197,7 @@ def verified_protocol(match: dict, event: dict, profiles: dict, get_rival=rival_
         "unreadable_goal_markers": 0,
         "unreadable_goal_marker_players": [],
         "scorers": scorers,
-        **({"opponent_scorers": rival_goals, "opponent_own_goal_scorers": rival_own} if tracked_hall(match) else {}),
+        **({"opponent_scorers": rival_goals, "opponent_own_goal_scorers": rival_own} if tracked_fixture(match) else {}),
         "administrative_goals": 0,
         "audit_origin": "plp_event_api_verified",
     }
@@ -222,7 +222,7 @@ def extend(
     for match in sorted(fixtures, key=lambda item: (item["date"], str(item["id"]))):
         match_id = str(match["id"])
         previous = by_id.get(match_id)
-        if previous is not None and (not tracked_hall(match) or previous.get("administrative_goals")
+        if previous is not None and (not tracked_fixture(match) or previous.get("administrative_goals")
                                      or ("opponent_scorers" in previous and
                                          (not previous.get("opponent_own_goals") or "opponent_own_goal_scorers" in previous))):
             continue
