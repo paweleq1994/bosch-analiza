@@ -14127,73 +14127,73 @@
     {
       "url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
       "season": "Hala 2026/27",
-      "sha256": "beae85e35082d59eb272bcfaa9abb676820902e6f50971fc4d1f3067c8c18055",
+      "sha256": "7468237664536fd4fa41ce0beab4bf65aaa8e024ab1d5605f3e12a62e0b6d426",
       "rows": 87
     },
     {
       "url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-2-liga/",
       "season": "Hala 2026/27",
-      "sha256": "1050797e3c8a6b22f83bf49750c60207a96d4313fdef20f6d443cff7fe0c32ba",
+      "sha256": "b2f07f64bdcd78f563a1bea55e4f0b1298c0dd01ce2092609360e0fcfa3abd1c",
       "rows": 80
     },
     {
       "url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-i-liga/",
       "season": "Orlik 2026",
-      "sha256": "8e5b5d5cf521be38127979c311f3521f4abc48735c0cf636c447598b889c9e1f",
+      "sha256": "60c88f9a4f6dc0f0bd3bd556416a01062e5e34d97a021f9cd6fb2ad21b16adfa",
       "rows": 260
     },
     {
       "url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-ii-liga/",
       "season": "Orlik 2026",
-      "sha256": "ae574f710851be2222fedb8c14949a9ebde4c62d404984a7f49a884083c190a1",
+      "sha256": "cfc8d4fb71069d0fd595bc55e41176800cf7aed95b793b7055808716d5518d6f",
       "rows": 238
     },
     {
       "url": "https://podlaskaliga.pl/lista/hala25-26-indywidualne-i-liga/",
       "season": "Hala 2025/26",
-      "sha256": "38ff55d184d73372d70f1c42f9383e1409e39ee7b8cab04cb272ea48b93f04e3",
+      "sha256": "1584d985f3025ae0bdf575f14763915f042a2029546a3a7b0ece262b0239742b",
       "rows": 208
     },
     {
       "url": "https://podlaskaliga.pl/lista/hala25-26-indywidualne-ii-liga/",
       "season": "Hala 2025/26",
-      "sha256": "f2d428d16656aee040def48a6fee77bcabd150e958e84349c2c1c2cd730ddad8",
+      "sha256": "0e776b81f21fb911c592a7c073cf1779ff6e14425a73dd4b3a9a9e4db13de991",
       "rows": 227
     },
     {
       "url": "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/",
       "season": "Hala 2026/27",
-      "sha256": "28f9791625bf4a544343cb50589b2090760b7459a6d5f116484dab7bba8dc896",
+      "sha256": "2a5fd49f67d58e6f05e086c4baeea0880c521d6b864361db2b15509ca366b739",
       "rows": 23
     },
     {
       "url": "https://podlaskaliga.pl/lista/hala26-27-gk-2-liga/",
       "season": "Hala 2026/27",
-      "sha256": "96173cae9e63fe127afef03a90401e857b0b1846c3014a2cbe35872ae69c2ffe",
+      "sha256": "687bc613787ef53341835583793ec2996707bd7bf8834d9032bb5a4f42fbc253",
       "rows": 17
     },
     {
       "url": "https://podlaskaliga.pl/lista/orlik25-gk-i-liga-2/",
       "season": "Orlik 2026",
-      "sha256": "fdd892e0edc115eb92244fe30f8040468c3cdc381d565c64d2c06ab2da73c09d",
+      "sha256": "de10570d7f0b082260f96ea198b514c1e87453e2006519d2a792f7140b2b8fee",
       "rows": 36
     },
     {
       "url": "https://podlaskaliga.pl/lista/orlik26-gk-ii-liga/",
       "season": "Orlik 2026",
-      "sha256": "a2ad330f387cd1e61622be865fcbe026a7babfba1bae3d99c9287cd02cc53223",
+      "sha256": "2d5e3dcff33eae343b343906d24ac8078561f5f2b9d3d7d88da27876a7449b11",
       "rows": 24
     },
     {
       "url": "https://podlaskaliga.pl/lista/hala25-26-gk-i-liga/",
       "season": "Hala 2025/26",
-      "sha256": "3191529b794daa06cd614e91f364339c832bb4b6679d3a9414e83baeedadeee5",
+      "sha256": "dc8a28ddeb4d59baf55bff0d9c865c431fbd423821348d7444b2d0e510bdfc8b",
       "rows": 30
     },
     {
       "url": "https://podlaskaliga.pl/lista/hala25-26-gk-ii-liga/",
       "season": "Hala 2025/26",
-      "sha256": "00cc5824683e12d763cd2e201d713b635b6dd9dc47e832d339b7e824c685b663",
+      "sha256": "830cbd14b4dd1fd0ee64f896268683541ee02d9e277c1c0bc1f0e97092081bf8",
       "rows": 33
     }
   ],
@@ -20455,17 +20455,17 @@
   "_all_time_sources": [
     {
       "url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-      "sha256": "752fd393d041e6bbb5c771f9ca092423e7da326809908480c344c640eb1a9d98",
+      "sha256": "c56e1aac9380d2e7685b7553b89e8c140dd3f94d13670d5d667d42b5bc8424e0",
       "rows": 1229,
       "matched_players": 704
     },
     {
       "url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-      "sha256": "18ec57a06f770326c627e277144b977b2603eb51ecb23355bf702ffc9504e682",
+      "sha256": "1175d96dc243a98e7054dc2b8221a07e79116d87e6d0b80c6adaa33f68d3d4f9",
       "rows": 122,
       "matched_players": 88
     }
   ],
   "_schema": 4,
-  "_checked_on": "2026-12-03"
+  "_checked_on": "2026-12-10"
 }
