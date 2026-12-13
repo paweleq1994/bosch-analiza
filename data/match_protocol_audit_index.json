@@ -5567,6 +5567,60 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/dudko-jakub/"
         }
       ]
+    },
+    {
+      "id": "13972",
+      "sid": "150",
+      "date": "2026-12-13",
+      "opponent": "WIARA PIASTA II",
+      "event_url": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/",
+      "score": "3:2",
+      "official_team_goals": 3,
+      "page_status": "ok",
+      "protocol_player_goals": 3,
+      "protocol_on_field_goals": 3,
+      "opponent_own_goals": 0,
+      "bosch_own_goals": 0,
+      "bosch_own_goal_scorers": [],
+      "unreadable_goal_markers": 0,
+      "unreadable_goal_marker_players": [],
+      "scorers": [
+        {
+          "name": "Bączek Szymon",
+          "player_id": "8654",
+          "goals": 1,
+          "own_goals": 0,
+          "goal_minutes": [
+            "24"
+          ],
+          "profile_url": "https://podlaskaliga.pl/zawodnik/baczek-szymon/"
+        },
+        {
+          "name": "Daniluk Dawid",
+          "player_id": "2204",
+          "goals": 2,
+          "own_goals": 0,
+          "goal_minutes": [
+            "25",
+            "27"
+          ],
+          "profile_url": "https://podlaskaliga.pl/zawodnik/daniluk-dawid/"
+        }
+      ],
+      "opponent_scorers": [
+        {
+          "name": "Tworkowski Filip",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/tworkowski-filip/",
+          "player_id": "11924",
+          "minutes": [
+            "1",
+            "28"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": [],
+      "administrative_goals": 0,
+      "audit_origin": "plp_event_api_verified"
     }
   ]
 }

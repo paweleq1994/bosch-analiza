@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Scouting Hala 2026/27",
-    "snapshot": "2026-11-29",
+    "snapshot": "2026-12-13",
     "note": "Uczestnicy I ligi według tabeli PLP.",
     "forecast_not_confirmed": false,
     "site_url": "https://podlaskaliga.pl",
@@ -47,7 +47,7 @@
       "current_hall": {
         "team_id": "1565",
         "name": "Adampol Glovis",
-        "position": 1,
+        "position": 5,
         "matches": 3,
         "wins": 2,
         "draws": 1,
@@ -315,14 +315,14 @@
       "current_hall": {
         "team_id": "1564",
         "name": "Hurtownia Krokus",
-        "position": 4,
-        "matches": 3,
-        "wins": 2,
+        "position": 2,
+        "matches": 4,
+        "wins": 3,
         "draws": 0,
         "losses": 1,
-        "gf": 13,
-        "ga": 3,
-        "points": 6,
+        "gf": 21,
+        "ga": 5,
+        "points": 9,
         "tier": 1
       },
       "hall": {
@@ -365,10 +365,10 @@
         {
           "id": null,
           "name": "Zaręba Przemysław",
-          "apps": 2,
-          "goals": 4,
-          "assists": 1,
-          "motm": 0,
+          "apps": 3,
+          "goals": 8,
+          "assists": 2,
+          "motm": 1,
           "source_season": "Hala 2026/27",
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
@@ -376,8 +376,32 @@
         },
         {
           "id": null,
+          "name": "Gromko Mariusz",
+          "apps": 4,
+          "goals": 1,
+          "assists": 4,
+          "motm": 0,
+          "source_season": "Hala 2026/27",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/gromko-mariusz/"
+        },
+        {
+          "id": null,
+          "name": "Szczukiewicz Patryk",
+          "apps": 2,
+          "goals": 5,
+          "assists": 0,
+          "motm": 1,
+          "source_season": "Hala 2026/27",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/szczukiewicz-patryk/"
+        },
+        {
+          "id": null,
           "name": "Bańkowski Bartosz",
-          "apps": 3,
+          "apps": 4,
           "goals": 2,
           "assists": 2,
           "motm": 0,
@@ -388,20 +412,20 @@
         },
         {
           "id": null,
-          "name": "Szczukiewicz Patryk",
-          "apps": 1,
-          "goals": 4,
-          "assists": 0,
-          "motm": 1,
+          "name": "Borowski Błażej",
+          "apps": 3,
+          "goals": 0,
+          "assists": 3,
+          "motm": 0,
           "source_season": "Hala 2026/27",
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/szczukiewicz-patryk/"
+          "profile_url": "https://podlaskaliga.pl/zawodnik/borowski-blazej/"
         },
         {
           "id": null,
           "name": "Gryszkiewicz Edward",
-          "apps": 3,
+          "apps": 4,
           "goals": 2,
           "assists": 0,
           "motm": 0,
@@ -433,47 +457,23 @@
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
           "profile_url": "https://podlaskaliga.pl/zawodnik/kozak-mateusz/"
-        },
-        {
-          "id": null,
-          "name": "Borowski Błażej",
-          "apps": 2,
-          "goals": 0,
-          "assists": 1,
-          "motm": 0,
-          "source_season": "Hala 2026/27",
-          "source_label": "Oficjalna tabela indywidualna PLP",
-          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/borowski-blazej/"
-        },
-        {
-          "id": null,
-          "name": "Gromko Mariusz",
-          "apps": 3,
-          "goals": 0,
-          "assists": 1,
-          "motm": 0,
-          "source_season": "Hala 2026/27",
-          "source_label": "Oficjalna tabela indywidualna PLP",
-          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/gromko-mariusz/"
         }
       ],
       "all_time_players": {
         "scorers": [
           {
             "name": "Zaręba Przemysław",
-            "apps": 133,
+            "apps": 134,
             "profile_url": "https://podlaskaliga.pl/zawodnik/przemyslaw-zareba/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-            "goals": 150,
-            "assists": 80,
+            "goals": 154,
+            "assists": 81,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"
           },
           {
             "name": "Gryszkiewicz Edward",
-            "apps": 121,
+            "apps": 122,
             "profile_url": "https://podlaskaliga.pl/zawodnik/gryszkiewicz-edward/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
             "goals": 77,
@@ -483,16 +483,25 @@
           },
           {
             "name": "Gromko Mariusz",
-            "apps": 156,
+            "apps": 157,
             "profile_url": "https://podlaskaliga.pl/zawodnik/gromko-mariusz/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-            "goals": 69,
-            "assists": 39,
+            "goals": 70,
+            "assists": 42,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"
           }
         ],
         "goalkeepers": [
+          {
+            "name": "Klikowski Dawid (GK)",
+            "apps": 165,
+            "profile_url": "https://podlaskaliga.pl/zawodnik/klikowski-dawid/",
+            "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
+            "rating": 4.98,
+            "club_season": "Hala 2026/27",
+            "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/"
+          },
           {
             "name": "Kołpak Kamil (GK)",
             "apps": 32,
@@ -501,20 +510,20 @@
             "rating": 4.48,
             "club_season": "Orlik 2026",
             "club_source_url": "https://podlaskaliga.pl/lista/orlik25-gk-i-liga-2/"
-          },
-          {
-            "name": "Wyszyński Wojciech (GK)",
-            "apps": 14,
-            "profile_url": "https://podlaskaliga.pl/zawodnik/wyszynski-wojciech/",
-            "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-            "rating": 4.86,
-            "club_season": "Hala 2025/26",
-            "club_source_url": "https://podlaskaliga.pl/lista/hala25-26-gk-i-liga/"
           }
         ]
       },
       "plp_team_id": "1564",
       "season_match_details": [
+        {
+          "event_id": "13977",
+          "date": "2026-12-13",
+          "opponent_id": "12343",
+          "title": "PROSTAL vs Hurtownia Krokus",
+          "gf": 8,
+          "ga": 2,
+          "url": "https://podlaskaliga.pl/wydarzenie/prostal-vs-hurtownia-krokus-2/"
+        },
         {
           "event_id": "13968",
           "date": "2026-11-29",
@@ -566,7 +575,8 @@
       },
       "statistical_watchouts": [
         "Wysoka średnia bramek na mecz — ograniczyć straty w fazie przejścia i sprawdzić na wideo, skąd powstają okazje.",
-        "Niska średnia straconych bramek — przygotować cierpliwe ataki i kilka wariantów rozegrania."
+        "Niska średnia straconych bramek — przygotować cierpliwe ataki i kilka wariantów rozegrania.",
+        "Wysoki odsetek zwycięstw — unikać niepotrzebnej wymiany akcji bez zabezpieczenia obrony."
       ],
       "plan_a": [
         "Wysoka skuteczność ataku rywala: utrzymać asekurację po stracie, ograniczać otwarte wymiany i nie przesądzać sposobu pressingu bez nagrań.",
@@ -592,13 +602,13 @@
       "current_hall": {
         "team_id": "1576",
         "name": "4Technology",
-        "position": 6,
-        "matches": 3,
+        "position": 10,
+        "matches": 4,
         "wins": 2,
         "draws": 0,
-        "losses": 1,
-        "gf": 8,
-        "ga": 4,
+        "losses": 2,
+        "gf": 9,
+        "ga": 7,
         "points": 6,
         "tier": 1
       },
@@ -642,7 +652,7 @@
         {
           "id": null,
           "name": "Dudko Jakub",
-          "apps": 3,
+          "apps": 4,
           "goals": 6,
           "assists": 1,
           "motm": 2,
@@ -654,8 +664,8 @@
         {
           "id": null,
           "name": "Brzostowski Dariusz",
-          "apps": 3,
-          "goals": 1,
+          "apps": 4,
+          "goals": 2,
           "assists": 1,
           "motm": 0,
           "source_season": "Hala 2026/27",
@@ -666,7 +676,7 @@
         {
           "id": null,
           "name": "Ołowiecki Konrad",
-          "apps": 3,
+          "apps": 4,
           "goals": 1,
           "assists": 1,
           "motm": 0,
@@ -674,6 +684,18 @@
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
           "profile_url": "https://podlaskaliga.pl/zawodnik/olowiecki-konrad/"
+        },
+        {
+          "id": null,
+          "name": "Radinović Daniel",
+          "apps": 3,
+          "goals": 0,
+          "assists": 1,
+          "motm": 0,
+          "source_season": "Hala 2026/27",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/daniel-radinovic/"
         },
         {
           "id": null,
@@ -722,25 +744,13 @@
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-i-liga/",
           "profile_url": "https://podlaskaliga.pl/zawodnik/brzostowski-jakub/"
-        },
-        {
-          "id": null,
-          "name": "Kowalewski Grzegorz",
-          "apps": 6,
-          "goals": 2,
-          "assists": 4,
-          "motm": 0,
-          "source_season": "Orlik 2026",
-          "source_label": "Oficjalna tabela indywidualna PLP",
-          "source_url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-i-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/kowalewski-grzegorz/"
         }
       ],
       "all_time_players": {
         "scorers": [
           {
             "name": "Dudko Jakub",
-            "apps": 61,
+            "apps": 62,
             "profile_url": "https://podlaskaliga.pl/zawodnik/dudko-jakub/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
             "goals": 93,
@@ -781,10 +791,10 @@
           },
           {
             "name": "Trusiewicz Rafał (GK)",
-            "apps": 92,
+            "apps": 93,
             "profile_url": "https://podlaskaliga.pl/zawodnik/rafal-trusiewicz/",
             "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-            "rating": 4.32,
+            "rating": 4.31,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/"
           }
@@ -792,6 +802,15 @@
       },
       "plp_team_id": "1576",
       "season_match_details": [
+        {
+          "event_id": "13976",
+          "date": "2026-12-13",
+          "opponent_id": "6959",
+          "title": "Fc Bajaga vs 4Technology",
+          "gf": 1,
+          "ga": 3,
+          "url": "https://podlaskaliga.pl/wydarzenie/fc-bajaga-vs-4technology-5/"
+        },
         {
           "event_id": "13969",
           "date": "2026-11-29",
@@ -903,13 +922,13 @@
       "current_hall": {
         "team_id": "12343",
         "name": "PROSTAL",
-        "position": 3,
-        "matches": 3,
+        "position": 7,
+        "matches": 4,
         "wins": 2,
         "draws": 1,
-        "losses": 0,
-        "gf": 11,
-        "ga": 8,
+        "losses": 1,
+        "gf": 13,
+        "ga": 16,
         "points": 7,
         "tier": 1
       },
@@ -941,8 +960,8 @@
         {
           "id": null,
           "name": "Mackiewicz Karol",
-          "apps": 3,
-          "goals": 6,
+          "apps": 4,
+          "goals": 7,
           "assists": 3,
           "motm": 3,
           "source_season": "Hala 2026/27",
@@ -965,7 +984,7 @@
         {
           "id": null,
           "name": "Krysiewicz Daniel",
-          "apps": 3,
+          "apps": 4,
           "goals": 0,
           "assists": 2,
           "motm": 0,
@@ -989,7 +1008,7 @@
         {
           "id": null,
           "name": "Urynowicz Franciszek",
-          "apps": 2,
+          "apps": 3,
           "goals": 0,
           "assists": 2,
           "motm": 0,
@@ -1001,7 +1020,7 @@
         {
           "id": null,
           "name": "Car Adrian",
-          "apps": 2,
+          "apps": 3,
           "goals": 0,
           "assists": 1,
           "motm": 0,
@@ -1013,7 +1032,7 @@
         {
           "id": null,
           "name": "Gąsowski Jakub",
-          "apps": 2,
+          "apps": 3,
           "goals": 1,
           "assists": 0,
           "motm": 0,
@@ -1039,17 +1058,17 @@
         "scorers": [
           {
             "name": "Mackiewicz Karol",
-            "apps": 38,
+            "apps": 39,
             "profile_url": "https://podlaskaliga.pl/zawodnik/mackiewicz-karol/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-            "goals": 68,
+            "goals": 69,
             "assists": 19,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"
           },
           {
             "name": "Urynowicz Franciszek",
-            "apps": 35,
+            "apps": 36,
             "profile_url": "https://podlaskaliga.pl/zawodnik/urynowicz-franciszek/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
             "goals": 36,
@@ -1080,10 +1099,10 @@
           },
           {
             "name": "Pawłowski Karol (GK)",
-            "apps": 20,
+            "apps": 21,
             "profile_url": "https://podlaskaliga.pl/zawodnik/pawlowski-karol/",
             "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-            "rating": 4.63,
+            "rating": 4.5,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/"
           }
@@ -1091,6 +1110,15 @@
       },
       "plp_team_id": "12343",
       "season_match_details": [
+        {
+          "event_id": "13977",
+          "date": "2026-12-13",
+          "opponent_id": "1564",
+          "title": "PROSTAL vs Hurtownia Krokus",
+          "gf": 2,
+          "ga": 8,
+          "url": "https://podlaskaliga.pl/wydarzenie/prostal-vs-hurtownia-krokus-2/"
+        },
         {
           "event_id": "13963",
           "date": "2026-11-29",
@@ -1141,11 +1169,11 @@
         ]
       },
       "statistical_watchouts": [
-        "Wysoka średnia bramek na mecz — ograniczyć straty w fazie przejścia i sprawdzić na wideo, skąd powstają okazje."
+        "Dużo straconych bramek — szukać możliwości ataku, ale dopiero nagrania pokażą, które sektory boiska są słabo zabezpieczone."
       ],
       "plan_a": [
-        "Wysoka skuteczność ataku rywala: utrzymać asekurację po stracie, ograniczać otwarte wymiany i nie przesądzać sposobu pressingu bez nagrań.",
-        "Z piłką: testować zmianę strony i wejścia trzeciego zawodnika, obserwując reakcję rywala.",
+        "Bez piłki: zamknąć środek i zachować asekurację; sposób doskoku skorygować po pierwszych akcjach.",
+        "Wysoka średnia traconych bramek: testować szybkie przejścia i ruch bez piłki; dopiero mecz wykaże, czy obrona reaguje z opóźnieniem.",
         "Po stracie: bezpieczna asekuracja za akcją i jasny podział zadań defensywnych."
       ],
       "plan_b": [
@@ -1167,14 +1195,14 @@
       "current_hall": {
         "team_id": "1574",
         "name": "Soccer Auto Wygoda",
-        "position": 5,
-        "matches": 3,
-        "wins": 2,
+        "position": 3,
+        "matches": 4,
+        "wins": 3,
         "draws": 0,
         "losses": 1,
-        "gf": 12,
+        "gf": 13,
         "ga": 3,
-        "points": 6,
+        "points": 9,
         "tier": 1
       },
       "hall": {
@@ -1229,7 +1257,7 @@
         {
           "id": null,
           "name": "Mordasewicz Aleks",
-          "apps": 3,
+          "apps": 4,
           "goals": 1,
           "assists": 2,
           "motm": 1,
@@ -1237,6 +1265,18 @@
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
           "profile_url": "https://podlaskaliga.pl/zawodnik/mordasewicz-aleks/"
+        },
+        {
+          "id": null,
+          "name": "Ponichtera Piotr",
+          "apps": 3,
+          "goals": 2,
+          "assists": 1,
+          "motm": 0,
+          "source_season": "Hala 2026/27",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/ponichtera-piotr/"
         },
         {
           "id": null,
@@ -1253,7 +1293,7 @@
         {
           "id": null,
           "name": "Kondraciuk Mateusz",
-          "apps": 1,
+          "apps": 2,
           "goals": 2,
           "assists": 0,
           "motm": 0,
@@ -1265,7 +1305,7 @@
         {
           "id": null,
           "name": "Krasowski Paweł",
-          "apps": 3,
+          "apps": 4,
           "goals": 2,
           "assists": 0,
           "motm": 0,
@@ -1273,18 +1313,6 @@
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
           "profile_url": "https://podlaskaliga.pl/zawodnik/krasowski-pawel/"
-        },
-        {
-          "id": null,
-          "name": "Ponichtera Piotr",
-          "apps": 2,
-          "goals": 1,
-          "assists": 1,
-          "motm": 0,
-          "source_season": "Hala 2026/27",
-          "source_label": "Oficjalna tabela indywidualna PLP",
-          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/ponichtera-piotr/"
         },
         {
           "id": null,
@@ -1300,22 +1328,22 @@
         },
         {
           "id": null,
-          "name": "Ulman Kamil (GK)",
-          "apps": 2,
+          "name": "Michajłow Mariusz",
+          "apps": 1,
           "goals": 0,
           "assists": 1,
           "motm": 0,
           "source_season": "Hala 2026/27",
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/ulman-kamil/"
+          "profile_url": "https://podlaskaliga.pl/zawodnik/michajlow-mariusz/"
         }
       ],
       "all_time_players": {
         "scorers": [
           {
             "name": "Kondraciuk Mateusz",
-            "apps": 85,
+            "apps": 86,
             "profile_url": "https://podlaskaliga.pl/zawodnik/kondraciuk-mateusz/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
             "goals": 104,
@@ -1347,12 +1375,12 @@
         "goalkeepers": [
           {
             "name": "Timoszuk Mateusz (GK)",
-            "apps": 123,
+            "apps": 124,
             "profile_url": "https://podlaskaliga.pl/zawodnik/mateusz-timoszuk/",
             "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-            "rating": 4.74,
-            "club_season": "Orlik 2026",
-            "club_source_url": "https://podlaskaliga.pl/lista/orlik25-gk-i-liga-2/"
+            "rating": 4.75,
+            "club_season": "Hala 2026/27",
+            "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/"
           },
           {
             "name": "Mordasewicz Sebastian (GK)",
@@ -1367,6 +1395,15 @@
       },
       "plp_team_id": "1574",
       "season_match_details": [
+        {
+          "event_id": "13970",
+          "date": "2026-12-13",
+          "opponent_id": "1580",
+          "title": "Soccer Auto Wygoda vs Top Auto",
+          "gf": 1,
+          "ga": 0,
+          "url": "https://podlaskaliga.pl/wydarzenie/soccer-auto-wygoda-vs-top-auto-2/"
+        },
         {
           "event_id": "13965",
           "date": "2026-11-29",
@@ -1417,11 +1454,11 @@
         ]
       },
       "statistical_watchouts": [
-        "Wysoka średnia bramek na mecz — ograniczyć straty w fazie przejścia i sprawdzić na wideo, skąd powstają okazje.",
-        "Niska średnia straconych bramek — przygotować cierpliwe ataki i kilka wariantów rozegrania."
+        "Niska średnia straconych bramek — przygotować cierpliwe ataki i kilka wariantów rozegrania.",
+        "Wysoki odsetek zwycięstw — unikać niepotrzebnej wymiany akcji bez zabezpieczenia obrony."
       ],
       "plan_a": [
-        "Wysoka skuteczność ataku rywala: utrzymać asekurację po stracie, ograniczać otwarte wymiany i nie przesądzać sposobu pressingu bez nagrań.",
+        "Bez piłki: zamknąć środek i zachować asekurację; sposób doskoku skorygować po pierwszych akcjach.",
         "Rywal ma niski wskaźnik straconych goli: cierpliwe budowanie akcji, zmiana strony i przygotowane stałe fragmenty.",
         "Po stracie: bezpieczna asekuracja za akcją i jasny podział zadań defensywnych."
       ],
@@ -1453,7 +1490,7 @@
       "current_hall": {
         "team_id": "6988",
         "name": "VESTA",
-        "position": 8,
+        "position": 11,
         "matches": 3,
         "wins": 2,
         "draws": 0,
@@ -1794,14 +1831,14 @@
       "current_hall": {
         "team_id": "6959",
         "name": "Fc Bajaga",
-        "position": 2,
-        "matches": 3,
-        "wins": 2,
+        "position": 1,
+        "matches": 4,
+        "wins": 3,
         "draws": 1,
         "losses": 0,
-        "gf": 10,
-        "ga": 4,
-        "points": 7,
+        "gf": 13,
+        "ga": 5,
+        "points": 10,
         "tier": 1
       },
       "hall": {
@@ -1844,8 +1881,8 @@
         {
           "id": null,
           "name": "Michałowski Euzebiusz",
-          "apps": 3,
-          "goals": 6,
+          "apps": 4,
+          "goals": 7,
           "assists": 1,
           "motm": 1,
           "source_season": "Hala 2026/27",
@@ -1856,14 +1893,26 @@
         {
           "id": null,
           "name": "Danilczuk Sebastian",
-          "apps": 3,
-          "goals": 1,
+          "apps": 4,
+          "goals": 2,
           "assists": 3,
           "motm": 1,
           "source_season": "Hala 2026/27",
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
           "profile_url": "https://podlaskaliga.pl/zawodnik/danilczuk-sebastian/"
+        },
+        {
+          "id": null,
+          "name": "Smirnov Yaroslav",
+          "apps": 3,
+          "goals": 0,
+          "assists": 2,
+          "motm": 1,
+          "source_season": "Hala 2026/27",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/smirnov-yaroslav/"
         },
         {
           "id": null,
@@ -1880,7 +1929,7 @@
         {
           "id": null,
           "name": "Tarasiuk Filip",
-          "apps": 3,
+          "apps": 4,
           "goals": 2,
           "assists": 0,
           "motm": 0,
@@ -1891,8 +1940,20 @@
         },
         {
           "id": null,
+          "name": "Kamieński Karol",
+          "apps": 4,
+          "goals": 1,
+          "assists": 0,
+          "motm": 0,
+          "source_season": "Hala 2026/27",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/kamienski-karol/"
+        },
+        {
+          "id": null,
           "name": "Maćkowiak Tomasz",
-          "apps": 1,
+          "apps": 2,
           "goals": 1,
           "assists": 0,
           "motm": 0,
@@ -1904,7 +1965,7 @@
         {
           "id": "7220",
           "name": "Gil Sebastian Krzysztof (GK)",
-          "apps": 2,
+          "apps": 3,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -1912,40 +1973,16 @@
           "source_label": "PLP — oficjalne protokoły",
           "source_url": "https://podlaskaliga.pl/zawodnik/gil-sebastian-krzysztof/",
           "profile_url": "https://podlaskaliga.pl/zawodnik/gil-sebastian-krzysztof/"
-        },
-        {
-          "id": null,
-          "name": "Smirnov Yaroslav",
-          "apps": 8,
-          "goals": 3,
-          "assists": 6,
-          "motm": 1,
-          "source_season": "Orlik 2026",
-          "source_label": "Oficjalna tabela indywidualna PLP",
-          "source_url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-ii-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/smirnov-yaroslav/"
-        },
-        {
-          "id": null,
-          "name": "Kiersnowski Dawid",
-          "apps": 13,
-          "goals": 3,
-          "assists": 5,
-          "motm": 0,
-          "source_season": "Orlik 2026",
-          "source_label": "Oficjalna tabela indywidualna PLP",
-          "source_url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-i-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/kiersnowski-dawid/"
         }
       ],
       "all_time_players": {
         "scorers": [
           {
             "name": "Michałowski Euzebiusz",
-            "apps": 75,
+            "apps": 76,
             "profile_url": "https://podlaskaliga.pl/zawodnik/michalowski-euzebiusz/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-            "goals": 60,
+            "goals": 61,
             "assists": 29,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"
@@ -1974,10 +2011,10 @@
         "goalkeepers": [
           {
             "name": "Gil Sebastian Krzysztof (GK)",
-            "apps": 90,
+            "apps": 91,
             "profile_url": "https://podlaskaliga.pl/zawodnik/gil-sebastian-krzysztof/",
             "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-            "rating": 4.36,
+            "rating": 4.37,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/"
           },
@@ -1994,6 +2031,15 @@
       },
       "plp_team_id": "6959",
       "season_match_details": [
+        {
+          "event_id": "13976",
+          "date": "2026-12-13",
+          "opponent_id": "1576",
+          "title": "Fc Bajaga vs 4Technology",
+          "gf": 3,
+          "ga": 1,
+          "url": "https://podlaskaliga.pl/wydarzenie/fc-bajaga-vs-4technology-5/"
+        },
         {
           "event_id": "13966",
           "date": "2026-11-29",
@@ -2054,7 +2100,8 @@
         ]
       },
       "statistical_watchouts": [
-        "Niska średnia straconych bramek — przygotować cierpliwe ataki i kilka wariantów rozegrania."
+        "Niska średnia straconych bramek — przygotować cierpliwe ataki i kilka wariantów rozegrania.",
+        "Wysoki odsetek zwycięstw — unikać niepotrzebnej wymiany akcji bez zabezpieczenia obrony."
       ],
       "plan_a": [
         "Bez piłki: zamknąć środek i zachować asekurację; sposób doskoku skorygować po pierwszych akcjach.",
@@ -2113,13 +2160,13 @@
       "current_hall": {
         "team_id": "12342",
         "name": "Biuro Serwis-Kopiarki",
-        "position": 16,
-        "matches": 3,
+        "position": 15,
+        "matches": 4,
         "wins": 0,
         "draws": 0,
-        "losses": 3,
-        "gf": 3,
-        "ga": 15,
+        "losses": 4,
+        "gf": 5,
+        "ga": 19,
         "points": 0,
         "tier": 1
       },
@@ -2159,7 +2206,7 @@
         {
           "id": null,
           "name": "Mosiej Łukasz",
-          "apps": 2,
+          "apps": 3,
           "goals": 1,
           "assists": 1,
           "motm": 0,
@@ -2170,8 +2217,32 @@
         },
         {
           "id": null,
+          "name": "Boratyński Łukasz",
+          "apps": 4,
+          "goals": 0,
+          "assists": 1,
+          "motm": 0,
+          "source_season": "Hala 2026/27",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/boratynski-lukasz/"
+        },
+        {
+          "id": null,
+          "name": "Kacprowski Jan",
+          "apps": 1,
+          "goals": 1,
+          "assists": 0,
+          "motm": 0,
+          "source_season": "Hala 2026/27",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/kacprowski-jan/"
+        },
+        {
+          "id": null,
           "name": "Małachowicz Bartosz",
-          "apps": 3,
+          "apps": 4,
           "goals": 1,
           "assists": 0,
           "motm": 0,
@@ -2218,18 +2289,6 @@
         },
         {
           "id": null,
-          "name": "Boratyński Łukasz",
-          "apps": 10,
-          "goals": 3,
-          "assists": 3,
-          "motm": 0,
-          "source_season": "Orlik 2026",
-          "source_label": "Oficjalna tabela indywidualna PLP",
-          "source_url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-ii-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/boratynski-lukasz/"
-        },
-        {
-          "id": null,
           "name": "Jaszczołt Paweł",
           "apps": 7,
           "goals": 5,
@@ -2239,25 +2298,13 @@
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-ii-liga/",
           "profile_url": "https://podlaskaliga.pl/zawodnik/jaszczolt-pawel/"
-        },
-        {
-          "id": null,
-          "name": "Kosiński Tomasz",
-          "apps": 2,
-          "goals": 2,
-          "assists": 4,
-          "motm": 1,
-          "source_season": "Orlik 2026",
-          "source_label": "Oficjalna tabela indywidualna PLP",
-          "source_url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-ii-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/kosinski-tomasz/"
         }
       ],
       "all_time_players": {
         "scorers": [
           {
             "name": "Mosiej Łukasz",
-            "apps": 57,
+            "apps": 58,
             "profile_url": "https://podlaskaliga.pl/zawodnik/mosiej-lukasz/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
             "goals": 64,
@@ -2267,13 +2314,13 @@
           },
           {
             "name": "Kacprowski Jan",
-            "apps": 11,
+            "apps": 12,
             "profile_url": "https://podlaskaliga.pl/zawodnik/kacprowski-jan/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-            "goals": 11,
+            "goals": 12,
             "assists": 5,
-            "club_season": "Hala 2025/26",
-            "club_source_url": "https://podlaskaliga.pl/lista/hala25-26-indywidualne-i-liga/"
+            "club_season": "Hala 2026/27",
+            "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"
           },
           {
             "name": "Żukowski Łukasz",
@@ -2289,19 +2336,19 @@
         "goalkeepers": [
           {
             "name": "Nurzyński Jakub (GK)",
-            "apps": 22,
+            "apps": 23,
             "profile_url": "https://podlaskaliga.pl/zawodnik/nurzynski-jakub/",
             "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-            "rating": 3.77,
+            "rating": 3.8,
             "club_season": "Hala 2025/26",
             "club_source_url": "https://podlaskaliga.pl/lista/hala25-26-gk-ii-liga/"
           },
           {
             "name": "Rykaczewski Michał (GK)",
-            "apps": 18,
+            "apps": 19,
             "profile_url": "https://podlaskaliga.pl/zawodnik/rykaczewski-michal/",
             "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-            "rating": 2.97,
+            "rating": 3.0,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/"
           }
@@ -2309,6 +2356,15 @@
       },
       "plp_team_id": "12342",
       "season_match_details": [
+        {
+          "event_id": "13973",
+          "date": "2026-12-13",
+          "opponent_id": "4389",
+          "title": "Biuro Serwis-Kopiarki vs PTH Maltrans",
+          "gf": 2,
+          "ga": 4,
+          "url": "https://podlaskaliga.pl/wydarzenie/biuro-serwis-kopiarki-vs-pth-maltrans/"
+        },
         {
           "event_id": "13968",
           "date": "2026-11-29",
@@ -2412,14 +2468,14 @@
       "current_hall": {
         "team_id": "4389",
         "name": "PTH Maltrans",
-        "position": 12,
-        "matches": 3,
-        "wins": 1,
+        "position": 9,
+        "matches": 4,
+        "wins": 2,
         "draws": 0,
         "losses": 2,
-        "gf": 7,
-        "ga": 7,
-        "points": 3,
+        "gf": 11,
+        "ga": 9,
+        "points": 6,
         "tier": 1
       },
       "hall": {
@@ -2461,9 +2517,21 @@
       "players": [
         {
           "id": null,
+          "name": "Cichoński Arkadiusz",
+          "apps": 3,
+          "goals": 3,
+          "assists": 1,
+          "motm": 0,
+          "source_season": "Hala 2026/27",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/cichonski-arkadiusz/"
+        },
+        {
+          "id": null,
           "name": "Bruliński Damian",
-          "apps": 1,
-          "goals": 0,
+          "apps": 2,
+          "goals": 1,
           "assists": 1,
           "motm": 0,
           "source_season": "Hala 2026/27",
@@ -2473,15 +2541,27 @@
         },
         {
           "id": null,
-          "name": "Cichoński Arkadiusz",
-          "apps": 2,
+          "name": "Brak Damian",
+          "apps": 3,
           "goals": 1,
           "assists": 0,
           "motm": 0,
           "source_season": "Hala 2026/27",
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/cichonski-arkadiusz/"
+          "profile_url": "https://podlaskaliga.pl/zawodnik/brak-damian/"
+        },
+        {
+          "id": null,
+          "name": "Czyrski Dorian",
+          "apps": 3,
+          "goals": 0,
+          "assists": 1,
+          "motm": 0,
+          "source_season": "Hala 2026/27",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/czyrski-dorian/"
         },
         {
           "id": null,
@@ -2497,27 +2577,15 @@
         },
         {
           "id": null,
-          "name": "Brak Damian",
-          "apps": 12,
-          "goals": 2,
-          "assists": 5,
-          "motm": 1,
-          "source_season": "Orlik 2026",
-          "source_label": "Oficjalna tabela indywidualna PLP",
-          "source_url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-i-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/brak-damian/"
-        },
-        {
-          "id": null,
-          "name": "Czyrski Dorian",
-          "apps": 8,
-          "goals": 2,
-          "assists": 2,
+          "name": "Śliwiński Marcin",
+          "apps": 1,
+          "goals": 0,
+          "assists": 1,
           "motm": 0,
-          "source_season": "Orlik 2026",
+          "source_season": "Hala 2026/27",
           "source_label": "Oficjalna tabela indywidualna PLP",
-          "source_url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-i-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/czyrski-dorian/"
+          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/sliwinski-marcin/"
         },
         {
           "id": null,
@@ -2542,51 +2610,39 @@
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-i-liga/",
           "profile_url": "https://podlaskaliga.pl/zawodnik/malinowski-wojciech/"
-        },
-        {
-          "id": null,
-          "name": "Śliwiński Marcin",
-          "apps": 4,
-          "goals": 2,
-          "assists": 1,
-          "motm": 0,
-          "source_season": "Orlik 2026",
-          "source_label": "Oficjalna tabela indywidualna PLP",
-          "source_url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-i-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/sliwinski-marcin/"
         }
       ],
       "all_time_players": {
         "scorers": [
           {
             "name": "Bruliński Damian",
-            "apps": 137,
+            "apps": 138,
             "profile_url": "https://podlaskaliga.pl/zawodnik/damian-brulinski/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-            "goals": 105,
+            "goals": 106,
             "assists": 79,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"
           },
           {
             "name": "Cichoński Arkadiusz",
-            "apps": 126,
+            "apps": 127,
             "profile_url": "https://podlaskaliga.pl/zawodnik/cichonski-arkadiusz/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-            "goals": 82,
-            "assists": 25,
+            "goals": 84,
+            "assists": 26,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"
           },
           {
             "name": "Brak Damian",
-            "apps": 119,
+            "apps": 120,
             "profile_url": "https://podlaskaliga.pl/zawodnik/brak-damian/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-            "goals": 37,
+            "goals": 38,
             "assists": 23,
-            "club_season": "Orlik 2026",
-            "club_source_url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-i-liga/"
+            "club_season": "Hala 2026/27",
+            "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"
           }
         ],
         "goalkeepers": [
@@ -2601,10 +2657,10 @@
           },
           {
             "name": "Turowski Daniel (GK)",
-            "apps": 40,
+            "apps": 41,
             "profile_url": "https://podlaskaliga.pl/zawodnik/turowski-daniel/",
             "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-            "rating": 3.51,
+            "rating": 3.54,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/"
           }
@@ -2612,6 +2668,15 @@
       },
       "plp_team_id": "4389",
       "season_match_details": [
+        {
+          "event_id": "13973",
+          "date": "2026-12-13",
+          "opponent_id": "12342",
+          "title": "Biuro Serwis-Kopiarki vs PTH Maltrans",
+          "gf": 4,
+          "ga": 2,
+          "url": "https://podlaskaliga.pl/wydarzenie/biuro-serwis-kopiarki-vs-pth-maltrans/"
+        },
         {
           "event_id": "13963",
           "date": "2026-11-29",
@@ -2698,12 +2763,12 @@
         "team_id": "1580",
         "name": "Top Auto",
         "position": 13,
-        "matches": 3,
+        "matches": 4,
         "wins": 1,
         "draws": 0,
-        "losses": 2,
+        "losses": 3,
         "gf": 3,
-        "ga": 9,
+        "ga": 10,
         "points": 3,
         "tier": 1
       },
@@ -2759,7 +2824,7 @@
         {
           "id": null,
           "name": "Malinowski Mariusz",
-          "apps": 3,
+          "apps": 4,
           "goals": 1,
           "assists": 0,
           "motm": 1,
@@ -2771,7 +2836,7 @@
         {
           "id": null,
           "name": "Małyszko Szymon",
-          "apps": 2,
+          "apps": 3,
           "goals": 0,
           "assists": 1,
           "motm": 0,
@@ -2783,7 +2848,7 @@
         {
           "id": "2131",
           "name": "Chwojko Marcin",
-          "apps": 2,
+          "apps": 3,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -2845,7 +2910,7 @@
         "scorers": [
           {
             "name": "Skrzypek Łukasz",
-            "apps": 146,
+            "apps": 147,
             "profile_url": "https://podlaskaliga.pl/zawodnik/skrzypek-lukasz/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
             "goals": 124,
@@ -2865,7 +2930,7 @@
           },
           {
             "name": "Sipko Maciej",
-            "apps": 92,
+            "apps": 93,
             "profile_url": "https://podlaskaliga.pl/zawodnik/sipko-maciej/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
             "goals": 36,
@@ -2877,10 +2942,10 @@
         "goalkeepers": [
           {
             "name": "Lupa Adrian (GK)",
-            "apps": 92,
+            "apps": 93,
             "profile_url": "https://podlaskaliga.pl/zawodnik/lupa-adrian/",
             "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-            "rating": 4.03,
+            "rating": 4.05,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/"
           },
@@ -2897,6 +2962,15 @@
       },
       "plp_team_id": "1580",
       "season_match_details": [
+        {
+          "event_id": "13970",
+          "date": "2026-12-13",
+          "opponent_id": "1574",
+          "title": "Soccer Auto Wygoda vs Top Auto",
+          "gf": 0,
+          "ga": 1,
+          "url": "https://podlaskaliga.pl/wydarzenie/soccer-auto-wygoda-vs-top-auto-2/"
+        },
         {
           "event_id": "13964",
           "date": "2026-11-29",
@@ -2957,11 +3031,11 @@
         ]
       },
       "statistical_watchouts": [
-        "Dużo straconych bramek — szukać możliwości ataku, ale dopiero nagrania pokażą, które sektory boiska są słabo zabezpieczone."
+        "Statystyki nie wskazują jednoznacznej charakterystyki taktycznej; przed meczem zweryfikować nagrania i aktualny skład."
       ],
       "plan_a": [
         "Bez piłki: zamknąć środek i zachować asekurację; sposób doskoku skorygować po pierwszych akcjach.",
-        "Wysoka średnia traconych bramek: testować szybkie przejścia i ruch bez piłki; dopiero mecz wykaże, czy obrona reaguje z opóźnieniem.",
+        "Z piłką: testować zmianę strony i wejścia trzeciego zawodnika, obserwując reakcję rywala.",
         "Po stracie: bezpieczna asekuracja za akcją i jasny podział zadań defensywnych."
       ],
       "plan_b": [
@@ -3000,14 +3074,14 @@
       "current_hall": {
         "team_id": "10056",
         "name": "Hanbud",
-        "position": 9,
-        "matches": 3,
+        "position": 6,
+        "matches": 4,
         "wins": 2,
-        "draws": 0,
+        "draws": 1,
         "losses": 1,
-        "gf": 5,
-        "ga": 6,
-        "points": 6,
+        "gf": 7,
+        "ga": 8,
+        "points": 7,
         "tier": 1
       },
       "hall": {
@@ -3050,14 +3124,26 @@
         {
           "id": null,
           "name": "Kuczyński Maciej",
-          "apps": 2,
-          "goals": 2,
+          "apps": 3,
+          "goals": 3,
           "assists": 1,
           "motm": 1,
           "source_season": "Hala 2026/27",
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
           "profile_url": "https://podlaskaliga.pl/zawodnik/kuczynski-maciej/"
+        },
+        {
+          "id": null,
+          "name": "Bagiński Adrian",
+          "apps": 3,
+          "goals": 2,
+          "assists": 0,
+          "motm": 1,
+          "source_season": "Hala 2026/27",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/baginski-adrian/"
         },
         {
           "id": null,
@@ -3073,20 +3159,8 @@
         },
         {
           "id": null,
-          "name": "Bagiński Adrian",
-          "apps": 2,
-          "goals": 1,
-          "assists": 0,
-          "motm": 1,
-          "source_season": "Hala 2026/27",
-          "source_label": "Oficjalna tabela indywidualna PLP",
-          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/baginski-adrian/"
-        },
-        {
-          "id": null,
           "name": "Hardzeichyk Aliaksandr",
-          "apps": 2,
+          "apps": 3,
           "goals": 1,
           "assists": 0,
           "motm": 0,
@@ -3098,7 +3172,7 @@
         {
           "id": null,
           "name": "Kierski Dawid",
-          "apps": 3,
+          "apps": 4,
           "goals": 1,
           "assists": 0,
           "motm": 0,
@@ -3110,7 +3184,7 @@
         {
           "id": "10413",
           "name": "Chmielewski Łukasz",
-          "apps": 1,
+          "apps": 2,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -3122,7 +3196,7 @@
         {
           "id": "10426",
           "name": "Pruszyński Grzegorz",
-          "apps": 3,
+          "apps": 4,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -3134,7 +3208,7 @@
         {
           "id": "10427",
           "name": "Sienicki Mirosław",
-          "apps": 1,
+          "apps": 2,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -3158,20 +3232,20 @@
           },
           {
             "name": "Bagiński Adrian",
-            "apps": 70,
+            "apps": 71,
             "profile_url": "https://podlaskaliga.pl/zawodnik/baginski-adrian/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-            "goals": 20,
+            "goals": 21,
             "assists": 15,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"
           },
           {
             "name": "Kuczyński Maciej",
-            "apps": 24,
+            "apps": 25,
             "profile_url": "https://podlaskaliga.pl/zawodnik/kuczynski-maciej/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-            "goals": 19,
+            "goals": 20,
             "assists": 9,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"
@@ -3180,10 +3254,10 @@
         "goalkeepers": [
           {
             "name": "Chmielewski Łukasz (GK)",
-            "apps": 63,
+            "apps": 64,
             "profile_url": "https://podlaskaliga.pl/zawodnik/chmielewski-lukasz/",
             "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-            "rating": 1.03,
+            "rating": 1.09,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/"
           },
@@ -3200,6 +3274,15 @@
       },
       "plp_team_id": "10056",
       "season_match_details": [
+        {
+          "event_id": "13975",
+          "date": "2026-12-13",
+          "opponent_id": "10770",
+          "title": "Zimne Dranie vs Hanbud",
+          "gf": 2,
+          "ga": 2,
+          "url": "https://podlaskaliga.pl/wydarzenie/zimne-dranie-vs-hanbud/"
+        },
         {
           "event_id": "13964",
           "date": "2026-11-29",
@@ -3303,14 +3386,14 @@
       "current_hall": {
         "team_id": "10770",
         "name": "Zimne Dranie",
-        "position": 10,
-        "matches": 3,
+        "position": 12,
+        "matches": 4,
         "wins": 1,
-        "draws": 1,
+        "draws": 2,
         "losses": 1,
-        "gf": 7,
-        "ga": 11,
-        "points": 4,
+        "gf": 9,
+        "ga": 13,
+        "points": 5,
         "tier": 1
       },
       "hall": null,
@@ -3348,8 +3431,20 @@
       "players": [
         {
           "id": null,
+          "name": "Stachurski Kacper",
+          "apps": 4,
+          "goals": 3,
+          "assists": 1,
+          "motm": 0,
+          "source_season": "Hala 2026/27",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/stachurski-kacper/"
+        },
+        {
+          "id": null,
           "name": "Stachurski Łukasz",
-          "apps": 3,
+          "apps": 4,
           "goals": 2,
           "assists": 2,
           "motm": 1,
@@ -3361,7 +3456,7 @@
         {
           "id": null,
           "name": "Biełaga Krystian",
-          "apps": 3,
+          "apps": 4,
           "goals": 0,
           "assists": 3,
           "motm": 0,
@@ -3372,21 +3467,9 @@
         },
         {
           "id": null,
-          "name": "Stachurski Kacper",
-          "apps": 3,
-          "goals": 2,
-          "assists": 1,
-          "motm": 0,
-          "source_season": "Hala 2026/27",
-          "source_label": "Oficjalna tabela indywidualna PLP",
-          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/stachurski-kacper/"
-        },
-        {
-          "id": null,
           "name": "Oświeciński Maciej",
-          "apps": 3,
-          "goals": 2,
+          "apps": 4,
+          "goals": 3,
           "assists": 0,
           "motm": 1,
           "source_season": "Hala 2026/27",
@@ -3397,10 +3480,10 @@
         {
           "id": null,
           "name": "Pawluczuk Przemysław",
-          "apps": 3,
+          "apps": 4,
           "goals": 1,
-          "assists": 0,
-          "motm": 0,
+          "assists": 2,
+          "motm": 1,
           "source_season": "Hala 2026/27",
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
@@ -3447,7 +3530,7 @@
         "scorers": [
           {
             "name": "Stachurski Łukasz",
-            "apps": 61,
+            "apps": 62,
             "profile_url": "https://podlaskaliga.pl/zawodnik/stachurski-lukasz/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
             "goals": 42,
@@ -3457,20 +3540,20 @@
           },
           {
             "name": "Pawluczuk Przemysław",
-            "apps": 61,
+            "apps": 62,
             "profile_url": "https://podlaskaliga.pl/zawodnik/pawluczuk-przemyslaw/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
             "goals": 32,
-            "assists": 21,
+            "assists": 23,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"
           },
           {
             "name": "Oświeciński Maciej",
-            "apps": 56,
+            "apps": 57,
             "profile_url": "https://podlaskaliga.pl/zawodnik/oswiecinski-maciej/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-            "goals": 26,
+            "goals": 27,
             "assists": 17,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"
@@ -3479,19 +3562,19 @@
         "goalkeepers": [
           {
             "name": "Markowski Kamil (GK)",
-            "apps": 118,
+            "apps": 119,
             "profile_url": "https://podlaskaliga.pl/zawodnik/kamil-markowski/",
             "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-            "rating": 4.44,
+            "rating": 4.45,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/"
           },
           {
             "name": "Kulesza Hubert (GK)",
-            "apps": 37,
+            "apps": 38,
             "profile_url": "https://podlaskaliga.pl/zawodnik/kulesza-hubert/",
             "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-            "rating": 3.66,
+            "rating": 3.67,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/"
           }
@@ -3499,6 +3582,15 @@
       },
       "plp_team_id": "10770",
       "season_match_details": [
+        {
+          "event_id": "13975",
+          "date": "2026-12-13",
+          "opponent_id": "10056",
+          "title": "Zimne Dranie vs Hanbud",
+          "gf": 2,
+          "ga": 2,
+          "url": "https://podlaskaliga.pl/wydarzenie/zimne-dranie-vs-hanbud/"
+        },
         {
           "event_id": "13965",
           "date": "2026-11-29",
@@ -3638,13 +3730,13 @@
       "current_hall": {
         "team_id": "8194",
         "name": "FC GRUBASSY",
-        "position": 14,
-        "matches": 3,
+        "position": 16,
+        "matches": 4,
         "wins": 0,
         "draws": 0,
-        "losses": 3,
+        "losses": 4,
         "gf": 4,
-        "ga": 15,
+        "ga": 20,
         "points": 0,
         "tier": 1
       },
@@ -3839,6 +3931,15 @@
       "plp_team_id": "8194",
       "season_match_details": [
         {
+          "event_id": "13978",
+          "date": "2026-12-13",
+          "opponent_id": "1568",
+          "title": "FC GRUBASSY vs FC DrTusz",
+          "gf": 0,
+          "ga": 5,
+          "url": "https://podlaskaliga.pl/wydarzenie/fc-grubassy-vs-fc-drtusz-2/"
+        },
+        {
           "event_id": "13962",
           "date": "2026-11-29",
           "opponent_id": "1565",
@@ -3977,14 +4078,14 @@
       "current_hall": {
         "team_id": "1568",
         "name": "FC DrTusz",
-        "position": 7,
-        "matches": 3,
-        "wins": 2,
+        "position": 4,
+        "matches": 4,
+        "wins": 3,
         "draws": 0,
         "losses": 1,
-        "gf": 5,
+        "gf": 10,
         "ga": 3,
-        "points": 6,
+        "points": 9,
         "tier": 1
       },
       "hall": {
@@ -4085,40 +4186,40 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/staskiewicz-jakub/"
         },
         {
-          "id": "1950",
-          "name": "Broniewicz Filip",
-          "apps": 1,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "source_season": "Hala 2026/27",
-          "source_label": "PLP — oficjalne protokoły",
-          "source_url": "https://podlaskaliga.pl/zawodnik/broniewicz-filip/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/broniewicz-filip/"
+          "id": null,
+          "name": "Banicki Marcin",
+          "apps": 7,
+          "goals": 6,
+          "assists": 5,
+          "motm": 2,
+          "source_season": "Orlik 2026",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-i-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/banicki-marcin/"
         },
         {
-          "id": "7212",
-          "name": "Pęza Szymon",
-          "apps": 1,
-          "goals": 0,
+          "id": null,
+          "name": "Szczepanik Marcin",
+          "apps": 10,
+          "goals": 5,
           "assists": 0,
           "motm": 0,
-          "source_season": "Hala 2026/27",
-          "source_label": "PLP — oficjalne protokoły",
-          "source_url": "https://podlaskaliga.pl/zawodnik/peza-szymon/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/peza-szymon/"
+          "source_season": "Orlik 2026",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-i-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/marcin-szczepanik/"
         },
         {
-          "id": "8938",
-          "name": "Weremczuk Rafał",
-          "apps": 1,
-          "goals": 0,
-          "assists": 0,
+          "id": null,
+          "name": "Łoszakiewicz Łukasz",
+          "apps": 5,
+          "goals": 4,
+          "assists": 1,
           "motm": 0,
-          "source_season": "Hala 2026/27",
-          "source_label": "PLP — oficjalne protokoły",
-          "source_url": "https://podlaskaliga.pl/zawodnik/weremczuk-rafal/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/weremczuk-rafal/"
+          "source_season": "Orlik 2026",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-i-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/loszakiewicz-lukasz/"
         }
       ],
       "all_time_players": {
@@ -4158,6 +4259,15 @@
       },
       "plp_team_id": "1568",
       "season_match_details": [
+        {
+          "event_id": "13978",
+          "date": "2026-12-13",
+          "opponent_id": "8194",
+          "title": "FC GRUBASSY vs FC DrTusz",
+          "gf": 5,
+          "ga": 0,
+          "url": "https://podlaskaliga.pl/wydarzenie/fc-grubassy-vs-fc-drtusz-2/"
+        },
         {
           "event_id": "13967",
           "date": "2026-11-29",
@@ -4218,7 +4328,8 @@
         ]
       },
       "statistical_watchouts": [
-        "Niska średnia straconych bramek — przygotować cierpliwe ataki i kilka wariantów rozegrania."
+        "Niska średnia straconych bramek — przygotować cierpliwe ataki i kilka wariantów rozegrania.",
+        "Wysoki odsetek zwycięstw — unikać niepotrzebnej wymiany akcji bez zabezpieczenia obrony."
       ],
       "plan_a": [
         "Bez piłki: zamknąć środek i zachować asekurację; sposób doskoku skorygować po pierwszych akcjach.",
@@ -4244,13 +4355,13 @@
       "current_hall": {
         "team_id": "6989",
         "name": "WIARA PIASTA II",
-        "position": 15,
-        "matches": 3,
+        "position": 14,
+        "matches": 4,
         "wins": 0,
         "draws": 0,
-        "losses": 3,
-        "gf": 3,
-        "ga": 14,
+        "losses": 4,
+        "gf": 5,
+        "ga": 17,
         "points": 0,
         "tier": 1
       },
@@ -4282,9 +4393,9 @@
         {
           "id": null,
           "name": "Olizarowicz Karol",
-          "apps": 3,
+          "apps": 4,
           "goals": 1,
-          "assists": 1,
+          "assists": 2,
           "motm": 0,
           "source_season": "Hala 2026/27",
           "source_label": "Oficjalna tabela indywidualna PLP",
@@ -4293,8 +4404,20 @@
         },
         {
           "id": null,
-          "name": "Marciniak Krystian",
+          "name": "Tworkowski Filip",
           "apps": 3,
+          "goals": 2,
+          "assists": 1,
+          "motm": 0,
+          "source_season": "Hala 2026/27",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/tworkowski-filip/"
+        },
+        {
+          "id": null,
+          "name": "Marciniak Krystian",
+          "apps": 4,
           "goals": 1,
           "assists": 0,
           "motm": 0,
@@ -4316,21 +4439,9 @@
           "profile_url": "https://podlaskaliga.pl/zawodnik/milkowski-sylwester/"
         },
         {
-          "id": null,
-          "name": "Tworkowski Filip",
-          "apps": 2,
-          "goals": 0,
-          "assists": 1,
-          "motm": 0,
-          "source_season": "Hala 2026/27",
-          "source_label": "Oficjalna tabela indywidualna PLP",
-          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/tworkowski-filip/"
-        },
-        {
           "id": "10346",
           "name": "Andrzejewski Kamil",
-          "apps": 1,
+          "apps": 2,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -4342,7 +4453,7 @@
         {
           "id": "12246",
           "name": "Bieliavskyj Sergii",
-          "apps": 2,
+          "apps": 3,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -4390,11 +4501,11 @@
           },
           {
             "name": "Olizarowicz Karol",
-            "apps": 74,
+            "apps": 75,
             "profile_url": "https://podlaskaliga.pl/zawodnik/olizarowicz-karol/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
             "goals": 30,
-            "assists": 33,
+            "assists": 34,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"
           },
@@ -4433,6 +4544,15 @@
       "plp_team_id": "6989",
       "season_match_details": [
         {
+          "event_id": "13972",
+          "date": "2026-12-13",
+          "opponent_id": "6951",
+          "title": "Bosch Service Tech-Car vs WIARA PIASTA II",
+          "gf": 2,
+          "ga": 3,
+          "url": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/"
+        },
+        {
           "event_id": "13966",
           "date": "2026-11-29",
           "opponent_id": "6959",
@@ -4462,13 +4582,23 @@
       ],
       "player_stats_verified": true,
       "h2h": {
-        "games": 6,
-        "wins": 3,
+        "games": 7,
+        "wins": 4,
         "draws": 1,
         "losses": 2,
-        "gf": 12,
-        "ga": 10,
+        "gf": 15,
+        "ga": 12,
         "matches": [
+          {
+            "date": "2026-12-13",
+            "gf": 3,
+            "ga": 2,
+            "id": "13972",
+            "season": "Hala 2026/2027",
+            "opponent": "WIARA PIASTA II",
+            "event_link": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/",
+            "video_count": 0
+          },
           {
             "date": "2025-11-16",
             "gf": 0,
@@ -4683,14 +4813,14 @@
     "current_hall": {
       "team_id": "6951",
       "name": "Bosch Service Tech-Car",
-      "position": 11,
-      "matches": 3,
-      "wins": 1,
+      "position": 8,
+      "matches": 4,
+      "wins": 2,
       "draws": 0,
       "losses": 2,
-      "gf": 8,
-      "ga": 5,
-      "points": 3,
+      "gf": 11,
+      "ga": 7,
+      "points": 6,
       "tier": 1
     }
   },

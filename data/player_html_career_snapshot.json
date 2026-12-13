@@ -106,9 +106,9 @@
     },
     "1960": {
       "totals": {
-        "apps": 143,
+        "apps": 144,
         "goals": 31,
-        "assists": 41,
+        "assists": 42,
         "motm": 6,
         "yellow": 22,
         "red": 1
@@ -287,16 +287,16 @@
         },
         {
           "name": "Hala 2026/2027",
-          "apps": 3,
+          "apps": 4,
           "goals": 0,
-          "assists": 0,
+          "assists": 1,
           "motm": 0,
           "yellow": 0,
           "red": 0
         }
       ],
       "source_url": "https://podlaskaliga.pl/zawodnik/moskal-pawel/",
-      "captured_at": "2026-12-03T11:42:38+00:00"
+      "captured_at": "2026-12-13T17:42:21+00:00"
     },
     "1970": {
       "totals": {
@@ -431,10 +431,10 @@
     },
     "2204": {
       "totals": {
-        "apps": 73,
-        "goals": 44,
+        "apps": 74,
+        "goals": 46,
         "assists": 19,
-        "motm": 8,
+        "motm": 9,
         "yellow": 6,
         "red": 0
       },
@@ -576,16 +576,16 @@
         },
         {
           "name": "Hala 2026/2027",
-          "apps": 3,
-          "goals": 0,
+          "apps": 4,
+          "goals": 2,
           "assists": 0,
-          "motm": 0,
+          "motm": 1,
           "yellow": 0,
           "red": 0
         }
       ],
       "source_url": "https://podlaskaliga.pl/zawodnik/daniluk-dawid/",
-      "captured_at": "2026-12-03T11:42:44+00:00"
+      "captured_at": "2026-12-13T17:42:33+00:00"
     },
     "4577": {
       "totals": {
@@ -874,7 +874,7 @@
     },
     "7272": {
       "totals": {
-        "apps": 109,
+        "apps": 110,
         "goals": 19,
         "assists": 17,
         "motm": 2,
@@ -1001,7 +1001,7 @@
         },
         {
           "name": "Hala 2026/2027",
-          "apps": 3,
+          "apps": 4,
           "goals": 2,
           "assists": 1,
           "motm": 0,
@@ -1010,7 +1010,7 @@
         }
       ],
       "source_url": "https://podlaskaliga.pl/zawodnik/jurkowicz-rafal/",
-      "captured_at": "2026-12-03T11:42:38+00:00"
+      "captured_at": "2026-12-13T17:42:20+00:00"
     },
     "7276": {
       "totals": {
@@ -1118,7 +1118,7 @@
     },
     "7277": {
       "totals": {
-        "apps": 93,
+        "apps": 94,
         "goals": 24,
         "assists": 28,
         "motm": 1,
@@ -1227,7 +1227,7 @@
         },
         {
           "name": "Hala 2026/2027",
-          "apps": 3,
+          "apps": 4,
           "goals": 0,
           "assists": 2,
           "motm": 0,
@@ -1236,7 +1236,7 @@
         }
       ],
       "source_url": "https://podlaskaliga.pl/zawodnik/klepacki-przemyslaw/",
-      "captured_at": "2026-12-03T11:42:38+00:00"
+      "captured_at": "2026-12-13T17:42:21+00:00"
     },
     "7280": {
       "totals": {
@@ -1475,7 +1475,7 @@
     },
     "7284": {
       "totals": {
-        "apps": 95,
+        "apps": 96,
         "goals": 1,
         "assists": 7,
         "motm": 10,
@@ -1602,7 +1602,7 @@
         },
         {
           "name": "Hala 2026/2027",
-          "apps": 1,
+          "apps": 2,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -1611,12 +1611,12 @@
         }
       ],
       "source_url": "https://podlaskaliga.pl/zawodnik/rutkowski-mateusz/",
-      "captured_at": "2026-12-03T11:42:38+00:00"
+      "captured_at": "2026-12-13T17:42:21+00:00"
     },
     "8654": {
       "totals": {
-        "apps": 12,
-        "goals": 3,
+        "apps": 13,
+        "goals": 4,
         "assists": 1,
         "motm": 1,
         "yellow": 2,
@@ -1679,8 +1679,8 @@
         },
         {
           "name": "Hala 2026/2027",
-          "apps": 0,
-          "goals": 0,
+          "apps": 1,
+          "goals": 1,
           "assists": 0,
           "motm": 0,
           "yellow": 0,
@@ -1688,11 +1688,11 @@
         }
       ],
       "source_url": "https://podlaskaliga.pl/zawodnik/baczek-szymon/",
-      "captured_at": "2026-12-03T11:42:42+00:00"
+      "captured_at": "2026-12-13T17:42:30+00:00"
     },
     "8656": {
       "totals": {
-        "apps": 35,
+        "apps": 36,
         "goals": 9,
         "assists": 3,
         "motm": 1,
@@ -1774,7 +1774,7 @@
         },
         {
           "name": "Hala 2026/2027",
-          "apps": 2,
+          "apps": 3,
           "goals": 2,
           "assists": 0,
           "motm": 0,
@@ -1783,7 +1783,7 @@
         }
       ],
       "source_url": "https://podlaskaliga.pl/zawodnik/muczynski-karol/",
-      "captured_at": "2026-12-03T11:42:40+00:00"
+      "captured_at": "2026-12-13T17:42:26+00:00"
     },
     "8914": {
       "totals": {
@@ -2300,9 +2300,9 @@
     },
     "13197": {
       "totals": {
-        "apps": 11,
+        "apps": 12,
         "goals": 7,
-        "assists": 3,
+        "assists": 4,
         "motm": 1,
         "yellow": 0,
         "red": 0
@@ -2328,16 +2328,16 @@
         },
         {
           "name": "Hala 2026/2027",
-          "apps": 0,
+          "apps": 1,
           "goals": 0,
-          "assists": 0,
+          "assists": 1,
           "motm": 0,
           "yellow": 0,
           "red": 0
         }
       ],
       "source_url": "https://podlaskaliga.pl/zawodnik/szparlo-filip/",
-      "captured_at": "2026-12-03T11:42:44+00:00"
+      "captured_at": "2026-12-13T17:42:33+00:00"
     },
     "13198": {
       "totals": {

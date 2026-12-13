@@ -6,9 +6,9 @@ Raport generowany z aktualnego JSON portalu. Brak oznacza brak potwierdzonych da
 
 - Zawodnicy: **47**
 - Sezony: **9**
-- Mecze: **116**
-- Oficjalne protokoły bramkowe: **116**
-- Bramki drużyny: **301**, nierozliczone: **0**
+- Mecze: **117**
+- Oficjalne protokoły bramkowe: **117**
+- Bramki drużyny: **304**, nierozliczone: **0**
 - Samobóje Boscha: **6**
 - Zawodnicy ze zdjęciem: **19**, bez zdjęcia: **28**
 - Zawodnicy bez pełnego archiwum kariery PLP: **0**

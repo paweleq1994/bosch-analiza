@@ -1111,7 +1111,15 @@
       },
       "7272": {
         "name": "Jurkowicz Rafał",
-        "listed_apps": 3,
+        "listed_apps": 4,
+        "source_urls": [
+          "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "https://podlaskaliga.pl/lista/hala26-27-kartki-1-liga/"
+        ]
+      },
+      "2204": {
+        "name": "Daniluk Dawid",
+        "listed_apps": 4,
         "source_urls": [
           "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
           "https://podlaskaliga.pl/lista/hala26-27-kartki-1-liga/"
@@ -1119,7 +1127,7 @@
       },
       "7277": {
         "name": "Klepacki Przemysław",
-        "listed_apps": 3,
+        "listed_apps": 4,
         "source_urls": [
           "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
           "https://podlaskaliga.pl/lista/hala26-27-kartki-1-liga/"
@@ -1127,7 +1135,31 @@
       },
       "8656": {
         "name": "Muczyński Karol",
-        "listed_apps": 2,
+        "listed_apps": 3,
+        "source_urls": [
+          "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "https://podlaskaliga.pl/lista/hala26-27-kartki-1-liga/"
+        ]
+      },
+      "1960": {
+        "name": "Moskal Paweł",
+        "listed_apps": 4,
+        "source_urls": [
+          "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "https://podlaskaliga.pl/lista/hala26-27-kartki-1-liga/"
+        ]
+      },
+      "8654": {
+        "name": "Bączek Szymon",
+        "listed_apps": 1,
+        "source_urls": [
+          "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "https://podlaskaliga.pl/lista/hala26-27-kartki-1-liga/"
+        ]
+      },
+      "13197": {
+        "name": "Szparło Filip",
+        "listed_apps": 1,
         "source_urls": [
           "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
           "https://podlaskaliga.pl/lista/hala26-27-kartki-1-liga/"
@@ -1143,16 +1175,9 @@
       },
       "7284": {
         "name": "Rutkowski Mateusz (GK)",
-        "listed_apps": 1,
+        "listed_apps": 2,
         "source_urls": [
           "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/",
-          "https://podlaskaliga.pl/lista/hala26-27-kartki-1-liga/"
-        ]
-      },
-      "1960": {
-        "name": "Moskal Paweł",
-        "listed_apps": 3,
-        "source_urls": [
           "https://podlaskaliga.pl/lista/hala26-27-kartki-1-liga/"
         ]
       },
@@ -1166,13 +1191,6 @@
       "2203": {
         "name": "Bayer Emilian",
         "listed_apps": 0,
-        "source_urls": [
-          "https://podlaskaliga.pl/lista/hala26-27-kartki-1-liga/"
-        ]
-      },
-      "2204": {
-        "name": "Daniluk Dawid",
-        "listed_apps": 3,
         "source_urls": [
           "https://podlaskaliga.pl/lista/hala26-27-kartki-1-liga/"
         ]
@@ -1219,13 +1237,6 @@
           "https://podlaskaliga.pl/lista/hala26-27-kartki-1-liga/"
         ]
       },
-      "8654": {
-        "name": "Bączek Szymon",
-        "listed_apps": 0,
-        "source_urls": [
-          "https://podlaskaliga.pl/lista/hala26-27-kartki-1-liga/"
-        ]
-      },
       "8914": {
         "name": "Kadłubowski Krzysztof",
         "listed_apps": 0,
@@ -1256,13 +1267,6 @@
       },
       "13060": {
         "name": "Rutkowski Mateusz",
-        "listed_apps": 0,
-        "source_urls": [
-          "https://podlaskaliga.pl/lista/hala26-27-kartki-1-liga/"
-        ]
-      },
-      "13197": {
-        "name": "Szparło Filip",
         "listed_apps": 0,
         "source_urls": [
           "https://podlaskaliga.pl/lista/hala26-27-kartki-1-liga/"

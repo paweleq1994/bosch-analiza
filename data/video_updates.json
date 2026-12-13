@@ -769,6 +769,16 @@
       "status": "matched_auto",
       "date_source": "youtube_upload_date",
       "length_seconds": 962
+    },
+    {
+      "id": "9R8ynlq27dw",
+      "title": "Bosch Service Tech-Car vs WIARA PIASTA II | 4 kolejka | Hala 2026/2027 | VI edycja",
+      "url": "https://www.youtube.com/watch?v=9R8ynlq27dw",
+      "date": "2026-12-13",
+      "channel": "Podlaska Liga Piłkarska",
+      "segment": "",
+      "match_id": null,
+      "status": "needs_review"
     }
   ],
   "manual_bindings": {
