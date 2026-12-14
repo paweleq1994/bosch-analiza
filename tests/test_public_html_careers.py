@@ -19,12 +19,14 @@ class PublicCareerCompletenessTests(unittest.TestCase):
         cls.database = json.loads((ROOT / "docs/assets/data.json").read_text(encoding="utf-8"))
         cls.snapshot = json.loads((ROOT / "data/player_html_career_snapshot.json").read_text(encoding="utf-8"))
 
-    def test_moskal_html_profile_matches_139_not_old_132(self):
+    def test_moskal_html_profile_includes_cups_and_current_totals(self):
         player = next(p for p in self.database["players"] if str(p["id"]) == "1960")
         career = player["career_totals"]
-        self.assertEqual(career["apps"], self.snapshot["players"]["1960"]["totals"]["apps"])
-        self.assertEqual(career["goals"], 31)
-        self.assertEqual(career["assists"], 41)
+        published = self.snapshot["players"]["1960"]["totals"]
+        # Preserve the historical baseline while allowing new games and assists.
+        for stat, minimum in (("apps", 139), ("goals", 31), ("assists", 41)):
+            self.assertGreaterEqual(published[stat], minimum)
+            self.assertEqual(career[stat], published[stat])
         self.assertEqual(career["source_url"], "https://podlaskaliga.pl/zawodnik/moskal-pawel/")
         self.assertTrue(any(r["name"] == "2021 - Superpuchar" and r["apps"] == 3 for r in career["public_season_rows"]))
         self.assertTrue(any(r["name"] == "Superpuchar 2023" and r["apps"] == 2 for r in career["public_season_rows"]))

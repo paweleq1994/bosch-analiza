@@ -4597,7 +4597,7 @@
             "season": "Hala 2026/2027",
             "opponent": "WIARA PIASTA II",
             "event_link": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/",
-            "video_count": 0
+            "video_count": 1
           },
           {
             "date": "2025-11-16",
@@ -4677,6 +4677,14 @@
       "scouting_status": "statistical_only",
       "observations": [],
       "videos": [
+        {
+          "id": "9R8ynlq27dw",
+          "title": "Bosch Service Tech-Car vs WIARA PIASTA II | 4 kolejka | Hala 2026/2027 | VI edycja",
+          "url": "https://www.youtube.com/watch?v=9R8ynlq27dw",
+          "date": "2026-12-13",
+          "match_id": "13972",
+          "source": "Archiwum Boscha, niezweryfikowane taktycznie"
+        },
         {
           "id": "bMNv_L61KIU",
           "title": "Bosch Service Tech-Car 0:0 Wiara Piasta II | I Połowa",
