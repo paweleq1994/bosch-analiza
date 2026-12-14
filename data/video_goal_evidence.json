@@ -3660,6 +3660,66 @@
       "verified_at": "2026-12-04",
       "review_notes": "Akcja od 6:46. Bosch, Kadłubowski Krzysztof, 27′. Kolejne kadry w 6:52 i 7:00.",
       "review_frame": "reports/evidence/bramki-8455-OV8wO2RDQW4.jpg"
+    },
+    {
+      "match_id": "13972",
+      "side": "opponent",
+      "player_id": "11924",
+      "minute": "1",
+      "video_id": "9R8ynlq27dw",
+      "timestamp_seconds": 107,
+      "verification_source": "observed_video_frame",
+      "verified_by": "Codex — przegląd transmisji PLP",
+      "verified_at": "2026-12-14",
+      "review_notes": "0:1. Filip Tworkowski przyjmuje piłkę przed polem karnym i strzela w upadku w 1:52. Bramkarz Boscha odwraca się do siatki, a w 1:55 grafika pokazuje 0:1."
+    },
+    {
+      "match_id": "13972",
+      "side": "bosch",
+      "player_id": "8654",
+      "minute": "24",
+      "video_id": "9R8ynlq27dw",
+      "timestamp_seconds": 1605,
+      "verification_source": "observed_video_frame",
+      "verified_by": "Codex — przegląd transmisji PLP",
+      "verified_at": "2026-12-14",
+      "review_notes": "1:1. Po rozegraniu rzutu rożnego Szymon Bączek zamyka akcję przy dalszym słupku w 26:50. Widać piłkę w siatce i wznowienie Wiary ze środka. Grafika pokazuje wyrównanie dopiero w 28:11."
+    },
+    {
+      "match_id": "13972",
+      "side": "bosch",
+      "player_id": "2204",
+      "minute": "25",
+      "video_id": "9R8ynlq27dw",
+      "timestamp_seconds": 1681,
+      "verification_source": "observed_video_frame",
+      "verified_by": "Codex — przegląd transmisji PLP",
+      "verified_at": "2026-12-14",
+      "review_notes": "2:1. Po długim podaniu Dawid Daniluk wygrywa pojedynek przy bocznej linii i strzela z ostrego kąta. W 28:06 piłka jest w siatce, a w 28:12 grafika pokazuje 2:1."
+    },
+    {
+      "match_id": "13972",
+      "side": "bosch",
+      "player_id": "2204",
+      "minute": "27",
+      "video_id": "9R8ynlq27dw",
+      "timestamp_seconds": 1742,
+      "verification_source": "observed_video_frame",
+      "verified_by": "Codex — przegląd transmisji PLP",
+      "verified_at": "2026-12-14",
+      "review_notes": "3:1. W 29:06 Dawid Daniluk uderza z własnej połowy. Bramka rywala jest poza kadrem. Widać reakcję zawodników, zmianę wyniku na 3:1 w 29:12 i wznowienie Wiary ze środka. Protokół PLP przypisuje ten gol do 27. minuty."
+    },
+    {
+      "match_id": "13972",
+      "side": "opponent",
+      "player_id": "11924",
+      "minute": "28",
+      "video_id": "9R8ynlq27dw",
+      "timestamp_seconds": 1838,
+      "verification_source": "observed_video_frame",
+      "verified_by": "Codex — przegląd transmisji PLP",
+      "verified_at": "2026-12-14",
+      "review_notes": "3:2. Po podaniu przed pole karne Filip Tworkowski strzela w 30:42. Piłka mija interweniującego bramkarza Boscha i wpada do siatki. W 30:47 grafika pokazuje 3:2."
     }
   ],
   "pending_reviews": [

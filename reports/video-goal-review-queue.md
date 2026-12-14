@@ -2,8 +2,8 @@
 
 Minuta meczu i czas nagrania nie są równoważne. Montaż, opóźniony
 start nagrania, dogrywka i różne połowy wymagają obejrzenia materiału.
-Potwierdzone linki: **271**.
-Niepotwierdzone gole w meczach z filmem: **9**.
+Potwierdzone linki: **276**.
+Niepotwierdzone gole w meczach z filmem: **4**.
 
 ## Zweryfikowane odnośniki do akcji lub komentarza gola
 
@@ -292,6 +292,11 @@ Znacznik wskazuje obejrzaną fazę akcji albo jawnie oznaczony komentarz gola w 
 | [PLP 10973](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-zps-biaform-sa-2/) / Wnuszyński Karol (Bosch) / 25′ | [YouTube 911 s](https://www.youtube.com/watch?v=RNCMtKItPww&t=911s) | Akcja od 15:11. Bosch, Wnuszyński Karol, 25′. Kolejne kadry w 15:17 i 15:25. Zmiana wyniku na tablicy w hali potwierdza kolejność i stronę strzelającą. |
 | [PLP 8455](https://podlaskaliga.pl/wydarzenie/fc-progress-bialystok-vs-bosch-service-tech-car/) / Moskal Paweł (Bosch) / 26′ | [YouTube 315 s](https://www.youtube.com/watch?v=OV8wO2RDQW4&t=315s) | Akcja od 5:15. Bosch, Moskal Paweł, 26′. Kolejne kadry w 5:21 i 5:29. |
 | [PLP 8455](https://podlaskaliga.pl/wydarzenie/fc-progress-bialystok-vs-bosch-service-tech-car/) / Kadłubowski Krzysztof (Bosch) / 27′ | [YouTube 406 s](https://www.youtube.com/watch?v=OV8wO2RDQW4&t=406s) | Akcja od 6:46. Bosch, Kadłubowski Krzysztof, 27′. Kolejne kadry w 6:52 i 7:00. |
+| [PLP 13972](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/) / Tworkowski Filip (rywal) / 1′ | [YouTube 107 s](https://www.youtube.com/watch?v=9R8ynlq27dw&t=107s) | 0:1. Filip Tworkowski przyjmuje piłkę przed polem karnym i strzela w upadku w 1:52. Bramkarz Boscha odwraca się do siatki, a w 1:55 grafika pokazuje 0:1. |
+| [PLP 13972](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/) / Bączek Szymon (Bosch) / 24′ | [YouTube 1605 s](https://www.youtube.com/watch?v=9R8ynlq27dw&t=1605s) | 1:1. Po rozegraniu rzutu rożnego Szymon Bączek zamyka akcję przy dalszym słupku w 26:50. Widać piłkę w siatce i wznowienie Wiary ze środka. Grafika pokazuje wyrównanie dopiero w 28:11. |
+| [PLP 13972](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/) / Dawid Daniluk (Bosch) / 25′ | [YouTube 1681 s](https://www.youtube.com/watch?v=9R8ynlq27dw&t=1681s) | 2:1. Po długim podaniu Dawid Daniluk wygrywa pojedynek przy bocznej linii i strzela z ostrego kąta. W 28:06 piłka jest w siatce, a w 28:12 grafika pokazuje 2:1. |
+| [PLP 13972](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/) / Dawid Daniluk (Bosch) / 27′ | [YouTube 1742 s](https://www.youtube.com/watch?v=9R8ynlq27dw&t=1742s) | 3:1. W 29:06 Dawid Daniluk uderza z własnej połowy. Bramka rywala jest poza kadrem. Widać reakcję zawodników, zmianę wyniku na 3:1 w 29:12 i wznowienie Wiary ze środka. Protokół PLP przypisuje ten gol do 27. minuty. |
+| [PLP 13972](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/) / Tworkowski Filip (rywal) / 28′ | [YouTube 1838 s](https://www.youtube.com/watch?v=9R8ynlq27dw&t=1838s) | 3:2. Po podaniu przed pole karne Filip Tworkowski strzela w 30:42. Piłka mija interweniującego bramkarza Boscha i wpada do siatki. W 30:47 grafika pokazuje 3:2. |
 
 ## Bramki Superpucharu
 
@@ -310,11 +315,6 @@ Znacznik wskazuje obejrzaną fazę akcji albo jawnie oznaczony komentarz gola w 
 | [PLP 8437](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-vesta-2/) | Vovchyk Maksym | 20′ | [I połowa](https://www.youtube.com/watch?v=66-xHXFSMto) | W okolicy zdarzenia kamera pokazuje inne miejsce na boisku. W 18:43 autor mówi, że nie zarejestrował akcji. |
 | [PLP 8452](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga/) | Moniuszko Adrian | brak w PLP | [I połowa](https://www.youtube.com/watch?v=CxOVXkWO5po) | PLP podaje nazwisko Adriana Moniuszki i jednego gola Bajagi do przerwy. Nie podaje minuty, a w nagraniu nie udało się potwierdzić jego strzału. |
 | [PLP 10254](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-konceptbud/) | Jurkowicz Mateusz | 2′ | [I połowa](https://www.youtube.com/watch?v=0XI7lrFPfSg) | Pierwsza część nagrania trwa 15:50. W dostępnych ujęciach nie udało się ustalić momentu pierwszego gola Mateusza Jurkowicza. |
-| [PLP 13972](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/) | Bączek Szymon | 24′ | [Transmisja PLP](https://www.youtube.com/watch?v=9R8ynlq27dw) |  |
-| [PLP 13972](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/) | Dawid Daniluk | 25′ | [Transmisja PLP](https://www.youtube.com/watch?v=9R8ynlq27dw) |  |
-| [PLP 13972](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/) | Dawid Daniluk | 27′ | [Transmisja PLP](https://www.youtube.com/watch?v=9R8ynlq27dw) |  |
-| [PLP 13972](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/) | Tworkowski Filip | 1′ | [Transmisja PLP](https://www.youtube.com/watch?v=9R8ynlq27dw) |  |
-| [PLP 13972](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/) | Tworkowski Filip | 28′ | [Transmisja PLP](https://www.youtube.com/watch?v=9R8ynlq27dw) |  |
 
 Aby dodać bezpośredni link, zapisz w pliku data/video_goal_evidence.json
 identyfikatory meczu, zawodnika, filmu, minutę PLP, prawdziwy czas wideo
