@@ -1,16 +1,16 @@
 # Bosch — źródłowy audyt nagrań YouTube
 
-Kompendium nie zakłada, że brak filmu oznacza brak rozegranego meczu. 
-Automatyczne powiązanie wymaga jednoznacznego rywala i wyniku;
-gdy wiele meczów pasuje, materiał pozostaje nieprzypisany.
+Nagrania dopasowujemy po rywalu i wyniku. W przypadku transmisji PLP bez wyniku
+sprawdzamy nazwy obu drużyn, link z podsumowania meczu i dostępną datę publikacji.
+Jeśli pasuje kilka spotkań, film czeka na weryfikację.
 
 ## Podsumowanie
 
-- Mecze z materiałem wideo: **57 / 117**
-- Mecze bez materiału wideo: **60**
+- Mecze z materiałem wideo: **58 / 117**
+- Mecze bez materiału wideo: **59**
 - Znane filmy: **133**
-- Filmy bez powiązanego meczu: **15**
-- Materiały oczekujące na identyfikację: **4**; odrzucone powiązania / materiały spoza meczów: **2**
+- Filmy bez powiązanego meczu: **14**
+- Materiały oczekujące na identyfikację: **3**; odrzucone powiązania / materiały spoza meczów: **2**
 - Filmy pomijane poza PLP: **5**; widoczne w archiwum: **128**
 
 ## Pokrycie według sezonów
@@ -25,13 +25,12 @@ gdy wiele meczów pasuje, materiał pozostaje nieprzypisany.
 | Orlik 2025 | 14 | 7 | 7 |
 | Hala 2025/2026 | 15 | 0 | 15 |
 | Orlik 2026 | 15 | 15 | 0 |
-| Hala 2026/2027 | 4 | 3 | 1 |
+| Hala 2026/2027 | 4 | 4 | 0 |
 
 ## Nieprzypisane materiały
 
 | Film YouTube | Kanał | Kandydat z potwierdzonym wynikiem | Informacja o rozgrywkach |
 |---|---|---|---|
-| [Bosch Service Tech-Car vs WIARA PIASTA II ¦ 4 kolejka ¦ Hala 2026/2027 ¦ VI edycja](https://www.youtube.com/watch?v=9R8ynlq27dw) | Podlaska Liga Piłkarska | Brak jednoznacznego dopasowania | Brak potwierdzenia rozgrywek |
 | [Bosch Tech Car Service - Rambo](https://www.youtube.com/watch?v=ip4f5qE7-Cs) | Piotr Gołabeski | Brak jednoznacznego dopasowania | Użytkownik wskazał 19.10.2026 prawdopodobny Superpuchar lub inny turniej PLP. Rozpoznanie nie jest pewne; brak potwierdzonej nazwy rozgrywek, daty meczu i protokołu. Materiał zachowany do identyfikacji poza meczami ligowymi. |
 | [Bosch Tech Car Service - Krokus](https://www.youtube.com/watch?v=2TgTJHeWd4o) | Piotr Gołabeski | Brak jednoznacznego dopasowania | Użytkownik wskazał 19.10.2026 prawdopodobny Superpuchar lub inny turniej PLP. Rozpoznanie nie jest pewne; brak potwierdzonej nazwy rozgrywek, daty meczu i protokołu. Materiał zachowany do identyfikacji poza meczami ligowymi. |
 | [Bosch Tech Car Service - Prestige](https://www.youtube.com/watch?v=o4tWJ0ngczs) | Piotr Gołabeski | Brak jednoznacznego dopasowania | Użytkownik wskazał 19.10.2026 prawdopodobny Superpuchar lub inny turniej PLP. Rozpoznanie nie jest pewne; brak potwierdzonej nazwy rozgrywek, daty meczu i protokołu. Materiał zachowany do identyfikacji poza meczami ligowymi. |
@@ -123,7 +122,6 @@ gdy wiele meczów pasuje, materiał pozostaje nieprzypisany.
 | 2026-03-07 | Hala 2025/2026 | Biuro Serwis-Kopiarki Białystok | 2:4 | [protokół](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-biuro-serwis-kopiarki-bialystok/) |
 | 2026-03-15 | Hala 2025/2026 | Waleczne Orły | 1:1 | [protokół](https://podlaskaliga.pl/wydarzenie/waleczne-orly-vs-bosch-service-tech-car-2/) |
 | 2026-03-21 | Hala 2025/2026 | Unibep Bielsk Podlaski | 1:0 | [protokół](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-unibep-bielsk-podlaski-4/) |
-| 2026-12-13 | Hala 2026/2027 | WIARA PIASTA II | 3:2 | [protokół](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/) |
 
 ## Zasada dokładności
 

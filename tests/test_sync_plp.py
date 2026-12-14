@@ -1,7 +1,9 @@
 import importlib.util
 from pathlib import Path
+import sys
 import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 spec = importlib.util.spec_from_file_location("sync_plp", Path(__file__).resolve().parents[1] / "src/sync_plp.py")
 sync = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sync)
@@ -16,6 +18,21 @@ KNOWN=[{"id":"orlik-2026","name":"Orlik 2026"}]
 LEGACY=[{"id":"orlik26-1","sid":"orlik-2026","date":"2026-04-19","opponent":"VESTA"}]
 
 class SynchronizationTests(unittest.TestCase):
+    def test_summary_contains_only_direct_youtube_video_ids(self):
+        event = match(901, "2026-04-19", 2, 1)
+        event["content"] = {"rendered": """
+            <p><a href="https://youtube.com/live/9R8ynlq27dw?feature=share">Transmisja</a></p>
+            <a href="https://www.youtube.com/watch?x=1&amp;v=9R8ynlq27dw">Powtórka</a>
+            <a href="https://youtu.be/abcdefghijk?t=42">Skrót</a>
+            <iframe src="https://www.youtube.com/embed/abcdefghijk"></iframe>
+            <a href="https://youtube.com.example.org/live/XXXXXXXXXXX">Obcy adres</a>
+            <a href="https://youtube.com/@abcdefghijk">Kanał</a>
+            <a href="https://youtube.com/watch?v=not-an-id">Zły link</a>
+        """}
+        parsed = sync.parse_event(event, 234, "orlik-2026", "Orlik 2026", LEGACY, {})
+        self.assertEqual(parsed["summary_video_ids"], ["9R8ynlq27dw", "abcdefghijk"])
+        self.assertEqual(parsed["id"], "orlik26-1")
+
     def test_upcoming_game_is_listed_without_adding_points_or_player_appearances(self):
         played = match(901, "2026-11-15", 2, 1)
         upcoming = {**match(902, "2099-12-13T11:40:00", "", ""),

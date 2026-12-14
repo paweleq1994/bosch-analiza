@@ -11,6 +11,47 @@ spec=importlib.util.spec_from_file_location("vid",Path(__file__).resolve().paren
 mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
 
 class Videos(unittest.TestCase):
+    def test_plp_summary_links_stream_with_round_and_season_in_title(self):
+        fixture = {"id": "13972", "season": "Hala 2026/2027", "date": "2026-12-13",
+                   "match": "Bosch Service Tech-Car vs WIARA PIASTA II",
+                   "event_link": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/",
+                   "summary_video_ids": ["9R8ynlq27dw"]}
+        video = {"id": "9R8ynlq27dw", "channel": "Podlaska Liga Piłkarska", "date": fixture["date"],
+                 "title": fixture["match"] + " | 4 kolejka | Hala 2026/2027 | VI edycja",
+                 "status": "needs_review", "match_id": None}
+        snapshot = {"videos": [video], "manual_bindings": {}}
+        with patch.object(mod, "summary_broadcast") as fetch:
+            result, count, warnings = mod.sync([], snapshot, {"matches": [fixture]}, None)
+            fetch.assert_not_called()
+        self.assertEqual((count, warnings), (0, []))
+        mod.reconcile_recordings(result, [fixture])
+        recording, = result["videos"]
+        self.assertEqual((recording["match_id"], recording["segment"]), ("13972", "Transmisja PLP"))
+        self.assertEqual(recording["verification_source"], fixture["event_link"])
+        self.assertEqual(mod.match_video(video, [dict(fixture, summary_video_ids=[])]), "13972")
+        self.assertIsNone(mod.match_video(dict(video, date="2026-11-01"), [fixture]))
+        self.assertIsNone(mod.match_video(video, [dict(fixture, match=fixture["match"][:-3])]))
+        self.assertIsNone(mod.match_video(video, [fixture, dict(fixture, id="duplicate")]))
+
+    def test_summary_can_recover_stream_absent_from_feed_without_inventing_date(self):
+        fixture = {"id": "42", "match": "Bosch vs Rywal", "date": "2026-12-13",
+                   "event_link": "https://podlaskaliga.pl/wydarzenie/bosch-vs-rywal/",
+                   "summary_video_ids": ["abcdefghijk"]}
+        site = {"matches": [fixture]}
+        info = {"author_name": "Podlaska Liga Piłkarska", "title": "Bosch vs Rywal | 4 kolejka"}
+        with patch.object(mod, "urlopen") as request:
+            request.return_value.__enter__.return_value.read.return_value = json.dumps(info)
+            result, count, warnings = mod.sync([], {}, site, None)
+        self.assertEqual((count, warnings), (1, []))
+        mod.reconcile_recordings(result, [fixture])
+        video, = result["videos"]
+        self.assertEqual((video["match_id"], video["date"]), ("42", ""))
+        self.assertEqual(video["url"], "https://www.youtube.com/watch?v=abcdefghijk")
+        self.assertIsNone(mod.match_video(video, [dict(fixture, summary_video_ids=[])]))
+        with patch.object(mod, "summary_broadcast") as fetch:
+            mod.sync([], {"manual_bindings": {"abcdefghijk": {"status": "rejected"}}}, site, None)
+            fetch.assert_not_called()
+
     def test_exact_upload_date_replaces_stale_auto_link_without_changing_reviewed_links(self):
         matches = [
             {"id": "old", "date": "2024-01-21", "opponent": "4Technology", "gf": 0, "ga": 2},

@@ -10,12 +10,13 @@ import argparse
 from collections import defaultdict
 from datetime import date
 from html import unescape
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
 import sys
 import unicodedata
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 from collect_match_player_evidence import event_stat
@@ -137,6 +138,37 @@ def date_today():
     return date.today().isoformat()
 
 
+class SummaryVideos(HTMLParser):
+    """Keep only video IDs from the SportsPress event body, never site navigation."""
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in {"a", "iframe"}:
+            return
+        try:
+            url = urlsplit(dict(attrs).get("href" if tag == "a" else "src") or "")
+        except ValueError:
+            return
+        if url.scheme not in {"https", "http"}:
+            return
+        host = url.netloc.lower()
+        if host == "youtu.be":
+            video_id = url.path.removeprefix("/")
+        elif host in {"youtube.com", "www.youtube.com", "m.youtube.com"}:
+            if url.path == "/watch":
+                video_id = parse_qs(url.query).get("v", [""])[0]
+            elif url.path.startswith(("/live/", "/embed/")):
+                video_id = url.path.split("/", 2)[2]
+            else:
+                return
+        else:
+            return
+        if re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+            self.ids.add(video_id)
+
+
 def parse_event(event, plp_season_id: int, public_season_id: str, season_name: str, legacy: list[dict], profiles):
     teams = [number(item) for item in event.get("teams") or []]
     if len(teams) != 2 or BOSCH_ID not in teams or None in teams:
@@ -160,6 +192,10 @@ def parse_event(event, plp_season_id: int, public_season_id: str, season_name: s
     if len(legacy_candidates) == 1:
         match_id = str(legacy_candidates[0]["id"])
     stats, complete = player_stats_from_event(event, profiles)
+    summary = SummaryVideos()
+    content = event.get("content")
+    if isinstance(content, dict) and isinstance(content.get("rendered"), str):
+        summary.feed(content["rendered"])
     firsthalf = ((score.get(str(BOSCH_ID)) or {}).get("firsthalf"), (score.get(str(other_id)) or {}).get("firsthalf"))
     halftime = f"{firsthalf[0]}:{firsthalf[1]}" if all(number(v) is not None for v in firsthalf) else ""
     return {
@@ -167,6 +203,7 @@ def parse_event(event, plp_season_id: int, public_season_id: str, season_name: s
         "plp_season_id": str(plp_season_id), "season": season_name, "date": date_value,
         "opponent_id": other_id, "opponent": opponent, "match": title,
         "gf": own, "ga": conceded, "halftime": halftime,
+        **({"summary_video_ids": sorted(summary.ids)} if summary.ids else {}),
         "event_link": event.get("link") or "", "player_stats": stats,
         "player_stats_complete": complete,
     }

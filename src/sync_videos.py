@@ -9,6 +9,7 @@ from datetime import date
 from concurrent.futures import ThreadPoolExecutor
 from html import unescape
 from indoor_goals import tracked_fixture
+from urllib.parse import urlencode
 from urllib.request import urlopen
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -112,6 +113,10 @@ def opponent_in(title, opponent):
     if o=="unibep s a":variants.add("unibep")
     return any(len(v)>=4 and re.search(r"(?<!\w)"+re.escape(v)+r"(?!\w)",t) for v in variants)
 
+def is_scoreless_broadcast(video):
+    return video_source_priority(video.get("channel")) == PLP and not SCORE.search(video["title"])
+
+
 def match_video(video,matches):
     """Match uniquely using Bosch, result, opponent and official team aliases."""
     if video.get("status") in {"ignored", "rejected"} or video.get("review_category") in {"outside_plp", "possible_plp_tournament"}:
@@ -121,18 +126,20 @@ def match_video(video,matches):
     if "bosch" not in normalized_title or re.search(r"\b(superpuchar|super cup)\b", normalized_title):
         return None
 
-    # PLP stream titles commonly contain just the two teams. Require an exact
-    # fixture title and a publication close to kickoff for these scoreless titles.
-    if video_source_priority(video.get("channel")) == PLP and not SCORE.search(title):
+    # PLP appends the round and season after a pipe. Compare both teams,
+    # including reserve team suffixes such as "II", before looking at dates.
+    if is_scoreless_broadcast(video):
         uploaded = iso_date(video.get("date"))
-        if not uploaded:
-            return None
         def teams(label):
             parts = re.split(r"\s+vs?\.?\s+", label, flags=re.I)
             return sorted(map(norm, parts)) if len(parts) == 2 else []
-        names = teams(title)
-        candidates = [m for m in matches if tracked_fixture(m) and names and names == teams(m.get("match", ""))
-                      and abs((date.fromisoformat(uploaded) - date.fromisoformat(m["date"])).days) <= 1]
+        names = teams(title.partition("|")[0])
+        linked = [m for m in matches if video.get("id") in m.get("summary_video_ids", ())]
+        if not names or len(linked) > 1 or (not linked and not uploaded):
+            return None
+        pool = linked or [m for m in matches if tracked_fixture(m)]
+        candidates = [m for m in pool if names == teams(m.get("match", ""))
+                      and (not uploaded or abs((date.fromisoformat(uploaded) - date.fromisoformat(m["date"])).days) <= 1)]
         return str(candidates[0]["id"]) if len(candidates) == 1 else None
 
     aliases = {}
@@ -243,6 +250,22 @@ def list_channel(source):
             if VIDEO_ID.fullmatch(str(v.get("id") or ""))
             and (not source.get("title_contains") or norm(source["title_contains"]) in norm(v.get("title")))]
 
+def summary_broadcast(video_id):
+    """Verify a PLP summary link even when it is absent from the channel listing."""
+    if not VIDEO_ID.fullmatch(video_id):
+        raise ValueError("Invalid video ID")
+    url = "https://www.youtube.com/watch?v=" + video_id
+    query = urlencode({"url": url, "format": "json"})
+    with urlopen("https://www.youtube.com/oembed?" + query, timeout=10) as response:
+        info = json.load(response)
+    if not isinstance(info, dict) or not isinstance(info.get("title"), str):
+        raise ValueError("Missing video title")
+    if video_source_priority(info.get("author_name")) != PLP:
+        return None
+    return {"id": video_id, "title": info["title"], "url": url, "channel": info["author_name"],
+            "date": "", "segment": "", "match_id": None, "status": "needs_review"}
+
+
 def sync(sources,previous,site,archives):
     existing={v["id"]:dict(v) for v in previous.get("videos",[]) if v.get("id")}
     archived={v["id"] for v in site.get("videos",[]) if v.get("id")}
@@ -266,6 +289,17 @@ def sync(sources,previous,site,archives):
                 v["match_id"]=target;v["status"]="matched_auto"
             existing[v["id"]]=v
             total_new+=1
+    summary_ids = {vid for m in matches for vid in m.get("summary_video_ids", ())}
+    known_ids = existing.keys() | archived | previous.get("manual_bindings", {}).keys()
+    for vid in sorted(summary_ids - known_ids):
+        try:
+            video = summary_broadcast(vid)
+        except (OSError, ValueError, KeyError) as error:
+            warnings.append(f"PLP summary {vid}: {error}")
+            continue
+        if video and match_video(video, matches):
+            existing[vid] = video
+            total_new += 1
     # Re-evaluate unassigned videos against every known official season safely.
     for v in existing.values():
         if v["id"] in previous.get("manual_bindings", {}):
@@ -278,13 +312,21 @@ def sync(sources,previous,site,archives):
             "manual_bindings":previous.get("manual_bindings",{})},total_new,warnings
 
 def reconcile_recordings(updated, fixtures):
+    by_id = {str(m["id"]): m for m in fixtures}
     for video in updated["videos"]:
         if video["id"] in updated["manual_bindings"] or video.get("status") not in {"needs_review", "matched_auto"}:
             continue
         # A flat playlist often omits the date. Decide only after the metadata
         # lookup, with fixtures discovered in this very same synchronization.
         video["segment"] = video.get("segment") or video_segment(video["title"])
-        target = match_video(video, fixtures) if iso_date(video.get("date")) else None
+        broadcast = is_scoreless_broadcast(video)
+        target = match_video(video, fixtures) if iso_date(video.get("date")) or broadcast else None
+        fixture = by_id.get(target, {})
+        if broadcast and video["id"] in fixture.get("summary_video_ids", ()):
+            video["segment"] = video["segment"] or "Transmisja PLP"
+            video["verification_source"] = fixture["event_link"]
+        elif broadcast:
+            video.pop("verification_source", None)
         video.update(match_id=target, status="matched_auto" if target else "needs_review")
 
 

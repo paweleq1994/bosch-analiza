@@ -776,9 +776,10 @@
       "url": "https://www.youtube.com/watch?v=9R8ynlq27dw",
       "date": "2026-12-13",
       "channel": "Podlaska Liga Piłkarska",
-      "segment": "",
-      "match_id": null,
-      "status": "needs_review"
+      "segment": "Transmisja PLP",
+      "match_id": "13972",
+      "status": "matched_auto",
+      "verification_source": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/"
     }
   ],
   "manual_bindings": {

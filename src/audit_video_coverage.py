@@ -30,9 +30,9 @@ def build_report(database: dict) -> str:
     report = [
         "# Bosch — źródłowy audyt nagrań YouTube",
         "",
-        "Kompendium nie zakłada, że brak filmu oznacza brak rozegranego meczu. ",
-        "Automatyczne powiązanie wymaga jednoznacznego rywala i wyniku;",
-        "gdy wiele meczów pasuje, materiał pozostaje nieprzypisany.",
+        "Nagrania dopasowujemy po rywalu i wyniku. W przypadku transmisji PLP bez wyniku",
+        "sprawdzamy nazwy obu drużyn, link z podsumowania meczu i dostępną datę publikacji.",
+        "Jeśli pasuje kilka spotkań, film czeka na weryfikację.",
         "",
         "## Podsumowanie",
         "",
