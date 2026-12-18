@@ -780,6 +780,16 @@
       "match_id": "13972",
       "status": "matched_auto",
       "verification_source": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/"
+    },
+    {
+      "id": "Zd-PQVIE3ww",
+      "title": "Bosch Service Tech-Car vs FC Bajaga | 5. kolejka | Hala 2026/2027 | VI edycja",
+      "url": "https://www.youtube.com/watch?v=Zd-PQVIE3ww",
+      "date": "2026-12-18",
+      "channel": "Podlaska Liga Piłkarska",
+      "segment": "",
+      "match_id": null,
+      "status": "needs_review"
     }
   ],
   "manual_bindings": {
