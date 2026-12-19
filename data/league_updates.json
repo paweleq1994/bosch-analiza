@@ -88,14 +88,14 @@
       "id": "150",
       "plp_id": "150",
       "name": "Hala 2026/2027",
-      "position": 5,
+      "position": 8,
       "points": 6,
-      "matches": 4,
+      "matches": 5,
       "wins": 2,
       "draws": 0,
-      "losses": 2,
+      "losses": 3,
       "gf": 11,
-      "ga": 7,
+      "ga": 8,
       "clean_sheets": 1,
       "table": "1. LIGA Hala’26/27",
       "origin": "plp_sync",
@@ -103,15 +103,7 @@
       "league_ids": [
         "122"
       ],
-      "source_url": "https://podlaskaliga.pl/tabela/1-liga-hala26-27/",
-      "upcoming": [
-        {
-          "date": "2026-12-19",
-          "time": "17:20",
-          "title": "Bosch Service Tech-Car vs Fc Bajaga",
-          "url": "https://podlaskaliga.pl/?post_type=sp_event&p=13994"
-        }
-      ]
+      "source_url": "https://podlaskaliga.pl/tabela/1-liga-hala26-27/"
     },
     {
       "id": "125",
@@ -13549,6 +13541,126 @@
         }
       ],
       "player_stats_complete": true
+    },
+    {
+      "id": "13994",
+      "event_id": "13994",
+      "sid": "150",
+      "plp_season_id": "150",
+      "season": "Hala 2026/2027",
+      "date": "2026-12-19",
+      "opponent_id": 6959,
+      "opponent": "Fc Bajaga",
+      "match": "Bosch Service Tech-Car vs Fc Bajaga",
+      "gf": 0,
+      "ga": 1,
+      "halftime": "0:1",
+      "summary_video_ids": [
+        "Zd-PQVIE3ww"
+      ],
+      "event_link": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga-2/",
+      "player_stats": [
+        {
+          "id": "2204",
+          "name": "Daniluk Dawid",
+          "apps": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "top": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "9400",
+          "name": "Hyżyk Szymon",
+          "apps": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "top": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": "7272",
+          "name": "Jurkowicz Rafał",
+          "apps": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "top": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "13194",
+          "name": "Karpowicz Kamil",
+          "apps": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "top": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "7277",
+          "name": "Klepacki Przemysław",
+          "apps": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "top": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "1960",
+          "name": "Moskal Paweł",
+          "apps": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "top": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": "8656",
+          "name": "Muczyński Karol",
+          "apps": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "top": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "13196",
+          "name": "Rogon Damian",
+          "apps": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "top": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "7284",
+          "name": "Rutkowski Mateusz (GK)",
+          "apps": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "top": 0,
+          "yellow": 0,
+          "red": 0
+        }
+      ],
+      "player_stats_complete": true
     }
   ],
   "player_seasons": [
@@ -16374,7 +16486,7 @@
     {
       "id": "13194",
       "name": "Karpowicz Kamil",
-      "apps": 3,
+      "apps": 4,
       "goals": 2,
       "assists": 2,
       "motm": 1,
@@ -16385,6 +16497,7 @@
       "origin": "plp_match_performance",
       "match_performance_verified": true,
       "match_performance_sources": [
+        "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga-2/",
         "https://podlaskaliga.pl/wydarzenie/4technology-vs-bosch-service-tech-car-2/",
         "https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car-2/",
         "https://podlaskaliga.pl/wydarzenie/hanbud-vs-bosch-service-tech-car-3/"
@@ -16393,7 +16506,7 @@
     {
       "id": "13196",
       "name": "Rogon Damian",
-      "apps": 3,
+      "apps": 4,
       "goals": 2,
       "assists": 2,
       "motm": 0,
@@ -16404,6 +16517,7 @@
       "origin": "plp_match_performance",
       "match_performance_verified": true,
       "match_performance_sources": [
+        "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga-2/",
         "https://podlaskaliga.pl/wydarzenie/4technology-vs-bosch-service-tech-car-2/",
         "https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car-2/",
         "https://podlaskaliga.pl/wydarzenie/hanbud-vs-bosch-service-tech-car-3/"
@@ -16429,17 +16543,18 @@
     {
       "id": "1960",
       "name": "Moskal Paweł",
-      "apps": 4,
+      "apps": 5,
       "goals": 0,
       "assists": 1,
       "motm": 0,
       "top": 0,
-      "yellow": 0,
+      "yellow": 1,
       "red": 0,
       "sid": "150",
       "origin": "plp_match_performance",
       "match_performance_verified": true,
       "match_performance_sources": [
+        "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga-2/",
         "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/",
         "https://podlaskaliga.pl/wydarzenie/4technology-vs-bosch-service-tech-car-2/",
         "https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car-2/",
@@ -16449,7 +16564,7 @@
     {
       "id": "2204",
       "name": "Daniluk Dawid",
-      "apps": 4,
+      "apps": 5,
       "goals": 2,
       "assists": 0,
       "motm": 1,
@@ -16460,6 +16575,7 @@
       "origin": "plp_match_performance",
       "match_performance_verified": true,
       "match_performance_sources": [
+        "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga-2/",
         "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/",
         "https://podlaskaliga.pl/wydarzenie/4technology-vs-bosch-service-tech-car-2/",
         "https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car-2/",
@@ -16469,7 +16585,7 @@
     {
       "id": "7272",
       "name": "Jurkowicz Rafał",
-      "apps": 4,
+      "apps": 5,
       "goals": 2,
       "assists": 1,
       "motm": 0,
@@ -16480,6 +16596,7 @@
       "origin": "plp_match_performance",
       "match_performance_verified": true,
       "match_performance_sources": [
+        "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga-2/",
         "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/",
         "https://podlaskaliga.pl/wydarzenie/4technology-vs-bosch-service-tech-car-2/",
         "https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car-2/",
@@ -16489,7 +16606,7 @@
     {
       "id": "7277",
       "name": "Klepacki Przemysław",
-      "apps": 4,
+      "apps": 5,
       "goals": 0,
       "assists": 2,
       "motm": 0,
@@ -16500,6 +16617,7 @@
       "origin": "plp_match_performance",
       "match_performance_verified": true,
       "match_performance_sources": [
+        "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga-2/",
         "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/",
         "https://podlaskaliga.pl/wydarzenie/4technology-vs-bosch-service-tech-car-2/",
         "https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car-2/",
@@ -16509,7 +16627,7 @@
     {
       "id": "7284",
       "name": "Rutkowski Mateusz (GK)",
-      "apps": 2,
+      "apps": 3,
       "goals": 0,
       "assists": 0,
       "motm": 0,
@@ -16520,6 +16638,7 @@
       "origin": "plp_match_performance",
       "match_performance_verified": true,
       "match_performance_sources": [
+        "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga-2/",
         "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/",
         "https://podlaskaliga.pl/wydarzenie/hanbud-vs-bosch-service-tech-car-3/"
       ]
@@ -16544,7 +16663,7 @@
     {
       "id": "8656",
       "name": "Muczyński Karol",
-      "apps": 3,
+      "apps": 4,
       "goals": 2,
       "assists": 0,
       "motm": 0,
@@ -16555,6 +16674,7 @@
       "origin": "plp_match_performance",
       "match_performance_verified": true,
       "match_performance_sources": [
+        "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga-2/",
         "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-wiara-piasta-ii-3/",
         "https://podlaskaliga.pl/wydarzenie/top-auto-vs-bosch-service-tech-car-2/",
         "https://podlaskaliga.pl/wydarzenie/hanbud-vs-bosch-service-tech-car-3/"
@@ -16563,17 +16683,18 @@
     {
       "id": "9400",
       "name": "Hyżyk Szymon",
-      "apps": 2,
+      "apps": 3,
       "goals": 0,
       "assists": 0,
       "motm": 0,
       "top": 0,
-      "yellow": 0,
+      "yellow": 1,
       "red": 0,
       "sid": "150",
       "origin": "plp_match_performance",
       "match_performance_verified": true,
       "match_performance_sources": [
+        "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga-2/",
         "https://podlaskaliga.pl/wydarzenie/4technology-vs-bosch-service-tech-car-2/",
         "https://podlaskaliga.pl/wydarzenie/hanbud-vs-bosch-service-tech-car-3/"
       ]

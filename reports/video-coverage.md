@@ -6,12 +6,12 @@ Jeśli pasuje kilka spotkań, film czeka na weryfikację.
 
 ## Podsumowanie
 
-- Mecze z materiałem wideo: **58 / 117**
+- Mecze z materiałem wideo: **59 / 118**
 - Mecze bez materiału wideo: **59**
-- Znane filmy: **134**
-- Filmy bez powiązanego meczu: **15**
-- Materiały oczekujące na identyfikację: **4**; odrzucone powiązania / materiały spoza meczów: **2**
-- Filmy pomijane poza PLP: **5**; widoczne w archiwum: **129**
+- Znane filmy: **136**
+- Filmy bez powiązanego meczu: **16**
+- Materiały oczekujące na identyfikację: **5**; odrzucone powiązania / materiały spoza meczów: **2**
+- Filmy pomijane poza PLP: **5**; widoczne w archiwum: **131**
 
 ## Pokrycie według sezonów
 
@@ -25,13 +25,14 @@ Jeśli pasuje kilka spotkań, film czeka na weryfikację.
 | Orlik 2025 | 14 | 7 | 7 |
 | Hala 2025/2026 | 15 | 0 | 15 |
 | Orlik 2026 | 15 | 15 | 0 |
-| Hala 2026/2027 | 4 | 4 | 0 |
+| Hala 2026/2027 | 5 | 5 | 0 |
 
 ## Nieprzypisane materiały
 
 | Film YouTube | Kanał | Kandydat z potwierdzonym wynikiem | Informacja o rozgrywkach |
 |---|---|---|---|
-| [Bosch Service Tech-Car vs FC Bajaga ¦ 5. kolejka ¦ Hala 2026/2027 ¦ VI edycja](https://www.youtube.com/watch?v=Zd-PQVIE3ww) | Podlaska Liga Piłkarska | Brak jednoznacznego dopasowania | Brak potwierdzenia rozgrywek |
+| [BOSCH SERVICE TECH-CAR 0:1 BAJAGA ¦ II POŁOWA ](https://www.youtube.com/watch?v=7uPCm5R4LwI) | Marta Wnuszynska | Brak jednoznacznego dopasowania | Brak potwierdzenia rozgrywek |
+| [BOSCH SERVICE TECH-CAR 0:1 BAJAGA ¦ I POŁOWA ](https://www.youtube.com/watch?v=Ud-U2wwrt88) | Marta Wnuszynska | Brak jednoznacznego dopasowania | Brak potwierdzenia rozgrywek |
 | [Bosch Tech Car Service - Rambo](https://www.youtube.com/watch?v=ip4f5qE7-Cs) | Piotr Gołabeski | Brak jednoznacznego dopasowania | Użytkownik wskazał 19.10.2026 prawdopodobny Superpuchar lub inny turniej PLP. Rozpoznanie nie jest pewne; brak potwierdzonej nazwy rozgrywek, daty meczu i protokołu. Materiał zachowany do identyfikacji poza meczami ligowymi. |
 | [Bosch Tech Car Service - Krokus](https://www.youtube.com/watch?v=2TgTJHeWd4o) | Piotr Gołabeski | Brak jednoznacznego dopasowania | Użytkownik wskazał 19.10.2026 prawdopodobny Superpuchar lub inny turniej PLP. Rozpoznanie nie jest pewne; brak potwierdzonej nazwy rozgrywek, daty meczu i protokołu. Materiał zachowany do identyfikacji poza meczami ligowymi. |
 | [Bosch Tech Car Service - Prestige](https://www.youtube.com/watch?v=o4tWJ0ngczs) | Piotr Gołabeski | Brak jednoznacznego dopasowania | Użytkownik wskazał 19.10.2026 prawdopodobny Superpuchar lub inny turniej PLP. Rozpoznanie nie jest pewne; brak potwierdzonej nazwy rozgrywek, daty meczu i protokołu. Materiał zachowany do identyfikacji poza meczami ligowymi. |

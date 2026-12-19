@@ -31,11 +31,11 @@
       "origin": "PLP SportsPress"
     },
     "150": {
-      "apps": 4,
+      "apps": 5,
       "goals": 0,
       "assists": 1,
       "motm": 0,
-      "yellow": 0,
+      "yellow": 1,
       "red": 0,
       "name": "Hala 2026/2027",
       "origin": "PLP SportsPress"
@@ -389,7 +389,7 @@
       "origin": "PLP SportsPress"
     },
     "150": {
-      "apps": 4,
+      "apps": 5,
       "goals": 2,
       "assists": 1,
       "motm": 0,
@@ -745,7 +745,7 @@
       "origin": "PLP SportsPress"
     },
     "150": {
-      "apps": 4,
+      "apps": 5,
       "goals": 0,
       "assists": 2,
       "motm": 0,
@@ -1101,7 +1101,7 @@
       "origin": "PLP SportsPress"
     },
     "150": {
-      "apps": 2,
+      "apps": 3,
       "goals": 0,
       "assists": 0,
       "motm": 0,
@@ -1305,7 +1305,7 @@
       "origin": "PLP SportsPress"
     },
     "150": {
-      "apps": 3,
+      "apps": 4,
       "goals": 2,
       "assists": 0,
       "motm": 0,
@@ -1551,11 +1551,11 @@
       "origin": "PLP SportsPress"
     },
     "150": {
-      "apps": 2,
+      "apps": 3,
       "goals": 0,
       "assists": 0,
       "motm": 0,
-      "yellow": 0,
+      "yellow": 1,
       "red": 0,
       "name": "Hala 2026/2027",
       "origin": "PLP SportsPress"
@@ -1805,7 +1805,7 @@
       "origin": "PLP SportsPress"
     },
     "150": {
-      "apps": 4,
+      "apps": 5,
       "goals": 2,
       "assists": 0,
       "motm": 1,
@@ -1869,7 +1869,7 @@
       "origin": "PLP SportsPress"
     },
     "150": {
-      "apps": 3,
+      "apps": 4,
       "goals": 2,
       "assists": 2,
       "motm": 0,
@@ -2149,7 +2149,7 @@
       "origin": "PLP SportsPress"
     },
     "150": {
-      "apps": 3,
+      "apps": 4,
       "goals": 2,
       "assists": 2,
       "motm": 1,

@@ -6162,6 +6162,114 @@
       ]
     },
     {
+      "match_id": "13994",
+      "event_id": "13994",
+      "season_id": "150",
+      "date": "2026-12-19",
+      "source_url": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga-2/",
+      "players": [
+        {
+          "player_id": "13194",
+          "source_player_id": "13194",
+          "appearance": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0,
+          "own_goals": 0
+        },
+        {
+          "player_id": "13196",
+          "source_player_id": "13196",
+          "appearance": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0,
+          "own_goals": 0
+        },
+        {
+          "player_id": "1960",
+          "source_player_id": "1960",
+          "appearance": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 1,
+          "red": 0,
+          "own_goals": 0
+        },
+        {
+          "player_id": "2204",
+          "source_player_id": "2204",
+          "appearance": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0,
+          "own_goals": 0
+        },
+        {
+          "player_id": "7272",
+          "source_player_id": "7272",
+          "appearance": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0,
+          "own_goals": 0
+        },
+        {
+          "player_id": "7277",
+          "source_player_id": "7277",
+          "appearance": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0,
+          "own_goals": 0
+        },
+        {
+          "player_id": "7284",
+          "source_player_id": "7284",
+          "appearance": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0,
+          "own_goals": 0
+        },
+        {
+          "player_id": "8656",
+          "source_player_id": "8656",
+          "appearance": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0,
+          "own_goals": 0
+        },
+        {
+          "player_id": "9400",
+          "source_player_id": "9400",
+          "appearance": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 1,
+          "red": 0,
+          "own_goals": 0
+        }
+      ]
+    },
+    {
       "match_id": "7416",
       "event_id": "7416",
       "season_id": "120",

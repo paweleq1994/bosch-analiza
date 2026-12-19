@@ -787,7 +787,28 @@
       "url": "https://www.youtube.com/watch?v=Zd-PQVIE3ww",
       "date": "2026-12-18",
       "channel": "Podlaska Liga Piłkarska",
-      "segment": "",
+      "segment": "Transmisja PLP",
+      "match_id": "13994",
+      "status": "matched_auto",
+      "verification_source": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga-2/"
+    },
+    {
+      "id": "7uPCm5R4LwI",
+      "title": "BOSCH SERVICE TECH-CAR 0:1 BAJAGA | II POŁOWA ",
+      "url": "https://www.youtube.com/watch?v=7uPCm5R4LwI",
+      "date": "2026-12-19",
+      "channel": "Marta Wnuszynska",
+      "segment": "II połowa",
+      "match_id": null,
+      "status": "needs_review"
+    },
+    {
+      "id": "Ud-U2wwrt88",
+      "title": "BOSCH SERVICE TECH-CAR 0:1 BAJAGA | I POŁOWA ",
+      "url": "https://www.youtube.com/watch?v=Ud-U2wwrt88",
+      "date": "2026-12-19",
+      "channel": "Marta Wnuszynska",
+      "segment": "I połowa",
       "match_id": null,
       "status": "needs_review"
     }

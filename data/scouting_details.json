@@ -19742,6 +19742,15 @@
       "division": "hala_2026_27_h1",
       "matches": [
         {
+          "event_id": "13989",
+          "date": "2026-12-19",
+          "opponent_id": "1568",
+          "title": "FC DrTusz vs Adampol Glovis",
+          "gf": 2,
+          "ga": 2,
+          "url": "https://podlaskaliga.pl/wydarzenie/fc-drtusz-vs-adampol-glovis-5/"
+        },
+        {
           "event_id": "13932",
           "date": "2026-11-21",
           "opponent_id": "4389",
@@ -19761,19 +19770,19 @@
         }
       ],
       "standing_signature": {
-        "matches": 2,
+        "matches": 3,
         "wins": 1,
-        "draws": 1,
+        "draws": 2,
         "losses": 0,
-        "gf": 6,
-        "ga": 3,
-        "points": 4
+        "gf": 8,
+        "ga": 5,
+        "points": 5
       },
-      "verified_at": "2026-12-16",
+      "verified_at": "2026-12-19",
       "players": [
         {
           "id": "9266",
-          "apps": 2,
+          "apps": 3,
           "goals": 3,
           "assists": 1,
           "motm": 1,
@@ -19781,8 +19790,17 @@
           "red": 0
         },
         {
-          "id": "7187",
-          "apps": 2,
+          "id": "12251",
+          "apps": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "1631",
+          "apps": 1,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -19791,6 +19809,78 @@
         },
         {
           "id": "1923",
+          "apps": 3,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "10641",
+          "apps": 3,
+          "goals": 0,
+          "assists": 2,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "1927",
+          "apps": 2,
+          "goals": 1,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": "10324",
+          "apps": 3,
+          "goals": 3,
+          "assists": 2,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "3794",
+          "apps": 2,
+          "goals": 1,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "9897",
+          "apps": 2,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "5365",
+          "apps": 3,
+          "goals": 0,
+          "assists": 1,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "13758",
+          "apps": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "7187",
           "apps": 2,
           "goals": 0,
           "assists": 0,
@@ -19808,33 +19898,6 @@
           "red": 0
         },
         {
-          "id": "10641",
-          "apps": 2,
-          "goals": 0,
-          "assists": 1,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "1927",
-          "apps": 1,
-          "goals": 1,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "10324",
-          "apps": 2,
-          "goals": 1,
-          "assists": 2,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
           "id": "1934",
           "apps": 2,
           "goals": 0,
@@ -19842,33 +19905,6 @@
           "motm": 0,
           "yellow": 0,
           "red": 1
-        },
-        {
-          "id": "3794",
-          "apps": 1,
-          "goals": 1,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "9897",
-          "apps": 1,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "5365",
-          "apps": 2,
-          "goals": 0,
-          "assists": 1,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
         },
         {
           "id": "2080",
@@ -19888,6 +19924,15 @@
       "season_id": "150",
       "division": "hala_2026_27_h1",
       "matches": [
+        {
+          "event_id": "13994",
+          "date": "2026-12-19",
+          "opponent_id": "6951",
+          "title": "Bosch Service Tech-Car vs Fc Bajaga",
+          "gf": 1,
+          "ga": 0,
+          "url": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga-2/"
+        },
         {
           "event_id": "13976",
           "date": "2026-12-13",
@@ -19926,19 +19971,19 @@
         }
       ],
       "standing_signature": {
-        "matches": 4,
-        "wins": 3,
+        "matches": 5,
+        "wins": 4,
         "draws": 1,
         "losses": 0,
-        "gf": 13,
+        "gf": 14,
         "ga": 5,
-        "points": 10
+        "points": 13
       },
-      "verified_at": "2026-12-13",
+      "verified_at": "2026-12-19",
       "players": [
         {
           "id": "7192",
-          "apps": 4,
+          "apps": 5,
           "goals": 2,
           "assists": 3,
           "motm": 1,
@@ -19947,7 +19992,7 @@
         },
         {
           "id": "12454",
-          "apps": 2,
+          "apps": 3,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -19956,10 +20001,64 @@
         },
         {
           "id": "7220",
+          "apps": 4,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "7931",
+          "apps": 3,
+          "goals": 1,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "6025",
+          "apps": 5,
+          "goals": 7,
+          "assists": 1,
+          "motm": 1,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": "13790",
           "apps": 3,
           "goals": 0,
           "assists": 0,
           "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "13022",
+          "apps": 4,
+          "goals": 0,
+          "assists": 2,
+          "motm": 1,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "13201",
+          "apps": 3,
+          "goals": 0,
+          "assists": 1,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "7201",
+          "apps": 5,
+          "goals": 3,
+          "assists": 0,
+          "motm": 1,
           "yellow": 0,
           "red": 0
         },
@@ -19976,51 +20075,6 @@
           "id": "11939",
           "apps": 3,
           "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "7931",
-          "apps": 2,
-          "goals": 1,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "6025",
-          "apps": 4,
-          "goals": 7,
-          "assists": 1,
-          "motm": 1,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "13790",
-          "apps": 2,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "13022",
-          "apps": 3,
-          "goals": 0,
-          "assists": 2,
-          "motm": 1,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "7201",
-          "apps": 4,
-          "goals": 2,
           "assists": 0,
           "motm": 0,
           "yellow": 0,
@@ -20063,15 +20117,6 @@
           "red": 0
         },
         {
-          "id": "13201",
-          "apps": 2,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
           "id": "10644",
           "apps": 1,
           "goals": 0,
@@ -20098,6 +20143,15 @@
       "season_id": "150",
       "division": "hala_2026_27_h1",
       "matches": [
+        {
+          "event_id": "13993",
+          "date": "2026-12-19",
+          "opponent_id": "12342",
+          "title": "PROSTAL vs Biuro Serwis-Kopiarki",
+          "gf": 7,
+          "ga": 2,
+          "url": "https://podlaskaliga.pl/wydarzenie/prostal-vs-biuro-serwis-kopiarki/"
+        },
         {
           "event_id": "13977",
           "date": "2026-12-13",
@@ -20127,21 +20181,84 @@
         }
       ],
       "standing_signature": {
-        "matches": 3,
-        "wins": 1,
+        "matches": 4,
+        "wins": 2,
         "draws": 1,
         "losses": 1,
-        "gf": 9,
-        "ga": 13,
-        "points": 4
+        "gf": 16,
+        "ga": 15,
+        "points": 7
       },
-      "verified_at": "2026-12-16",
+      "verified_at": "2026-12-19",
       "players": [
         {
           "id": "3814",
-          "apps": 2,
+          "apps": 3,
+          "goals": 1,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "12730",
+          "apps": 4,
+          "goals": 2,
+          "assists": 1,
+          "motm": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": "12242",
+          "apps": 4,
+          "goals": 6,
+          "assists": 5,
+          "motm": 2,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "11548",
+          "apps": 3,
+          "goals": 2,
+          "assists": 3,
+          "motm": 1,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "8959",
+          "apps": 3,
+          "goals": 2,
+          "assists": 2,
+          "motm": 0,
+          "yellow": 2,
+          "red": 0
+        },
+        {
+          "id": "10823",
+          "apps": 4,
+          "goals": 0,
+          "assists": 2,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "13651",
+          "apps": 1,
           "goals": 0,
           "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "9410",
+          "apps": 4,
+          "goals": 2,
+          "assists": 2,
           "motm": 0,
           "yellow": 0,
           "red": 0
@@ -20156,46 +20273,10 @@
           "red": 0
         },
         {
-          "id": "12730",
-          "apps": 3,
-          "goals": 0,
-          "assists": 1,
-          "motm": 0,
-          "yellow": 1,
-          "red": 0
-        },
-        {
-          "id": "12242",
-          "apps": 3,
-          "goals": 5,
-          "assists": 3,
-          "motm": 2,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "10823",
-          "apps": 3,
-          "goals": 0,
-          "assists": 1,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
           "id": "13025",
           "apps": 3,
           "goals": 0,
           "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "9410",
-          "apps": 3,
-          "goals": 0,
-          "assists": 2,
           "motm": 0,
           "yellow": 0,
           "red": 0
@@ -20207,24 +20288,6 @@
           "assists": 0,
           "motm": 0,
           "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "11548",
-          "apps": 2,
-          "goals": 1,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "8959",
-          "apps": 2,
-          "goals": 2,
-          "assists": 1,
-          "motm": 0,
-          "yellow": 2,
           "red": 0
         }
       ],
@@ -20420,6 +20483,15 @@
       "division": "hala_2026_27_h1",
       "matches": [
         {
+          "event_id": "13990",
+          "date": "2026-12-19",
+          "opponent_id": "10056",
+          "title": "Hanbud vs Soccer Auto Wygoda",
+          "gf": 4,
+          "ga": 2,
+          "url": "https://podlaskaliga.pl/wydarzenie/hanbud-vs-soccer-auto-wygoda-2/"
+        },
+        {
           "event_id": "13970",
           "date": "2026-12-13",
           "opponent_id": "1580",
@@ -20457,23 +20529,95 @@
         }
       ],
       "standing_signature": {
-        "matches": 4,
-        "wins": 3,
+        "matches": 5,
+        "wins": 4,
         "draws": 0,
         "losses": 1,
-        "gf": 13,
-        "ga": 3,
-        "points": 9
+        "gf": 17,
+        "ga": 5,
+        "points": 12
       },
-      "verified_at": "2026-12-13",
+      "verified_at": "2026-12-19",
       "players": [
         {
           "id": "2223",
-          "apps": 1,
+          "apps": 2,
+          "goals": 0,
+          "assists": 1,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "2029",
+          "apps": 2,
+          "goals": 3,
+          "assists": 0,
+          "motm": 1,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "13017",
+          "apps": 5,
+          "goals": 2,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "9847",
+          "apps": 2,
           "goals": 0,
           "assists": 0,
           "motm": 0,
           "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "2234",
+          "apps": 4,
+          "goals": 2,
+          "assists": 4,
+          "motm": 1,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "12721",
+          "apps": 4,
+          "goals": 3,
+          "assists": 1,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "2102",
+          "apps": 2,
+          "goals": 0,
+          "assists": 0,
+          "motm": 1,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "4543",
+          "apps": 2,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "13799",
+          "apps": 4,
+          "goals": 1,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 1,
           "red": 0
         },
         {
@@ -20486,30 +20630,12 @@
           "red": 0
         },
         {
-          "id": "13017",
-          "apps": 4,
-          "goals": 2,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
           "id": "9284",
           "apps": 4,
           "goals": 1,
           "assists": 2,
           "motm": 1,
           "yellow": 1,
-          "red": 0
-        },
-        {
-          "id": "9847",
-          "apps": 1,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
           "red": 0
         },
         {
@@ -20531,46 +20657,10 @@
           "red": 0
         },
         {
-          "id": "2102",
-          "apps": 1,
-          "goals": 0,
-          "assists": 0,
-          "motm": 1,
-          "yellow": 0,
-          "red": 0
-        },
-        {
           "id": "4597",
           "apps": 1,
           "goals": 0,
           "assists": 1,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "2029",
-          "apps": 1,
-          "goals": 1,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "2234",
-          "apps": 3,
-          "goals": 1,
-          "assists": 4,
-          "motm": 1,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "12721",
-          "apps": 3,
-          "goals": 3,
-          "assists": 0,
           "motm": 0,
           "yellow": 0,
           "red": 0
@@ -20585,15 +20675,6 @@
           "red": 0
         },
         {
-          "id": "13799",
-          "apps": 3,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
           "id": "2231",
           "apps": 1,
           "goals": 0,
@@ -20601,15 +20682,6 @@
           "motm": 0,
           "yellow": 0,
           "red": 1
-        },
-        {
-          "id": "4543",
-          "apps": 1,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
         },
         {
           "id": "13800",
@@ -20638,6 +20710,15 @@
       "season_id": "150",
       "division": "hala_2026_27_h1",
       "matches": [
+        {
+          "event_id": "13996",
+          "date": "2026-12-19",
+          "opponent_id": "6989",
+          "title": "WIARA PIASTA II vs 4Technology",
+          "gf": 3,
+          "ga": 1,
+          "url": "https://podlaskaliga.pl/wydarzenie/wiara-piasta-ii-vs-4technology-2/"
+        },
         {
           "event_id": "13976",
           "date": "2026-12-13",
@@ -20676,19 +20757,19 @@
         }
       ],
       "standing_signature": {
-        "matches": 4,
-        "wins": 2,
+        "matches": 5,
+        "wins": 3,
         "draws": 0,
         "losses": 2,
-        "gf": 9,
-        "ga": 7,
-        "points": 6
+        "gf": 12,
+        "ga": 8,
+        "points": 9
       },
-      "verified_at": "2026-12-13",
+      "verified_at": "2026-12-19",
       "players": [
         {
           "id": "1589",
-          "apps": 4,
+          "apps": 5,
           "goals": 2,
           "assists": 1,
           "motm": 0,
@@ -20697,7 +20778,7 @@
         },
         {
           "id": "10858",
-          "apps": 3,
+          "apps": 4,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -20706,16 +20787,16 @@
         },
         {
           "id": "10860",
-          "apps": 4,
-          "goals": 6,
+          "apps": 5,
+          "goals": 8,
           "assists": 1,
           "motm": 2,
           "yellow": 0,
           "red": 0
         },
         {
-          "id": "1635",
-          "apps": 1,
+          "id": "2560",
+          "apps": 2,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -20723,10 +20804,46 @@
           "red": 0
         },
         {
-          "id": "8539",
-          "apps": 4,
-          "goals": 1,
+          "id": "2163",
+          "apps": 3,
+          "goals": 0,
           "assists": 1,
+          "motm": 0,
+          "yellow": 2,
+          "red": 0
+        },
+        {
+          "id": "1635",
+          "apps": 2,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": "8539",
+          "apps": 5,
+          "goals": 2,
+          "assists": 2,
+          "motm": 1,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "1602",
+          "apps": 1,
+          "goals": 0,
+          "assists": 1,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "8909",
+          "apps": 4,
+          "goals": 0,
+          "assists": 0,
           "motm": 0,
           "yellow": 0,
           "red": 0
@@ -20738,15 +20855,6 @@
           "assists": 1,
           "motm": 0,
           "yellow": 1,
-          "red": 0
-        },
-        {
-          "id": "8909",
-          "apps": 3,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
           "red": 0
         },
         {
@@ -20777,15 +20885,6 @@
           "red": 0
         },
         {
-          "id": "2163",
-          "apps": 2,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 2,
-          "red": 0
-        },
-        {
           "id": "8957",
           "apps": 1,
           "goals": 0,
@@ -20813,15 +20912,6 @@
           "red": 0
         },
         {
-          "id": "2560",
-          "apps": 1,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
           "id": "1997",
           "apps": 1,
           "goals": 0,
@@ -20839,6 +20929,15 @@
       "season_id": "150",
       "division": "hala_2026_27_h1",
       "matches": [
+        {
+          "event_id": "13989",
+          "date": "2026-12-19",
+          "opponent_id": "1565",
+          "title": "FC DrTusz vs Adampol Glovis",
+          "gf": 2,
+          "ga": 2,
+          "url": "https://podlaskaliga.pl/wydarzenie/fc-drtusz-vs-adampol-glovis-5/"
+        },
         {
           "event_id": "13967",
           "date": "2026-11-29",
@@ -20868,19 +20967,28 @@
         }
       ],
       "standing_signature": {
-        "matches": 3,
+        "matches": 4,
         "wins": 2,
-        "draws": 0,
+        "draws": 1,
         "losses": 1,
-        "gf": 5,
-        "ga": 3,
-        "points": 6
+        "gf": 7,
+        "ga": 5,
+        "points": 7
       },
-      "verified_at": "2026-12-16",
+      "verified_at": "2026-12-19",
       "players": [
         {
-          "id": "13793",
-          "apps": 1,
+          "id": "7211",
+          "apps": 3,
+          "goals": 0,
+          "assists": 1,
+          "motm": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": "1950",
+          "apps": 2,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -20889,7 +20997,61 @@
         },
         {
           "id": "4744",
-          "apps": 3,
+          "apps": 4,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "4746",
+          "apps": 2,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": "13792",
+          "apps": 2,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "13605",
+          "apps": 4,
+          "goals": 4,
+          "assists": 1,
+          "motm": 3,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "10341",
+          "apps": 4,
+          "goals": 2,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "5388",
+          "apps": 4,
+          "goals": 0,
+          "assists": 3,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "13793",
+          "apps": 1,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -20902,24 +21064,6 @@
           "goals": 0,
           "assists": 0,
           "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "13792",
-          "apps": 1,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "13605",
-          "apps": 3,
-          "goals": 3,
-          "assists": 0,
-          "motm": 2,
           "yellow": 0,
           "red": 0
         },
@@ -20942,35 +21086,8 @@
           "red": 0
         },
         {
-          "id": "10341",
-          "apps": 3,
-          "goals": 1,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "5388",
-          "apps": 3,
-          "goals": 0,
-          "assists": 3,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
           "id": "8938",
           "apps": 1,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "7211",
-          "apps": 2,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -20987,28 +21104,10 @@
           "red": 0
         },
         {
-          "id": "4746",
-          "apps": 1,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
           "id": "5361",
           "apps": 2,
           "goals": 0,
           "assists": 1,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "1950",
-          "apps": 1,
-          "goals": 0,
-          "assists": 0,
           "motm": 0,
           "yellow": 0,
           "red": 0
@@ -21179,6 +21278,15 @@
       "division": "hala_2026_27_h1",
       "matches": [
         {
+          "event_id": "13990",
+          "date": "2026-12-19",
+          "opponent_id": "1574",
+          "title": "Hanbud vs Soccer Auto Wygoda",
+          "gf": 2,
+          "ga": 4,
+          "url": "https://podlaskaliga.pl/wydarzenie/hanbud-vs-soccer-auto-wygoda-2/"
+        },
+        {
           "event_id": "13975",
           "date": "2026-12-13",
           "opponent_id": "10770",
@@ -21216,20 +21324,20 @@
         }
       ],
       "standing_signature": {
-        "matches": 4,
+        "matches": 5,
         "wins": 2,
         "draws": 1,
-        "losses": 1,
-        "gf": 7,
-        "ga": 8,
+        "losses": 2,
+        "gf": 9,
+        "ga": 12,
         "points": 7
       },
-      "verified_at": "2026-12-13",
+      "verified_at": "2026-12-19",
       "players": [
         {
           "id": "10420",
-          "apps": 3,
-          "goals": 2,
+          "apps": 4,
+          "goals": 3,
           "assists": 0,
           "motm": 1,
           "yellow": 0,
@@ -21237,7 +21345,7 @@
         },
         {
           "id": "10413",
-          "apps": 2,
+          "apps": 3,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -21246,11 +21354,65 @@
         },
         {
           "id": "10416",
-          "apps": 3,
+          "apps": 4,
           "goals": 1,
           "assists": 0,
           "motm": 0,
           "yellow": 0,
+          "red": 1
+        },
+        {
+          "id": "13183",
+          "apps": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "8929",
+          "apps": 4,
+          "goals": 1,
+          "assists": 3,
+          "motm": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": "12418",
+          "apps": 4,
+          "goals": 3,
+          "assists": 2,
+          "motm": 1,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": "13642",
+          "apps": 2,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "10426",
+          "apps": 5,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "10427",
+          "apps": 3,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 1,
           "red": 0
         },
         {
@@ -21260,33 +21422,6 @@
           "assists": 0,
           "motm": 0,
           "yellow": 1,
-          "red": 0
-        },
-        {
-          "id": "12418",
-          "apps": 3,
-          "goals": 3,
-          "assists": 1,
-          "motm": 1,
-          "yellow": 1,
-          "red": 0
-        },
-        {
-          "id": "10426",
-          "apps": 4,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "10427",
-          "apps": 2,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
           "red": 0
         },
         {
@@ -21301,24 +21436,6 @@
         {
           "id": "10948",
           "apps": 2,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "8929",
-          "apps": 3,
-          "goals": 0,
-          "assists": 2,
-          "motm": 0,
-          "yellow": 1,
-          "red": 0
-        },
-        {
-          "id": "13642",
-          "apps": 1,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -21343,6 +21460,15 @@
       "season_id": "150",
       "division": "hala_2026_27_h1",
       "matches": [
+        {
+          "event_id": "13995",
+          "date": "2026-12-19",
+          "opponent_id": "1580",
+          "title": "Top Auto vs Zimne Dranie",
+          "gf": 1,
+          "ga": 2,
+          "url": "https://podlaskaliga.pl/wydarzenie/top-auto-vs-zimne-dranie/"
+        },
         {
           "event_id": "13975",
           "date": "2026-12-13",
@@ -21381,19 +21507,28 @@
         }
       ],
       "standing_signature": {
-        "matches": 4,
+        "matches": 5,
         "wins": 1,
         "draws": 2,
-        "losses": 1,
-        "gf": 9,
-        "ga": 13,
+        "losses": 2,
+        "gf": 10,
+        "ga": 15,
         "points": 5
       },
-      "verified_at": "2026-12-13",
+      "verified_at": "2026-12-19",
       "players": [
         {
+          "id": "13159",
+          "apps": 1,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
           "id": "10896",
-          "apps": 3,
+          "apps": 4,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -21401,8 +21536,17 @@
           "red": 0
         },
         {
-          "id": "11903",
+          "id": "10897",
           "apps": 4,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "11903",
+          "apps": 5,
           "goals": 0,
           "assists": 3,
           "motm": 0,
@@ -21411,7 +21555,7 @@
         },
         {
           "id": "10901",
-          "apps": 4,
+          "apps": 5,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -21420,7 +21564,16 @@
         },
         {
           "id": "10903",
-          "apps": 4,
+          "apps": 5,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "10905",
+          "apps": 1,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -21429,7 +21582,7 @@
         },
         {
           "id": "10906",
-          "apps": 2,
+          "apps": 3,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -21438,7 +21591,7 @@
         },
         {
           "id": "2145",
-          "apps": 3,
+          "apps": 4,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -21447,16 +21600,16 @@
         },
         {
           "id": "10909",
-          "apps": 4,
+          "apps": 5,
           "goals": 3,
-          "assists": 0,
+          "assists": 1,
           "motm": 1,
           "yellow": 0,
           "red": 0
         },
         {
           "id": "10910",
-          "apps": 4,
+          "apps": 5,
           "goals": 1,
           "assists": 2,
           "motm": 1,
@@ -21465,7 +21618,7 @@
         },
         {
           "id": "11902",
-          "apps": 4,
+          "apps": 5,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -21474,8 +21627,8 @@
         },
         {
           "id": "10915",
-          "apps": 4,
-          "goals": 3,
+          "apps": 5,
+          "goals": 4,
           "assists": 1,
           "motm": 0,
           "yellow": 0,
@@ -21483,20 +21636,11 @@
         },
         {
           "id": "10911",
-          "apps": 4,
+          "apps": 5,
           "goals": 2,
           "assists": 2,
           "motm": 1,
           "yellow": 1,
-          "red": 0
-        },
-        {
-          "id": "10897",
-          "apps": 3,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
           "red": 0
         },
         {
@@ -21526,6 +21670,15 @@
       "season_id": "150",
       "division": "hala_2026_27_h1",
       "matches": [
+        {
+          "event_id": "13994",
+          "date": "2026-12-19",
+          "opponent_id": "6959",
+          "title": "Bosch Service Tech-Car vs Fc Bajaga",
+          "gf": 0,
+          "ga": 1,
+          "url": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga-2/"
+        },
         {
           "event_id": "13972",
           "date": "2026-12-13",
@@ -21564,28 +21717,19 @@
         }
       ],
       "standing_signature": {
-        "matches": 4,
+        "matches": 5,
         "wins": 2,
         "draws": 0,
-        "losses": 2,
+        "losses": 3,
         "gf": 11,
-        "ga": 7,
+        "ga": 8,
         "points": 6
       },
-      "verified_at": "2026-12-13",
+      "verified_at": "2026-12-19",
       "players": [
         {
-          "id": "8654",
-          "apps": 1,
-          "goals": 1,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
           "id": "2204",
-          "apps": 4,
+          "apps": 5,
           "goals": 2,
           "assists": 0,
           "motm": 1,
@@ -21593,8 +21737,17 @@
           "red": 0
         },
         {
+          "id": "9400",
+          "apps": 3,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
           "id": "7272",
-          "apps": 4,
+          "apps": 5,
           "goals": 2,
           "assists": 1,
           "motm": 0,
@@ -21602,8 +21755,17 @@
           "red": 0
         },
         {
-          "id": "7277",
+          "id": "13194",
           "apps": 4,
+          "goals": 2,
+          "assists": 2,
+          "motm": 1,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "7277",
+          "apps": 5,
           "goals": 0,
           "assists": 2,
           "motm": 0,
@@ -21612,16 +21774,16 @@
         },
         {
           "id": "1960",
-          "apps": 4,
+          "apps": 5,
           "goals": 0,
           "assists": 1,
           "motm": 0,
-          "yellow": 0,
+          "yellow": 1,
           "red": 0
         },
         {
           "id": "8656",
-          "apps": 3,
+          "apps": 4,
           "goals": 2,
           "assists": 0,
           "motm": 0,
@@ -21629,9 +21791,27 @@
           "red": 0
         },
         {
+          "id": "13196",
+          "apps": 4,
+          "goals": 2,
+          "assists": 2,
+          "motm": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
           "id": "7284",
-          "apps": 2,
+          "apps": 3,
           "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "8654",
+          "apps": 1,
+          "goals": 1,
           "assists": 0,
           "motm": 0,
           "yellow": 0,
@@ -21644,33 +21824,6 @@
           "assists": 1,
           "motm": 0,
           "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "9400",
-          "apps": 2,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "13194",
-          "apps": 3,
-          "goals": 2,
-          "assists": 2,
-          "motm": 1,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "13196",
-          "apps": 3,
-          "goals": 2,
-          "assists": 2,
-          "motm": 0,
-          "yellow": 1,
           "red": 0
         },
         {
@@ -21857,6 +22010,15 @@
       "division": "hala_2026_27_h1",
       "matches": [
         {
+          "event_id": "13995",
+          "date": "2026-12-19",
+          "opponent_id": "10770",
+          "title": "Top Auto vs Zimne Dranie",
+          "gf": 2,
+          "ga": 1,
+          "url": "https://podlaskaliga.pl/wydarzenie/top-auto-vs-zimne-dranie/"
+        },
+        {
           "event_id": "13970",
           "date": "2026-12-13",
           "opponent_id": "1574",
@@ -21894,22 +22056,103 @@
         }
       ],
       "standing_signature": {
-        "matches": 4,
-        "wins": 1,
+        "matches": 5,
+        "wins": 2,
         "draws": 0,
         "losses": 3,
-        "gf": 3,
-        "ga": 10,
-        "points": 3
+        "gf": 5,
+        "ga": 11,
+        "points": 6
       },
-      "verified_at": "2026-12-13",
+      "verified_at": "2026-12-19",
       "players": [
         {
+          "id": "2177",
+          "apps": 4,
+          "goals": 0,
+          "assists": 1,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
           "id": "2131",
-          "apps": 3,
+          "apps": 4,
           "goals": 0,
           "assists": 0,
           "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "2180",
+          "apps": 2,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "3823",
+          "apps": 2,
+          "goals": 1,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "8544",
+          "apps": 5,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "4447",
+          "apps": 5,
+          "goals": 1,
+          "assists": 0,
+          "motm": 1,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "12259",
+          "apps": 2,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "10436",
+          "apps": 4,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "7236",
+          "apps": 5,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "2195",
+          "apps": 2,
+          "goals": 2,
+          "assists": 0,
+          "motm": 1,
           "yellow": 0,
           "red": 0
         },
@@ -21932,84 +22175,12 @@
           "red": 0
         },
         {
-          "id": "8544",
-          "apps": 4,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "4447",
-          "apps": 4,
-          "goals": 1,
-          "assists": 0,
-          "motm": 1,
-          "yellow": 0,
-          "red": 0
-        },
-        {
           "id": "12704",
           "apps": 3,
           "goals": 0,
           "assists": 1,
           "motm": 0,
           "yellow": 1,
-          "red": 0
-        },
-        {
-          "id": "12259",
-          "apps": 1,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "7236",
-          "apps": 4,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "2195",
-          "apps": 1,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "2177",
-          "apps": 3,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "2180",
-          "apps": 1,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "10436",
-          "apps": 3,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
           "red": 0
         },
         {
@@ -22025,15 +22196,6 @@
           "id": "6760",
           "apps": 2,
           "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "3823",
-          "apps": 1,
-          "goals": 1,
           "assists": 0,
           "motm": 0,
           "yellow": 0,
@@ -22067,6 +22229,15 @@
       "season_id": "150",
       "division": "hala_2026_27_h1",
       "matches": [
+        {
+          "event_id": "13996",
+          "date": "2026-12-19",
+          "opponent_id": "1576",
+          "title": "WIARA PIASTA II vs 4Technology",
+          "gf": 1,
+          "ga": 3,
+          "url": "https://podlaskaliga.pl/wydarzenie/wiara-piasta-ii-vs-4technology-2/"
+        },
         {
           "event_id": "13972",
           "date": "2026-12-13",
@@ -22105,19 +22276,19 @@
         }
       ],
       "standing_signature": {
-        "matches": 4,
+        "matches": 5,
         "wins": 0,
         "draws": 0,
-        "losses": 4,
-        "gf": 5,
-        "ga": 17,
+        "losses": 5,
+        "gf": 6,
+        "ga": 20,
         "points": 0
       },
-      "verified_at": "2026-12-13",
+      "verified_at": "2026-12-19",
       "players": [
         {
           "id": "10346",
-          "apps": 2,
+          "apps": 3,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -22126,7 +22297,25 @@
         },
         {
           "id": "12246",
-          "apps": 3,
+          "apps": 4,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "13169",
+          "apps": 1,
+          "goals": 0,
+          "assists": 1,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "4545",
+          "apps": 2,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -22135,8 +22324,17 @@
         },
         {
           "id": "13608",
-          "apps": 4,
+          "apps": 5,
           "goals": 1,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "9403",
+          "apps": 2,
+          "goals": 2,
           "assists": 0,
           "motm": 0,
           "yellow": 0,
@@ -22144,7 +22342,7 @@
         },
         {
           "id": "8917",
-          "apps": 4,
+          "apps": 5,
           "goals": 1,
           "assists": 2,
           "motm": 0,
@@ -22152,10 +22350,28 @@
           "red": 0
         },
         {
-          "id": "12269",
-          "apps": 2,
+          "id": "7296",
+          "apps": 4,
           "goals": 0,
           "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "12269",
+          "apps": 3,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "11924",
+          "apps": 4,
+          "goals": 2,
+          "assists": 1,
           "motm": 0,
           "yellow": 0,
           "red": 0
@@ -22179,15 +22395,6 @@
           "red": 0
         },
         {
-          "id": "11924",
-          "apps": 3,
-          "goals": 2,
-          "assists": 1,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
           "id": "2105",
           "apps": 3,
           "goals": 0,
@@ -22206,26 +22413,8 @@
           "red": 0
         },
         {
-          "id": "4545",
-          "apps": 1,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
           "id": "12271",
           "apps": 1,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "7296",
-          "apps": 3,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -22258,15 +22447,6 @@
           "motm": 0,
           "yellow": 0,
           "red": 0
-        },
-        {
-          "id": "9403",
-          "apps": 1,
-          "goals": 1,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
         }
       ],
       "player_stats_complete": true,
@@ -22277,6 +22457,15 @@
       "season_id": "150",
       "division": "hala_2026_27_h1",
       "matches": [
+        {
+          "event_id": "13993",
+          "date": "2026-12-19",
+          "opponent_id": "12343",
+          "title": "PROSTAL vs Biuro Serwis-Kopiarki",
+          "gf": 2,
+          "ga": 7,
+          "url": "https://podlaskaliga.pl/wydarzenie/prostal-vs-biuro-serwis-kopiarki/"
+        },
         {
           "event_id": "13973",
           "date": "2026-12-13",
@@ -22315,27 +22504,27 @@
         }
       ],
       "standing_signature": {
-        "matches": 4,
+        "matches": 5,
         "wins": 0,
         "draws": 0,
-        "losses": 4,
-        "gf": 5,
-        "ga": 19,
+        "losses": 5,
+        "gf": 7,
+        "ga": 26,
         "points": 0
       },
-      "verified_at": "2026-12-13",
+      "verified_at": "2026-12-19",
       "players": [
         {
-          "id": "12749",
-          "apps": 4,
+          "id": "13357",
+          "apps": 5,
           "goals": 0,
-          "assists": 1,
+          "assists": 0,
           "motm": 0,
           "yellow": 0,
           "red": 0
         },
         {
-          "id": "13357",
+          "id": "11957",
           "apps": 4,
           "goals": 0,
           "assists": 0,
@@ -22345,17 +22534,17 @@
         },
         {
           "id": "12692",
-          "apps": 1,
+          "apps": 2,
           "goals": 1,
-          "assists": 0,
+          "assists": 1,
           "motm": 0,
           "yellow": 0,
           "red": 0
         },
         {
           "id": "13356",
-          "apps": 4,
-          "goals": 1,
+          "apps": 5,
+          "goals": 2,
           "assists": 0,
           "motm": 0,
           "yellow": 0,
@@ -22363,7 +22552,7 @@
         },
         {
           "id": "13359",
-          "apps": 1,
+          "apps": 2,
           "goals": 0,
           "assists": 0,
           "motm": 0,
@@ -22372,8 +22561,8 @@
         },
         {
           "id": "4448",
-          "apps": 3,
-          "goals": 1,
+          "apps": 4,
+          "goals": 2,
           "assists": 1,
           "motm": 0,
           "yellow": 0,
@@ -22381,9 +22570,36 @@
         },
         {
           "id": "13783",
-          "apps": 2,
+          "apps": 3,
+          "goals": 1,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "12764",
+          "apps": 1,
           "goals": 0,
           "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "12765",
+          "apps": 5,
+          "goals": 0,
+          "assists": 0,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": "12749",
+          "apps": 4,
+          "goals": 0,
+          "assists": 1,
           "motm": 0,
           "yellow": 0,
           "red": 0
@@ -22398,26 +22614,8 @@
           "red": 0
         },
         {
-          "id": "12765",
-          "apps": 4,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
           "id": "13786",
           "apps": 1,
-          "goals": 0,
-          "assists": 0,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "11957",
-          "apps": 3,
           "goals": 0,
           "assists": 0,
           "motm": 0,

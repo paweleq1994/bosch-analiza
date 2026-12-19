@@ -9,22 +9,22 @@ nie automatyczny błąd w statystykach Boscha.
 - Rekonstrukcje z protokołów i potwierdzenia zakresu klubowego: **11**
 - Różnice HTML vs API / widok: **38**
 - Sprzeczne sezonowe minimum z protokołów: **0**
-- Zweryfikowane protokoły goli: **117**
+- Zweryfikowane protokoły goli: **118**
 - Nierozliczone gole drużyny: **0**
 
 ## Różnice między źródłami kariery PLP
 
 | Zawodnik | Statystyka | HTML (cała kariera) | API / kompendium | Różnica | Rodzaj porównania | Wyjaśnienie / status | Oficjalne źródło |
 |---|---|---:|---:|---:|---|---|---|
-| Jurkowicz Rafał (ID 7272) | Mecze | 110 | 105 | +5 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/jurkowicz-rafal/) |
+| Jurkowicz Rafał (ID 7272) | Mecze | 111 | 106 | +5 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/jurkowicz-rafal/) |
 | Jurkowicz Rafał (ID 7272) | Gole | 19 | 18 | +1 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/jurkowicz-rafal/) |
-| Moskal Paweł (ID 1960) | Mecze | 144 | 136 | +8 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/moskal-pawel/) |
+| Moskal Paweł (ID 1960) | Mecze | 145 | 137 | +8 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/moskal-pawel/) |
 | Moskal Paweł (ID 1960) | Gole | 31 | 29 | +2 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/moskal-pawel/) |
 | Moskal Paweł (ID 1960) | Asysty | 42 | 40 | +2 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/moskal-pawel/) |
-| Rutkowski Mateusz (GK) (ID 7284) | Mecze | 96 | 91 | +5 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/rutkowski-mateusz/) |
-| Rutkowski Mateusz (GK) (ID 7284) | Mecze | 96 | 97 | -1 | displayed_career_disagrees_with_html | explained_verified_identity_merge | [profil PLP](https://podlaskaliga.pl/zawodnik/rutkowski-mateusz/) |
+| Rutkowski Mateusz (GK) (ID 7284) | Mecze | 97 | 92 | +5 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/rutkowski-mateusz/) |
+| Rutkowski Mateusz (GK) (ID 7284) | Mecze | 97 | 98 | -1 | displayed_career_disagrees_with_html | explained_verified_identity_merge | [profil PLP](https://podlaskaliga.pl/zawodnik/rutkowski-mateusz/) |
 | Rutkowski Mateusz (GK) (ID 7284) | Gole | 1 | 2 | -1 | displayed_career_disagrees_with_html | explained_verified_identity_merge | [profil PLP](https://podlaskaliga.pl/zawodnik/rutkowski-mateusz/) |
-| Klepacki Przemysław (ID 7277) | Mecze | 94 | 90 | +4 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/klepacki-przemyslaw/) |
+| Klepacki Przemysław (ID 7277) | Mecze | 95 | 91 | +4 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/klepacki-przemyslaw/) |
 | Klepacki Przemysław (ID 7277) | Asysty | 28 | 27 | +1 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/klepacki-przemyslaw/) |
 | Jurkowicz Mateusz (ID 7275) | Mecze | 69 | 67 | +2 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/jurkowicz-mateusz/) |
 | Jurkowicz Mateusz (ID 7275) | Gole | 30 | 29 | +1 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/jurkowicz-mateusz/) |
@@ -40,13 +40,13 @@ nie automatyczny błąd w statystykach Boscha.
 | Kuźma Piotr (ID 4577) | Mecze | 67 | 59 | +8 | official_html_versus_sportspress_api | explained_source_rows_and_match_evidence | [profil PLP](https://podlaskaliga.pl/zawodnik/kuzma-piotr/) |
 | Kuźma Piotr (ID 4577) | Asysty | 18 | 16 | +2 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/kuzma-piotr/) |
 | Mironiuk Zbigniew (ID 12287) | Mecze | 9 | 8 | +1 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/mironiuk-zbigniew/) |
-| Hyżyk Szymon (ID 9400) | Mecze | 28 | 27 | +1 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/hyzyk-szymon/) |
+| Hyżyk Szymon (ID 9400) | Mecze | 29 | 28 | +1 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/hyzyk-szymon/) |
 | Bączek Szymon (ID 8654) | Mecze | 13 | 12 | +1 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/baczek-szymon/) |
 | Bączek Szymon (ID 8654) | CK | 1 | 0 | +1 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/baczek-szymon/) |
-| Dawid Daniluk (ID 2204) | Mecze | 74 | 70 | +4 | official_html_versus_sportspress_api | explained_source_rows_and_match_evidence | [profil PLP](https://podlaskaliga.pl/zawodnik/daniluk-dawid/) |
+| Dawid Daniluk (ID 2204) | Mecze | 75 | 71 | +4 | official_html_versus_sportspress_api | explained_source_rows_and_match_evidence | [profil PLP](https://podlaskaliga.pl/zawodnik/daniluk-dawid/) |
 | Dawid Daniluk (ID 2204) | Asysty | 19 | 18 | +1 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/daniluk-dawid/) |
 | Filip Szparło (ID 13197) | Mecze | 12 | 11 | +1 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/szparlo-filip/) |
-| Karpowicz Kamil (ID 13194) | Mecze | 7 | 6 | +1 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/karpowicz-kamil/) |
+| Karpowicz Kamil (ID 13194) | Mecze | 8 | 7 | +1 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/karpowicz-kamil/) |
 | Kakareko Kamil (ID 1594) | Mecze | 34 | 30 | +4 | official_html_versus_sportspress_api | explained_source_rows_and_match_evidence | [profil PLP](https://podlaskaliga.pl/zawodnik/kamil-kakarenko/) |
 | Kakareko Kamil (ID 1594) | Gole | 11 | 10 | +1 | official_html_versus_sportspress_api | explained_source_rows_and_match_evidence | [profil PLP](https://podlaskaliga.pl/zawodnik/kamil-kakarenko/) |
 | Bayer Emilian (ID 2203) | Mecze | 31 | 30 | +1 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/bayer-emilian/) |
@@ -128,7 +128,7 @@ Superpuchary oraz wydarzenia bez przypisanej ligi wyjaśniają różnice zakresu
 
 ## Bilans po scaleniu potwierdzonych tożsamości
 
-- Rutkowski Mateusz (GK) (ID 7284), Mecze: HTML 96 + ID 13060: 1 ([REST](https://podlaskaliga.pl/wp-json/sportspress/v2/players/13060)) = kanoniczne 97. Bez ponownego dodawania sezonu.
+- Rutkowski Mateusz (GK) (ID 7284), Mecze: HTML 97 + ID 13060: 1 ([REST](https://podlaskaliga.pl/wp-json/sportspress/v2/players/13060)) = kanoniczne 98. Bez ponownego dodawania sezonu.
 - Rutkowski Mateusz (GK) (ID 7284), Gole: HTML 1 + ID 13060: 1 ([REST](https://podlaskaliga.pl/wp-json/sportspress/v2/players/13060)) = kanoniczne 2. Bez ponownego dodawania sezonu.
 - Zalewski Piotr (ID 12288), Mecze: publiczny HTML 0 + Superpuchar 2025: 1 ([protokół](https://podlaskaliga.pl/wydarzenie/hanbud-vs-bosch-service-tech-car-2/)) = 1. Surowa tabela HTML pozostaje zachowana.
 

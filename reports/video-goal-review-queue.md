@@ -3,7 +3,7 @@
 Minuta meczu i czas nagrania nie są równoważne. Montaż, opóźniony
 start nagrania, dogrywka i różne połowy wymagają obejrzenia materiału.
 Potwierdzone linki: **276**.
-Niepotwierdzone gole w meczach z filmem: **4**.
+Niepotwierdzone gole w meczach z filmem: **5**.
 
 ## Zweryfikowane odnośniki do akcji lub komentarza gola
 
@@ -315,6 +315,7 @@ Znacznik wskazuje obejrzaną fazę akcji albo jawnie oznaczony komentarz gola w 
 | [PLP 8437](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-vesta-2/) | Vovchyk Maksym | 20′ | [I połowa](https://www.youtube.com/watch?v=66-xHXFSMto) | W okolicy zdarzenia kamera pokazuje inne miejsce na boisku. W 18:43 autor mówi, że nie zarejestrował akcji. |
 | [PLP 8452](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga/) | Moniuszko Adrian | brak w PLP | [I połowa](https://www.youtube.com/watch?v=CxOVXkWO5po) | PLP podaje nazwisko Adriana Moniuszki i jednego gola Bajagi do przerwy. Nie podaje minuty, a w nagraniu nie udało się potwierdzić jego strzału. |
 | [PLP 10254](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-konceptbud/) | Jurkowicz Mateusz | 2′ | [I połowa](https://www.youtube.com/watch?v=0XI7lrFPfSg) | Pierwsza część nagrania trwa 15:50. W dostępnych ujęciach nie udało się ustalić momentu pierwszego gola Mateusza Jurkowicza. |
+| [PLP 13994](https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga-2/) | Tarasiuk Filip | 11′ | [Transmisja PLP](https://www.youtube.com/watch?v=Zd-PQVIE3ww) |  |
 
 Aby dodać bezpośredni link, zapisz w pliku data/video_goal_evidence.json
 identyfikatory meczu, zawodnika, filmu, minutę PLP, prawdziwy czas wideo

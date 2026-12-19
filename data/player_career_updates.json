@@ -1,10 +1,10 @@
 {
   "1960": {
-    "apps": 136,
+    "apps": 137,
     "goals": 29,
     "assists": 40,
     "motm": 6,
-    "yellow": 22,
+    "yellow": 23,
     "red": 1,
     "source": "PLP SportsPress",
     "seasons": 19,
@@ -14,11 +14,11 @@
         "sid": "150",
         "name": "Hala 2026/2027",
         "team": "Bosch Service Tech-Car",
-        "apps": 4,
+        "apps": 5,
         "goals": 0,
         "assists": 1,
         "motm": 0,
-        "yellow": 0,
+        "yellow": 1,
         "red": 0
       },
       {
@@ -580,7 +580,7 @@
     ]
   },
   "7272": {
-    "apps": 105,
+    "apps": 106,
     "goals": 18,
     "assists": 17,
     "motm": 2,
@@ -594,7 +594,7 @@
         "sid": "150",
         "name": "Hala 2026/2027",
         "team": "Bosch Service Tech-Car",
-        "apps": 4,
+        "apps": 5,
         "goals": 2,
         "assists": 1,
         "motm": 0,
@@ -1004,7 +1004,7 @@
     ]
   },
   "7277": {
-    "apps": 90,
+    "apps": 91,
     "goals": 24,
     "assists": 27,
     "motm": 1,
@@ -1018,7 +1018,7 @@
         "sid": "150",
         "name": "Hala 2026/2027",
         "team": "Bosch Service Tech-Car",
-        "apps": 4,
+        "apps": 5,
         "goals": 0,
         "assists": 2,
         "motm": 0,
@@ -1428,7 +1428,7 @@
     ]
   },
   "7284": {
-    "apps": 91,
+    "apps": 92,
     "goals": 1,
     "assists": 7,
     "motm": 10,
@@ -1442,7 +1442,7 @@
         "sid": "150",
         "name": "Hala 2026/2027",
         "team": "Bosch Service Tech-Car",
-        "apps": 2,
+        "apps": 3,
         "goals": 0,
         "assists": 0,
         "motm": 0,
@@ -1685,7 +1685,7 @@
     ]
   },
   "8656": {
-    "apps": 36,
+    "apps": 37,
     "goals": 9,
     "assists": 3,
     "motm": 1,
@@ -1699,7 +1699,7 @@
         "sid": "150",
         "name": "Hala 2026/2027",
         "team": "Bosch Service Tech-Car",
-        "apps": 3,
+        "apps": 4,
         "goals": 2,
         "assists": 0,
         "motm": 0,
@@ -1999,11 +1999,11 @@
     ]
   },
   "9400": {
-    "apps": 27,
+    "apps": 28,
     "goals": 3,
     "assists": 6,
     "motm": 1,
-    "yellow": 1,
+    "yellow": 2,
     "red": 0,
     "source": "PLP SportsPress",
     "seasons": 7,
@@ -2013,11 +2013,11 @@
         "sid": "150",
         "name": "Hala 2026/2027",
         "team": "Bosch Service Tech-Car",
-        "apps": 2,
+        "apps": 3,
         "goals": 0,
         "assists": 0,
         "motm": 0,
-        "yellow": 0,
+        "yellow": 1,
         "red": 0
       },
       {
@@ -2387,7 +2387,7 @@
     ]
   },
   "2204": {
-    "apps": 70,
+    "apps": 71,
     "goals": 46,
     "assists": 18,
     "motm": 9,
@@ -2401,7 +2401,7 @@
         "sid": "150",
         "name": "Hala 2026/2027",
         "team": "Bosch Service Tech-Car",
-        "apps": 4,
+        "apps": 5,
         "goals": 2,
         "assists": 0,
         "motm": 1,
@@ -2688,7 +2688,7 @@
     ]
   },
   "13196": {
-    "apps": 9,
+    "apps": 10,
     "goals": 5,
     "assists": 4,
     "motm": 0,
@@ -2702,7 +2702,7 @@
         "sid": "150",
         "name": "Hala 2026/2027",
         "team": "Bosch Service Tech-Car",
-        "apps": 3,
+        "apps": 4,
         "goals": 2,
         "assists": 2,
         "motm": 0,
@@ -3423,7 +3423,7 @@
     ]
   },
   "13194": {
-    "apps": 6,
+    "apps": 7,
     "goals": 2,
     "assists": 3,
     "motm": 1,
@@ -3437,7 +3437,7 @@
         "sid": "150",
         "name": "Hala 2026/2027",
         "team": "Bosch Service Tech-Car",
-        "apps": 3,
+        "apps": 4,
         "goals": 2,
         "assists": 2,
         "motm": 1,

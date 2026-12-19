@@ -6,8 +6,8 @@ Raport generowany z aktualnego JSON portalu. Brak oznacza brak potwierdzonych da
 
 - Zawodnicy: **47**
 - Sezony: **9**
-- Mecze: **117**
-- Oficjalne protokoły bramkowe: **117**
+- Mecze: **118**
+- Oficjalne protokoły bramkowe: **118**
 - Bramki drużyny: **304**, nierozliczone: **0**
 - Samobóje Boscha: **6**
 - Zawodnicy ze zdjęciem: **19**, bez zdjęcia: **28**

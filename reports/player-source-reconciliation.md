@@ -5,7 +5,7 @@ kariery PLP. Nie utożsamiamy całej kariery zawodnika z grą w Boschu.
 Nieznana liczba i potwierdzone zero nie są tym samym.
 
 - Zawodnicy: **47**
-- Mecze: **117**
+- Mecze: **118**
 - Niespójności wymagające wyjaśnienia: **0**
 - Wartości minimalne bez pola sezonowego: **0**
 - Bez pełnego potwierdzonego bilansu kariery PLP: **0**

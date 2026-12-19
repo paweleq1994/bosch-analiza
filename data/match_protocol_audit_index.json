@@ -5621,6 +5621,37 @@
       "opponent_own_goal_scorers": [],
       "administrative_goals": 0,
       "audit_origin": "plp_event_api_verified"
+    },
+    {
+      "id": "13994",
+      "sid": "150",
+      "date": "2026-12-19",
+      "opponent": "Fc Bajaga",
+      "event_url": "https://podlaskaliga.pl/wydarzenie/bosch-service-tech-car-vs-fc-bajaga-2/",
+      "score": "0:1",
+      "official_team_goals": 0,
+      "page_status": "ok",
+      "protocol_player_goals": 0,
+      "protocol_on_field_goals": 0,
+      "opponent_own_goals": 0,
+      "bosch_own_goals": 0,
+      "bosch_own_goal_scorers": [],
+      "unreadable_goal_markers": 0,
+      "unreadable_goal_marker_players": [],
+      "scorers": [],
+      "opponent_scorers": [
+        {
+          "name": "Tarasiuk Filip",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/tarasiuk-filip/",
+          "player_id": "7201",
+          "minutes": [
+            "11"
+          ]
+        }
+      ],
+      "opponent_own_goal_scorers": [],
+      "administrative_goals": 0,
+      "audit_origin": "plp_event_api_verified"
     }
   ]
 }
