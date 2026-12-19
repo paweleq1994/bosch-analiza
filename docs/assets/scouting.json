@@ -305,14 +305,14 @@
       "current_hall": {
         "team_id": "1564",
         "name": "Hurtownia Krokus",
-        "position": 2,
-        "matches": 4,
-        "wins": 3,
+        "position": 1,
+        "matches": 5,
+        "wins": 4,
         "draws": 0,
         "losses": 1,
-        "gf": 21,
+        "gf": 26,
         "ga": 5,
-        "points": 9,
+        "points": 12,
         "tier": 1
       },
       "hall": {
@@ -355,10 +355,10 @@
         {
           "id": null,
           "name": "Zaręba Przemysław",
-          "apps": 3,
-          "goals": 8,
-          "assists": 2,
-          "motm": 1,
+          "apps": 4,
+          "goals": 9,
+          "assists": 4,
+          "motm": 2,
           "source_season": "Hala 2026/27",
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
@@ -367,9 +367,9 @@
         {
           "id": null,
           "name": "Gromko Mariusz",
-          "apps": 4,
+          "apps": 5,
           "goals": 1,
-          "assists": 4,
+          "assists": 5,
           "motm": 0,
           "source_season": "Hala 2026/27",
           "source_label": "Oficjalna tabela indywidualna PLP",
@@ -379,7 +379,7 @@
         {
           "id": null,
           "name": "Szczukiewicz Patryk",
-          "apps": 2,
+          "apps": 3,
           "goals": 5,
           "assists": 0,
           "motm": 1,
@@ -391,7 +391,7 @@
         {
           "id": null,
           "name": "Bańkowski Bartosz",
-          "apps": 4,
+          "apps": 5,
           "goals": 2,
           "assists": 2,
           "motm": 0,
@@ -403,8 +403,8 @@
         {
           "id": null,
           "name": "Borowski Błażej",
-          "apps": 3,
-          "goals": 0,
+          "apps": 4,
+          "goals": 1,
           "assists": 3,
           "motm": 0,
           "source_season": "Hala 2026/27",
@@ -414,9 +414,21 @@
         },
         {
           "id": null,
+          "name": "Kozłowski Karol",
+          "apps": 3,
+          "goals": 4,
+          "assists": 0,
+          "motm": 0,
+          "source_season": "Hala 2026/27",
+          "source_label": "Oficjalna tabela indywidualna PLP",
+          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+          "profile_url": "https://podlaskaliga.pl/zawodnik/kozlowski-karol/"
+        },
+        {
+          "id": null,
           "name": "Gryszkiewicz Edward",
-          "apps": 4,
-          "goals": 2,
+          "apps": 5,
+          "goals": 3,
           "assists": 0,
           "motm": 0,
           "source_season": "Hala 2026/27",
@@ -435,49 +447,37 @@
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
           "profile_url": "https://podlaskaliga.pl/zawodnik/kardynski-karol/"
-        },
-        {
-          "id": null,
-          "name": "Kozak Mateusz",
-          "apps": 2,
-          "goals": 1,
-          "assists": 1,
-          "motm": 1,
-          "source_season": "Hala 2026/27",
-          "source_label": "Oficjalna tabela indywidualna PLP",
-          "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/kozak-mateusz/"
         }
       ],
       "all_time_players": {
         "scorers": [
           {
             "name": "Zaręba Przemysław",
-            "apps": 134,
+            "apps": 135,
             "profile_url": "https://podlaskaliga.pl/zawodnik/przemyslaw-zareba/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-            "goals": 154,
-            "assists": 81,
+            "goals": 155,
+            "assists": 83,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"
           },
           {
             "name": "Gryszkiewicz Edward",
-            "apps": 122,
+            "apps": 123,
             "profile_url": "https://podlaskaliga.pl/zawodnik/gryszkiewicz-edward/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-            "goals": 77,
+            "goals": 78,
             "assists": 67,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"
           },
           {
             "name": "Gromko Mariusz",
-            "apps": 157,
+            "apps": 158,
             "profile_url": "https://podlaskaliga.pl/zawodnik/gromko-mariusz/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
             "goals": 70,
-            "assists": 42,
+            "assists": 43,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"
           }
@@ -485,7 +485,7 @@
         "goalkeepers": [
           {
             "name": "Klikowski Dawid (GK)",
-            "apps": 165,
+            "apps": 166,
             "profile_url": "https://podlaskaliga.pl/zawodnik/klikowski-dawid/",
             "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
             "rating": 4.98,
@@ -505,6 +505,15 @@
       },
       "plp_team_id": "1564",
       "season_match_details": [
+        {
+          "event_id": "13988",
+          "date": "2026-12-19",
+          "opponent_id": "4389",
+          "title": "Hurtownia Krokus vs PTH Maltrans",
+          "gf": 5,
+          "ga": 0,
+          "url": "https://podlaskaliga.pl/wydarzenie/hurtownia-krokus-vs-pth-maltrans-2/"
+        },
         {
           "event_id": "13977",
           "date": "2026-12-13",
@@ -1812,7 +1821,7 @@
       "current_hall": {
         "team_id": "6959",
         "name": "Fc Bajaga",
-        "position": 1,
+        "position": 2,
         "matches": 4,
         "wins": 3,
         "draws": 1,
@@ -2449,13 +2458,13 @@
       "current_hall": {
         "team_id": "4389",
         "name": "PTH Maltrans",
-        "position": 12,
-        "matches": 3,
+        "position": 13,
+        "matches": 4,
         "wins": 1,
         "draws": 0,
-        "losses": 2,
+        "losses": 3,
         "gf": 6,
-        "ga": 9,
+        "ga": 14,
         "points": 3,
         "tier": 1
       },
@@ -2511,7 +2520,7 @@
         {
           "id": null,
           "name": "Bruliński Damian",
-          "apps": 2,
+          "apps": 3,
           "goals": 1,
           "assists": 1,
           "motm": 0,
@@ -2523,7 +2532,7 @@
         {
           "id": null,
           "name": "Brak Damian",
-          "apps": 3,
+          "apps": 4,
           "goals": 1,
           "assists": 0,
           "motm": 0,
@@ -2547,7 +2556,7 @@
         {
           "id": null,
           "name": "Sakowicz Rafał",
-          "apps": 2,
+          "apps": 3,
           "goals": 0,
           "assists": 1,
           "motm": 0,
@@ -2597,7 +2606,7 @@
         "scorers": [
           {
             "name": "Bruliński Damian",
-            "apps": 138,
+            "apps": 139,
             "profile_url": "https://podlaskaliga.pl/zawodnik/damian-brulinski/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
             "goals": 106,
@@ -2617,7 +2626,7 @@
           },
           {
             "name": "Brak Damian",
-            "apps": 120,
+            "apps": 121,
             "profile_url": "https://podlaskaliga.pl/zawodnik/brak-damian/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
             "goals": 38,
@@ -2638,10 +2647,10 @@
           },
           {
             "name": "Turowski Daniel (GK)",
-            "apps": 41,
+            "apps": 42,
             "profile_url": "https://podlaskaliga.pl/zawodnik/turowski-daniel/",
             "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-            "rating": 3.54,
+            "rating": 3.55,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/"
           }
@@ -2649,6 +2658,15 @@
       },
       "plp_team_id": "4389",
       "season_match_details": [
+        {
+          "event_id": "13988",
+          "date": "2026-12-19",
+          "opponent_id": "1564",
+          "title": "Hurtownia Krokus vs PTH Maltrans",
+          "gf": 0,
+          "ga": 5,
+          "url": "https://podlaskaliga.pl/wydarzenie/hurtownia-krokus-vs-pth-maltrans-2/"
+        },
         {
           "event_id": "13973",
           "date": "2026-12-13",
@@ -2734,7 +2752,7 @@
       "current_hall": {
         "team_id": "1580",
         "name": "Top Auto",
-        "position": 13,
+        "position": 12,
         "matches": 4,
         "wins": 1,
         "draws": 0,

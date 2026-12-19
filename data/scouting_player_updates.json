@@ -3677,6 +3677,17 @@
       "profile_url": "https://podlaskaliga.pl/zawodnik/gryszkiewicz-edward/"
     },
     {
+      "name": "Zaręba Przemysław",
+      "apps": 4,
+      "goals": 9,
+      "assists": 4,
+      "motm": 2,
+      "source_season": "Hala 2026/27",
+      "source_label": "Oficjalna tabela indywidualna PLP",
+      "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+      "profile_url": "https://podlaskaliga.pl/zawodnik/przemyslaw-zareba/"
+    },
+    {
       "name": "Szczukiewicz Patryk",
       "apps": 9,
       "goals": 7,
@@ -3743,17 +3754,6 @@
       "profile_url": "https://podlaskaliga.pl/zawodnik/bankowski-bartosz/"
     },
     {
-      "name": "Zaręba Przemysław",
-      "apps": 3,
-      "goals": 8,
-      "assists": 2,
-      "motm": 1,
-      "source_season": "Hala 2026/27",
-      "source_label": "Oficjalna tabela indywidualna PLP",
-      "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-      "profile_url": "https://podlaskaliga.pl/zawodnik/przemyslaw-zareba/"
-    },
-    {
       "name": "Kozak Mateusz",
       "apps": 8,
       "goals": 2,
@@ -3765,8 +3765,19 @@
       "profile_url": "https://podlaskaliga.pl/zawodnik/kozak-mateusz/"
     },
     {
+      "name": "Gromko Mariusz",
+      "apps": 5,
+      "goals": 1,
+      "assists": 5,
+      "motm": 0,
+      "source_season": "Hala 2026/27",
+      "source_label": "Oficjalna tabela indywidualna PLP",
+      "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+      "profile_url": "https://podlaskaliga.pl/zawodnik/gromko-mariusz/"
+    },
+    {
       "name": "Szczukiewicz Patryk",
-      "apps": 2,
+      "apps": 3,
       "goals": 5,
       "assists": 0,
       "motm": 1,
@@ -3776,19 +3787,19 @@
       "profile_url": "https://podlaskaliga.pl/zawodnik/szczukiewicz-patryk/"
     },
     {
-      "name": "Gromko Mariusz",
-      "apps": 4,
-      "goals": 1,
-      "assists": 4,
+      "name": "Kozłowski Karol",
+      "apps": 3,
+      "goals": 4,
+      "assists": 0,
       "motm": 0,
       "source_season": "Hala 2026/27",
       "source_label": "Oficjalna tabela indywidualna PLP",
       "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-      "profile_url": "https://podlaskaliga.pl/zawodnik/gromko-mariusz/"
+      "profile_url": "https://podlaskaliga.pl/zawodnik/kozlowski-karol/"
     },
     {
       "name": "Bańkowski Bartosz",
-      "apps": 4,
+      "apps": 5,
       "goals": 2,
       "assists": 2,
       "motm": 0,
@@ -3796,6 +3807,28 @@
       "source_label": "Oficjalna tabela indywidualna PLP",
       "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
       "profile_url": "https://podlaskaliga.pl/zawodnik/bankowski-bartosz/"
+    },
+    {
+      "name": "Borowski Błażej",
+      "apps": 4,
+      "goals": 1,
+      "assists": 3,
+      "motm": 0,
+      "source_season": "Hala 2026/27",
+      "source_label": "Oficjalna tabela indywidualna PLP",
+      "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+      "profile_url": "https://podlaskaliga.pl/zawodnik/borowski-blazej/"
+    },
+    {
+      "name": "Gryszkiewicz Edward",
+      "apps": 5,
+      "goals": 3,
+      "assists": 0,
+      "motm": 0,
+      "source_season": "Hala 2026/27",
+      "source_label": "Oficjalna tabela indywidualna PLP",
+      "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+      "profile_url": "https://podlaskaliga.pl/zawodnik/gryszkiewicz-edward/"
     },
     {
       "name": "Worona Łukasz",
@@ -3809,17 +3842,6 @@
       "profile_url": "https://podlaskaliga.pl/zawodnik/worona-lukasz/"
     },
     {
-      "name": "Borowski Błażej",
-      "apps": 3,
-      "goals": 0,
-      "assists": 3,
-      "motm": 0,
-      "source_season": "Hala 2026/27",
-      "source_label": "Oficjalna tabela indywidualna PLP",
-      "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-      "profile_url": "https://podlaskaliga.pl/zawodnik/borowski-blazej/"
-    },
-    {
       "name": "Kupiec Kamil",
       "apps": 5,
       "goals": 0,
@@ -3829,28 +3851,6 @@
       "source_label": "Oficjalna tabela indywidualna PLP",
       "source_url": "https://podlaskaliga.pl/lista/hala25-26-indywidualne-i-liga/",
       "profile_url": "https://podlaskaliga.pl/zawodnik/kupiec-kamil/"
-    },
-    {
-      "name": "Kozłowski Karol",
-      "apps": 2,
-      "goals": 2,
-      "assists": 0,
-      "motm": 0,
-      "source_season": "Hala 2026/27",
-      "source_label": "Oficjalna tabela indywidualna PLP",
-      "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-      "profile_url": "https://podlaskaliga.pl/zawodnik/kozlowski-karol/"
-    },
-    {
-      "name": "Gryszkiewicz Edward",
-      "apps": 4,
-      "goals": 2,
-      "assists": 0,
-      "motm": 0,
-      "source_season": "Hala 2026/27",
-      "source_label": "Oficjalna tabela indywidualna PLP",
-      "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-      "profile_url": "https://podlaskaliga.pl/zawodnik/gryszkiewicz-edward/"
     },
     {
       "name": "Miczejko Janusz",
@@ -3897,6 +3897,17 @@
       "profile_url": "https://podlaskaliga.pl/zawodnik/kardynski-karol/"
     },
     {
+      "name": "Betko Dominik",
+      "apps": 2,
+      "goals": 0,
+      "assists": 1,
+      "motm": 0,
+      "source_season": "Hala 2026/27",
+      "source_label": "Oficjalna tabela indywidualna PLP",
+      "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
+      "profile_url": "https://podlaskaliga.pl/zawodnik/betko-dominik/"
+    },
+    {
       "name": "Pokało Filip",
       "apps": 1,
       "goals": null,
@@ -3910,7 +3921,7 @@
     },
     {
       "name": "Klikowski Dawid (GK)",
-      "apps": 3,
+      "apps": 4,
       "goals": null,
       "assists": null,
       "motm": 0,
@@ -5401,7 +5412,7 @@
     },
     {
       "name": "Bruliński Damian",
-      "apps": 2,
+      "apps": 3,
       "goals": 1,
       "assists": 1,
       "motm": 0,
@@ -5412,7 +5423,7 @@
     },
     {
       "name": "Brak Damian",
-      "apps": 3,
+      "apps": 4,
       "goals": 1,
       "assists": 0,
       "motm": 0,
@@ -5456,7 +5467,7 @@
     },
     {
       "name": "Sakowicz Rafał",
-      "apps": 2,
+      "apps": 3,
       "goals": 0,
       "assists": 1,
       "motm": 0,
@@ -5467,7 +5478,7 @@
     },
     {
       "name": "Turowski Daniel (GK)",
-      "apps": 2,
+      "apps": 3,
       "goals": null,
       "assists": null,
       "motm": 0,
@@ -14327,90 +14338,90 @@
     {
       "url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
       "season": "Hala 2026/27",
-      "sha256": "ee8fa3e22af6ffe01092593115cb4b4bd95cd5db1b0ae78b5e6b60b2c967bd9b",
-      "rows": 92
+      "sha256": "7f10edb1951fcd5e0ac27201a57c4ad8fb0113817b5d120b25daf7f7cefa80b3",
+      "rows": 93
     },
     {
       "url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-2-liga/",
       "season": "Hala 2026/27",
-      "sha256": "31034362934e377b8725465932fad4d17c969f5c2439b7d2f83a81426fed1d22",
+      "sha256": "8f53d02d6c9f9e8df808306735ba2d52cb23ef5a278218f3138875475bba8409",
       "rows": 91
     },
     {
       "url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-i-liga/",
       "season": "Orlik 2026",
-      "sha256": "639e355cb94cfdb9cf7ad5bcdce4628a540b55907a0756f9b09499b7c2e31040",
+      "sha256": "950012eae440b14207b1978a95bfa69c4c1c9ec882d42bc8b600782654f15eec",
       "rows": 260
     },
     {
       "url": "https://podlaskaliga.pl/lista/orlik26-indywidualne-ii-liga/",
       "season": "Orlik 2026",
-      "sha256": "0434e5349e75879e8b26abcdcd7df5f39837ae3690c6bd8e38da93b5bfe8efb9",
+      "sha256": "66ec77f5ec3bdd3321dd1e022faf32228382f1dc64eb2d8eefc5869078958770",
       "rows": 238
     },
     {
       "url": "https://podlaskaliga.pl/lista/hala25-26-indywidualne-i-liga/",
       "season": "Hala 2025/26",
-      "sha256": "9319369cdbaef20d7d73e799edb74571ae7b2d8c2416b05d7d431e485b11f108",
+      "sha256": "18204801b8065c2a19fbc8140a5b6efd216e7aa30eb49615685ffe318e350d93",
       "rows": 208
     },
     {
       "url": "https://podlaskaliga.pl/lista/hala25-26-indywidualne-ii-liga/",
       "season": "Hala 2025/26",
-      "sha256": "06552f9d9533352eda20e941bac4973dff24cb6f8a6a24c98aa600f1d49873f4",
+      "sha256": "4a2393ed1f5da5a5d3b6302eda61d70bda3880e7e42277bf5c1003676ba6dfb2",
       "rows": 227
     },
     {
       "url": "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/",
       "season": "Hala 2026/27",
-      "sha256": "8d0608e4636794e770ae0fd3bd725211731eb4aac0b7a9c43d5d5d8d2d320235",
+      "sha256": "fb79299d619a3f5f17edf465a6d4f9d9429e8c200dbfab65688530063beb9278",
       "rows": 24
     },
     {
       "url": "https://podlaskaliga.pl/lista/hala26-27-gk-2-liga/",
       "season": "Hala 2026/27",
-      "sha256": "07953d87f1b10b7b217ad5ec3360d3d6956fd247ba7bdcae1088e78e192b1b8c",
+      "sha256": "fc028d564b1cd4cb70c21756c761774cdea50138ea75420bcef08b13fde1d09e",
       "rows": 17
     },
     {
       "url": "https://podlaskaliga.pl/lista/orlik25-gk-i-liga-2/",
       "season": "Orlik 2026",
-      "sha256": "39deeb7e6262ea10acf2d669959c0dae8262cd538eec264d2e54515bc7d1dc43",
+      "sha256": "738209f64ea96a7746f92b8fc7c5233b4534320f940be42863924ce965011af0",
       "rows": 37
     },
     {
       "url": "https://podlaskaliga.pl/lista/orlik26-gk-ii-liga/",
       "season": "Orlik 2026",
-      "sha256": "afec586a79ca3cbf8fea01a5a74308ad12918ca75902d16effd9734f230ab2e0",
+      "sha256": "6d6ff7b3cef98bccbdcfc46a5510bd9146c490440841ee956a4d6744f0b3988c",
       "rows": 24
     },
     {
       "url": "https://podlaskaliga.pl/lista/hala25-26-gk-i-liga/",
       "season": "Hala 2025/26",
-      "sha256": "810ebdb99f46082372c1cb050239d9c5e7f7128c63b68ea23099f4e19a0e795c",
+      "sha256": "c51e4ca1a29c189554b9ddd693283b2792e02ad01b8c288add4b54cea51c3bc3",
       "rows": 30
     },
     {
       "url": "https://podlaskaliga.pl/lista/hala25-26-gk-ii-liga/",
       "season": "Hala 2025/26",
-      "sha256": "7a599ebc232a5fb71bd69b00c7aa869c47b1b0de7b8f151b6ab8827db8f89b8b",
+      "sha256": "f99ad4ee21aa2ef71023023a45f4870ba40adbe80a43abdab4e127739cd2edcf",
       "rows": 33
     }
   ],
-  "_standings_signature": "1907cdd72a3e8d00dfa3ac3c1fb5f3b5bb13b37e5da410483ceaa082f3f155c2",
+  "_standings_signature": "02cee2569a0d493659167b4914d43a1f3e256fa251e68759741b397b789ef175",
   "_all_time": {
     "scorers": {
       "https://podlaskaliga.pl/zawodnik/przemyslaw-zareba/": {
         "name": "Zaręba Przemysław",
-        "apps": 134,
+        "apps": 135,
         "profile_url": "https://podlaskaliga.pl/zawodnik/przemyslaw-zareba/",
         "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-        "goals": 154,
-        "assists": 81
+        "goals": 155,
+        "assists": 83
       },
       "https://podlaskaliga.pl/zawodnik/damian-brulinski/": {
         "name": "Bruliński Damian",
-        "apps": 138,
+        "apps": 139,
         "profile_url": "https://podlaskaliga.pl/zawodnik/damian-brulinski/",
         "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
         "goals": 106,
@@ -14450,10 +14461,10 @@
       },
       "https://podlaskaliga.pl/zawodnik/gryszkiewicz-edward/": {
         "name": "Gryszkiewicz Edward",
-        "apps": 122,
+        "apps": 123,
         "profile_url": "https://podlaskaliga.pl/zawodnik/gryszkiewicz-edward/",
         "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-        "goals": 77,
+        "goals": 78,
         "assists": 67
       },
       "https://podlaskaliga.pl/zawodnik/krynski-natan/": {
@@ -14522,11 +14533,11 @@
       },
       "https://podlaskaliga.pl/zawodnik/gromko-mariusz/": {
         "name": "Gromko Mariusz",
-        "apps": 157,
+        "apps": 158,
         "profile_url": "https://podlaskaliga.pl/zawodnik/gromko-mariusz/",
         "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
         "goals": 70,
-        "assists": 42
+        "assists": 43
       },
       "https://podlaskaliga.pl/zawodnik/cichonski-arkadiusz/": {
         "name": "Cichoński Arkadiusz",
@@ -14600,6 +14611,14 @@
         "goals": 65,
         "assists": 27
       },
+      "https://podlaskaliga.pl/zawodnik/borowski-blazej/": {
+        "name": "Borowski Błażej",
+        "apps": 133,
+        "profile_url": "https://podlaskaliga.pl/zawodnik/borowski-blazej/",
+        "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
+        "goals": 45,
+        "assists": 46
+      },
       "https://podlaskaliga.pl/zawodnik/poplawski-przemyslaw/": {
         "name": "Popławski Przemysław",
         "apps": 93,
@@ -14615,14 +14634,6 @@
         "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
         "goals": 51,
         "assists": 40
-      },
-      "https://podlaskaliga.pl/zawodnik/borowski-blazej/": {
-        "name": "Borowski Błażej",
-        "apps": 132,
-        "profile_url": "https://podlaskaliga.pl/zawodnik/borowski-blazej/",
-        "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-        "goals": 44,
-        "assists": 46
       },
       "https://podlaskaliga.pl/zawodnik/lukasiewicz-mateusz/": {
         "name": "Łukasiewicz Mateusz",
@@ -14664,6 +14675,14 @@
         "goals": 39,
         "assists": 50
       },
+      "https://podlaskaliga.pl/zawodnik/kozlowski-karol/": {
+        "name": "Kozłowski Karol",
+        "apps": 84,
+        "profile_url": "https://podlaskaliga.pl/zawodnik/kozlowski-karol/",
+        "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
+        "goals": 43,
+        "assists": 44
+      },
       "https://podlaskaliga.pl/zawodnik/sadowski-wojciech/": {
         "name": "Sadowski Wojciech",
         "apps": 115,
@@ -14680,17 +14699,9 @@
         "goals": 67,
         "assists": 19
       },
-      "https://podlaskaliga.pl/zawodnik/kozlowski-karol/": {
-        "name": "Kozłowski Karol",
-        "apps": 83,
-        "profile_url": "https://podlaskaliga.pl/zawodnik/kozlowski-karol/",
-        "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-        "goals": 41,
-        "assists": 44
-      },
       "https://podlaskaliga.pl/zawodnik/szczukiewicz-patryk/": {
         "name": "Szczukiewicz Patryk",
-        "apps": 80,
+        "apps": 81,
         "profile_url": "https://podlaskaliga.pl/zawodnik/szczukiewicz-patryk/",
         "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
         "goals": 53,
@@ -14906,7 +14917,7 @@
       },
       "https://podlaskaliga.pl/zawodnik/brak-damian/": {
         "name": "Brak Damian",
-        "apps": 120,
+        "apps": 121,
         "profile_url": "https://podlaskaliga.pl/zawodnik/brak-damian/",
         "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
         "goals": 38,
@@ -14954,7 +14965,7 @@
       },
       "https://podlaskaliga.pl/zawodnik/bankowski-bartosz/": {
         "name": "Bańkowski Bartosz",
-        "apps": 63,
+        "apps": 64,
         "profile_url": "https://podlaskaliga.pl/zawodnik/bankowski-bartosz/",
         "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
         "goals": 32,
@@ -15258,7 +15269,7 @@
       },
       "https://podlaskaliga.pl/zawodnik/sakowicz-rafal/": {
         "name": "Sakowicz Rafał",
-        "apps": 57,
+        "apps": 58,
         "profile_url": "https://podlaskaliga.pl/zawodnik/sakowicz-rafal/",
         "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
         "goals": 26,
@@ -15298,7 +15309,7 @@
       },
       "https://podlaskaliga.pl/zawodnik/szafara-piotr/": {
         "name": "Szafara Piotr",
-        "apps": 90,
+        "apps": 91,
         "profile_url": "https://podlaskaliga.pl/zawodnik/szafara-piotr/",
         "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
         "goals": 27,
@@ -16506,7 +16517,7 @@
       },
       "https://podlaskaliga.pl/zawodnik/klikowski-dawid/": {
         "name": "Klikowski Dawid (GK)",
-        "apps": 165,
+        "apps": 166,
         "profile_url": "https://podlaskaliga.pl/zawodnik/klikowski-dawid/",
         "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
         "goals": 5,
@@ -18186,7 +18197,7 @@
       },
       "https://podlaskaliga.pl/zawodnik/los-kacper/": {
         "name": "Łoś Kacper",
-        "apps": 22,
+        "apps": 23,
         "profile_url": "https://podlaskaliga.pl/zawodnik/los-kacper/",
         "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
         "goals": 2,
@@ -18322,7 +18333,7 @@
       },
       "https://podlaskaliga.pl/zawodnik/szotko-dominik/": {
         "name": "Szotko Dominik",
-        "apps": 28,
+        "apps": 29,
         "profile_url": "https://podlaskaliga.pl/zawodnik/szotko-dominik/",
         "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
         "goals": 2,
@@ -19322,7 +19333,7 @@
       },
       "https://podlaskaliga.pl/zawodnik/turowski-daniel/": {
         "name": "Turowski Daniel (GK)",
-        "apps": 41,
+        "apps": 42,
         "profile_url": "https://podlaskaliga.pl/zawodnik/turowski-daniel/",
         "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
         "goals": 0,
@@ -19856,6 +19867,14 @@
         "goals": 1,
         "assists": 0
       },
+      "https://podlaskaliga.pl/zawodnik/betko-dominik/": {
+        "name": "Betko Dominik",
+        "apps": 2,
+        "profile_url": "https://podlaskaliga.pl/zawodnik/betko-dominik/",
+        "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
+        "goals": 0,
+        "assists": 1
+      },
       "https://podlaskaliga.pl/zawodnik/zakrzewski-aleksander/": {
         "name": "Zakrzewski Aleksander",
         "apps": 4,
@@ -20052,7 +20071,7 @@
     "goalkeepers": {
       "https://podlaskaliga.pl/zawodnik/klikowski-dawid/": {
         "name": "Klikowski Dawid (GK)",
-        "apps": 165,
+        "apps": 166,
         "profile_url": "https://podlaskaliga.pl/zawodnik/klikowski-dawid/",
         "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
         "rating": 4.98
@@ -20500,10 +20519,10 @@
       },
       "https://podlaskaliga.pl/zawodnik/turowski-daniel/": {
         "name": "Turowski Daniel (GK)",
-        "apps": 41,
+        "apps": 42,
         "profile_url": "https://podlaskaliga.pl/zawodnik/turowski-daniel/",
         "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-        "rating": 3.54
+        "rating": 3.55
       },
       "https://podlaskaliga.pl/zawodnik/kulak-norbert/": {
         "name": "Kułak Norbert (GK)",
@@ -20678,17 +20697,17 @@
   "_all_time_sources": [
     {
       "url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-      "sha256": "d4d03cfc4c6f29f7756f21fed8e16aba29c0c3d6e6a4bb663617e89eadeb30f0",
+      "sha256": "ed2086b772c9fe3f81ec30bf0e63c7ad27b57f75cc98cf965b73223b5ccebb84",
       "rows": 1231,
-      "matched_players": 706
+      "matched_players": 707
     },
     {
       "url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-      "sha256": "56baa50914ef2579fccba101a1205f9679d1e6d50e7ed72a0d22e65d6596be56",
+      "sha256": "e2998032d9c6d3bbb72b3cd42d86ac7d3866026acef8b1fb071963191f681166",
       "rows": 123,
       "matched_players": 89
     }
   ],
   "_schema": 4,
-  "_checked_on": "2026-12-16"
+  "_checked_on": "2026-12-19"
 }
