@@ -3107,10 +3107,10 @@
     ]
   },
   "7223": {
-    "apps": 18,
+    "apps": 19,
     "goals": 0,
     "assists": 0,
-    "motm": 0,
+    "motm": 1,
     "yellow": 1,
     "red": 1,
     "source": "PLP SportsPress",
@@ -3121,10 +3121,10 @@
         "sid": "150",
         "name": "Hala 2026/2027",
         "team": "CEDC Polmos Białystok",
-        "apps": 1,
+        "apps": 2,
         "goals": 0,
         "assists": 0,
-        "motm": 0,
+        "motm": 1,
         "yellow": 0,
         "red": 0
       },

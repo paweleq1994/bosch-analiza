@@ -51,7 +51,7 @@ nie automatyczny błąd w statystykach Boscha.
 | Kakareko Kamil (ID 1594) | Gole | 11 | 10 | +1 | official_html_versus_sportspress_api | explained_source_rows_and_match_evidence | [profil PLP](https://podlaskaliga.pl/zawodnik/kamil-kakarenko/) |
 | Bayer Emilian (ID 2203) | Mecze | 31 | 30 | +1 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/bayer-emilian/) |
 | Bayer Emilian (ID 2203) | Gole | 19 | 18 | +1 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/bayer-emilian/) |
-| Grabowski Jakub (GK) (ID 7223) | Mecze | 21 | 18 | +3 | official_html_versus_sportspress_api | explained_source_rows_and_match_evidence | [profil PLP](https://podlaskaliga.pl/zawodnik/grabowski-jakub/) |
+| Grabowski Jakub (GK) (ID 7223) | Mecze | 22 | 19 | +3 | official_html_versus_sportspress_api | explained_source_rows_and_match_evidence | [profil PLP](https://podlaskaliga.pl/zawodnik/grabowski-jakub/) |
 | Zalewski Piotr (ID 12288) | Mecze | 0 | 1 | -1 | displayed_career_disagrees_with_html | explained_independent_supercup_protocol | [profil PLP](https://podlaskaliga.pl/zawodnik/zalewski-piotr/) |
 | Chmielewski Patryk (ID 2128) | Mecze | 17 | 14 | +3 | official_html_versus_sportspress_api | explained_supercup_scope | [profil PLP](https://podlaskaliga.pl/zawodnik/chmielewski-patryk/) |
 

@@ -2849,10 +2849,10 @@
     },
     "7223": {
       "totals": {
-        "apps": 21,
+        "apps": 22,
         "goals": 0,
         "assists": 0,
-        "motm": 0,
+        "motm": 1,
         "yellow": 1,
         "red": 1
       },
@@ -2940,16 +2940,16 @@
         },
         {
           "name": "Hala 2026/2027",
-          "apps": 1,
+          "apps": 2,
           "goals": 0,
           "assists": 0,
-          "motm": 0,
+          "motm": 1,
           "yellow": 0,
           "red": 0
         }
       ],
       "source_url": "https://podlaskaliga.pl/zawodnik/grabowski-jakub/",
-      "captured_at": "2026-12-03T11:42:46+00:00"
+      "captured_at": "2026-12-20T18:24:38+00:00"
     },
     "12288": {
       "totals": {
