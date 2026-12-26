@@ -493,15 +493,6 @@
         ],
         "goalkeepers": [
           {
-            "name": "Klikowski Dawid (GK)",
-            "apps": 166,
-            "profile_url": "https://podlaskaliga.pl/zawodnik/klikowski-dawid/",
-            "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-            "rating": 4.98,
-            "club_season": "Hala 2026/27",
-            "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-gk-1-liga/"
-          },
-          {
             "name": "Kołpak Kamil (GK)",
             "apps": 32,
             "profile_url": "https://podlaskaliga.pl/zawodnik/kolpak-kamil/",
@@ -509,6 +500,15 @@
             "rating": 4.48,
             "club_season": "Orlik 2026",
             "club_source_url": "https://podlaskaliga.pl/lista/orlik25-gk-i-liga-2/"
+          },
+          {
+            "name": "Wyszyński Wojciech (GK)",
+            "apps": 14,
+            "profile_url": "https://podlaskaliga.pl/zawodnik/wyszynski-wojciech/",
+            "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
+            "rating": 4.86,
+            "club_season": "Hala 2025/26",
+            "club_source_url": "https://podlaskaliga.pl/lista/hala25-26-gk-i-liga/"
           }
         ]
       },
@@ -1265,7 +1265,7 @@
           "name": "Sadowski Wojciech",
           "apps": 4,
           "goals": 2,
-          "assists": 4,
+          "assists": 5,
           "motm": 1,
           "source_season": "Hala 2026/27",
           "source_label": "Oficjalna tabela indywidualna PLP",
@@ -2390,10 +2390,10 @@
         "goalkeepers": [
           {
             "name": "Nurzyński Jakub (GK)",
-            "apps": 23,
+            "apps": 24,
             "profile_url": "https://podlaskaliga.pl/zawodnik/nurzynski-jakub/",
             "source_url": "https://podlaskaliga.pl/lista/bramkarze-alltime/",
-            "rating": 3.8,
+            "rating": 3.83,
             "club_season": "Hala 2025/26",
             "club_source_url": "https://podlaskaliga.pl/lista/hala25-26-gk-ii-liga/"
           },
@@ -3512,15 +3512,15 @@
       "players": [
         {
           "id": null,
-          "name": "Stachurski Kacper",
+          "name": "Stachurski Łukasz",
           "apps": 5,
-          "goals": 4,
-          "assists": 1,
-          "motm": 0,
+          "goals": 3,
+          "assists": 2,
+          "motm": 1,
           "source_season": "Hala 2026/27",
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/stachurski-kacper/"
+          "profile_url": "https://podlaskaliga.pl/zawodnik/stachurski-lukasz/"
         },
         {
           "id": null,
@@ -3536,15 +3536,15 @@
         },
         {
           "id": null,
-          "name": "Stachurski Łukasz",
+          "name": "Stachurski Kacper",
           "apps": 5,
-          "goals": 2,
-          "assists": 2,
-          "motm": 1,
+          "goals": 3,
+          "assists": 1,
+          "motm": 0,
           "source_season": "Hala 2026/27",
           "source_label": "Oficjalna tabela indywidualna PLP",
           "source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/",
-          "profile_url": "https://podlaskaliga.pl/zawodnik/stachurski-lukasz/"
+          "profile_url": "https://podlaskaliga.pl/zawodnik/stachurski-kacper/"
         },
         {
           "id": null,
@@ -3614,7 +3614,7 @@
             "apps": 63,
             "profile_url": "https://podlaskaliga.pl/zawodnik/stachurski-lukasz/",
             "source_url": "https://podlaskaliga.pl/lista/alltime-strzelec/",
-            "goals": 42,
+            "goals": 43,
             "assists": 35,
             "club_season": "Hala 2026/27",
             "club_source_url": "https://podlaskaliga.pl/lista/hala26-27-indywidualne-1-liga/"

@@ -19778,7 +19778,7 @@
         "ga": 5,
         "points": 5
       },
-      "verified_at": "2026-12-19",
+      "verified_at": "2026-12-26",
       "players": [
         {
           "id": "9266",
@@ -19979,7 +19979,7 @@
         "ga": 5,
         "points": 13
       },
-      "verified_at": "2026-12-19",
+      "verified_at": "2026-12-26",
       "players": [
         {
           "id": "7192",
@@ -20189,7 +20189,7 @@
         "ga": 15,
         "points": 7
       },
-      "verified_at": "2026-12-19",
+      "verified_at": "2026-12-26",
       "players": [
         {
           "id": "3814",
@@ -20354,7 +20354,7 @@
         "ga": 5,
         "points": 12
       },
-      "verified_at": "2026-12-19",
+      "verified_at": "2026-12-26",
       "players": [
         {
           "id": "5999",
@@ -20537,7 +20537,7 @@
         "ga": 5,
         "points": 12
       },
-      "verified_at": "2026-12-19",
+      "verified_at": "2026-12-26",
       "players": [
         {
           "id": "2223",
@@ -20579,7 +20579,7 @@
           "id": "2234",
           "apps": 4,
           "goals": 2,
-          "assists": 4,
+          "assists": 5,
           "motm": 1,
           "yellow": 0,
           "red": 0
@@ -20621,6 +20621,15 @@
           "red": 0
         },
         {
+          "id": "4597",
+          "apps": 2,
+          "goals": 0,
+          "assists": 1,
+          "motm": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
           "id": "2206",
           "apps": 2,
           "goals": 2,
@@ -20651,15 +20660,6 @@
           "id": "13348",
           "apps": 3,
           "goals": 2,
-          "assists": 1,
-          "motm": 0,
-          "yellow": 0,
-          "red": 0
-        },
-        {
-          "id": "4597",
-          "apps": 1,
-          "goals": 0,
           "assists": 1,
           "motm": 0,
           "yellow": 0,
@@ -20765,7 +20765,7 @@
         "ga": 8,
         "points": 9
       },
-      "verified_at": "2026-12-19",
+      "verified_at": "2026-12-26",
       "players": [
         {
           "id": "1589",
@@ -20975,7 +20975,7 @@
         "ga": 5,
         "points": 7
       },
-      "verified_at": "2026-12-19",
+      "verified_at": "2026-12-26",
       "players": [
         {
           "id": "7211",
@@ -21332,7 +21332,7 @@
         "ga": 12,
         "points": 7
       },
-      "verified_at": "2026-12-19",
+      "verified_at": "2026-12-26",
       "players": [
         {
           "id": "10420",
@@ -21515,7 +21515,7 @@
         "ga": 15,
         "points": 5
       },
-      "verified_at": "2026-12-19",
+      "verified_at": "2026-12-26",
       "players": [
         {
           "id": "13159",
@@ -21628,7 +21628,7 @@
         {
           "id": "10915",
           "apps": 5,
-          "goals": 4,
+          "goals": 3,
           "assists": 1,
           "motm": 0,
           "yellow": 0,
@@ -21637,7 +21637,7 @@
         {
           "id": "10911",
           "apps": 5,
-          "goals": 2,
+          "goals": 3,
           "assists": 2,
           "motm": 1,
           "yellow": 1,
@@ -21725,7 +21725,7 @@
         "ga": 8,
         "points": 6
       },
-      "verified_at": "2026-12-19",
+      "verified_at": "2026-12-26",
       "players": [
         {
           "id": "2204",
@@ -21899,7 +21899,7 @@
         "ga": 14,
         "points": 3
       },
-      "verified_at": "2026-12-19",
+      "verified_at": "2026-12-26",
       "players": [
         {
           "id": "4413",
@@ -22064,7 +22064,7 @@
         "ga": 11,
         "points": 6
       },
-      "verified_at": "2026-12-19",
+      "verified_at": "2026-12-26",
       "players": [
         {
           "id": "2177",
@@ -22284,7 +22284,7 @@
         "ga": 20,
         "points": 0
       },
-      "verified_at": "2026-12-19",
+      "verified_at": "2026-12-26",
       "players": [
         {
           "id": "10346",
@@ -22512,7 +22512,7 @@
         "ga": 26,
         "points": 0
       },
-      "verified_at": "2026-12-19",
+      "verified_at": "2026-12-26",
       "players": [
         {
           "id": "13357",
